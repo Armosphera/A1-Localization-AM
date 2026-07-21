@@ -25,19 +25,19 @@
 | OCA default / optional / held | 14 / 21 / 10 |
 | Marketplace-admitted free apps, default / optional | 4, 2 / 2 |
 | Marketplace candidates explicitly rejected | 21 |
-| Armenian structural candidates | 32,025 / 32,025 (100.0%) |
+| Armenian structural candidates | 32,105 / 32,105 (100.0%) |
 | Armenian missing candidates | 0 |
-| Armenian H2 approved decisions / occurrences | 11,606 / 15,436 |
-| Armenian H2 current successor cycle decisions / occurrences | 1,281 / 1,700 |
-| Armenian H2 signed carry-forward decisions / occurrences | 230 / 523 |
+| Armenian H2 approved decisions / occurrences | 11,691 / 15,523 |
+| Armenian H2 current successor cycle decisions / occurrences | 85 / 87 |
+| Armenian H2 signed carry-forward decisions / occurrences | 0 / 0 |
 | Armenian H2 remaining reviewer decisions / occurrences | 0 / 0 |
-| Armenian H2 repeated decisions saved | 3,830 |
+| Armenian H2 repeated decisions saved | 3,832 |
 | Current signed release tuple | STALE |
 | Detached promotion attestation | STALE |
 | Full ARLIS COA candidate / unique codes / review items | 961 / 959 / 11 |
 | ARLIS H3 promoted rows / pending decisions | 961 / 0 |
 | ARLIS H3 workbook P0 / P1 / P2 / P3 | 21 / 76 / 661 / 203 |
-| Exact translation graph SHA-256 | `7684b85f35e44d9c3bad2d015e66cb5cddb8f73263b20da008572500a869fd36` |
+| Exact translation graph SHA-256 | `71afcc90e7c4d2af3085990195986ad2d579d6ee1a6928e13d6c0db89fcdd30a` |
 | Armenian voice native-Linux runtime candidates | 2 / 2 |
 
 ## Requirement status
@@ -47,7 +47,7 @@ Delivery state describes code and locked inputs. The production gate is independ
 | Requirement | Delivery state | Production gate | Evidence |
 |---|---|---|---|
 | Odoo Community 19 platform and default A1/OCA graph | **IMPLEMENTED** | The hardened digest-pinned on-prem profile passes its fail-closed lock. A clean install, clone-upgrade, and signed successor tuple are promotion-time gates. | `data/governance/odoo_install_matrix_v0.8.json`, `addons_oca/pins.yml`, `release/a1_suite_linux_development.yml`, `release/a1-suite-promotion-attestation.json`, `packaging/onprem/lock.json`, `packaging/a1_linux_release_cert/lock.json` |
-| Armenian UI and PDF localization | **PASS** | Exact owner-authorized H2 is complete: 11,606 decisions / 15,436 occurrences are applied; review pending is zero. | `i18n/coverage.json`, `data/review/translation_h2_completion.json`, `data/review/translation_h2_carryforward_manifest.json`, `scripts/apply_translation_h2_receipt.py` |
+| Armenian UI and PDF localization | **PASS** | Exact owner-authorized H2 is complete: 11,691 decisions / 15,523 occurrences are applied; review pending is zero. | `i18n/coverage.json`, `data/review/translation_h2_completion.json`, `data/review/translation_h2_carryforward_manifest.json`, `scripts/apply_translation_h2_receipt.py` |
 | Armenian statutory COA reference and source mapping | **PASS / H3 COMPLETE** | All 961 exact rows, 19 source-corroborated changes, and 11 source anomalies are owner-authorized, hash-bound, validator-clean, and promoted into the reference seed. Review coverage retained P0/P1/P2/P3 tiers of 21/76/661/203. Native Odoo accounting remains unauthorized. | `data/review/arlis_39n_coa_h3_completion.json`, `scripts/promote_arlis_coa.py`, `addons_a1/a1_l10n_am_coa_reference` |
 | External-finance import, immutable reporting ledger, and accounting lockdown | **IMPLEMENTED** | Customer-source reconciliation and approval remain mandatory; native accounting and valuation writes stay blocked. | `addons_a1/a1_armsoft_import`, `addons_a1/a1_finance_reporting_readonly`, `addons_a1/a1_suite_accounting_lockdown` |
 | Budgeting, rolling forecast, variance analysis, RBAC, and owner approval | **IMPLEMENTED** | Customer policy, dimensions, and activation UAT are deployment gates. | `addons_a1/a1_suite_budgeting`, `docs/budgeting_cashflow_benchmark_and_contract.md` |

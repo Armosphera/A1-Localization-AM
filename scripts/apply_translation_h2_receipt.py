@@ -93,12 +93,16 @@ def _validate_chrome_menu_delta(
 ) -> None:
     repairs = chrome_delta.get("repairs")
     repair_count = chrome_delta.get("repair_count")
+    binding_graph_sha256 = completion.get(
+        "chrome_menu_delta_graph_sha256",
+        completion.get("graph_sha256"),
+    )
     _require(
         chrome_delta.get("schema_version") == 1
         and chrome_delta.get("gate") == "TRANSLATION_CHROME_MENU_DELTA"
         and chrome_delta.get("status") == "PASS_CHROME_MENU_DELTA"
         and chrome_delta.get("release_effect") == "PASS"
-        and chrome_delta.get("graph_sha256") == completion.get("graph_sha256")
+        and chrome_delta.get("graph_sha256") == binding_graph_sha256
         and isinstance(repair_count, int)
         and not isinstance(repair_count, bool)
         and repair_count > 0
@@ -152,6 +156,22 @@ def _validate_chrome_menu_delta(
     )
 
 
+def _validate_chrome_menu_repairs_present(root: Path, repairs: list[dict[str, Any]]) -> None:
+    by_module: dict[str, list[dict[str, Any]]] = {}
+    for repair in repairs:
+        by_module.setdefault(repair["module"], []).append(repair)
+    for module, module_repairs in sorted(by_module.items()):
+        overlay_path = root / "i18n" / "overlays" / module / "hy.po"
+        _require(overlay_path.is_file(), f"{module}: chrome-menu overlay is missing")
+        entries = list(load_unique_entries(overlay_path).values())
+        for repair in module_repairs:
+            matches = [entry for entry in entries if entry.msgid == repair["msgid"]]
+            _require(
+                matches and all(entry.msgstr == repair["after"] for entry in matches),
+                f"{module}: inherited chrome-menu repair differs: {repair['msgid']!r}",
+            )
+
+
 def _authorization(
     path: Path,
     *,
@@ -187,7 +207,9 @@ def _authorization(
         and isinstance(value["owner_identity"], str)
         and bool(value["owner_identity"].strip())
         and isinstance(value["owner_statement"], str)
-        and bool(value["owner_statement"].strip()),
+        and bool(value["owner_statement"].strip())
+        and isinstance(value["provenance"], str)
+        and bool(value["provenance"].strip()),
         "owner authorization decision is invalid",
     )
     _require(
@@ -485,11 +507,7 @@ def apply(
             }
         ),
         "translation_content_changed": False,
-        "provenance": (
-            "Processed by AI under the owner's explicit 2026-07-19 blanket authorization."
-            if predecessor
-            else "Processed by AI under the owner's explicit 2026-07-18 blanket authorization."
-        ),
+        "provenance": validated["authorization"]["provenance"],
     }
     if predecessor:
         application.update(
@@ -563,6 +581,20 @@ def apply(
         ):
             if field in predecessor["completion"]:
                 completion[field] = predecessor["completion"][field]
+        for field in (
+            "chrome_menu_delta_applied",
+            "chrome_menu_delta_count",
+            "chrome_menu_delta_manifest_sha256",
+            "chrome_menu_delta_receipt_sha256",
+            "superseded_completion_sha256",
+        ):
+            if field in predecessor["completion"]:
+                completion[field] = predecessor["completion"][field]
+        if predecessor["completion"].get("chrome_menu_delta_applied") is True:
+            completion["chrome_menu_delta_graph_sha256"] = predecessor["completion"].get(
+                "chrome_menu_delta_graph_sha256",
+                predecessor["completion"]["graph_sha256"],
+            )
     _atomic_write(completion_path, json.dumps(completion, ensure_ascii=False, indent=2, sort_keys=True).encode() + b"\n")
     return completion
 
@@ -606,6 +638,7 @@ def check(*, root: Path, application_receipt: Path | None = None) -> dict[str, A
                 chrome_delta,
                 manifest_sha256=sha256_file(chrome_delta_path),
             )
+            _validate_chrome_menu_repairs_present(root, chrome_delta["repairs"])
         else:
             _require(
                 completion.get("chrome_menu_delta_applied") is not True,

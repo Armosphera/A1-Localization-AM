@@ -8,7 +8,7 @@
 - Owner promotion review: not proven by the current exact signed tuple.
 - Detached promotion attestation: absent or stale; exact-candidate engineering promotion is not attested.
 - Native Linux production-site certification: the one-input fail-closed certifier is ready; run `make a1-linux-production-certify A1_LINUX_BACKUP_DIR=/secure/path/to/actual-backup` on the deployed native Linux target. The actual-site receipt remains mandatory.
-- Exact translation graph: 32,025/32,025, H2 complete; 11,606 decisions cover 15,436 occurrences and pending is zero.
+- Exact translation graph: 32,105/32,105, H2 complete; 11,691 decisions cover 15,523 occurrences and pending is zero.
 - Default profile: 20 A1 modules and 14 OCA modules; the marketplace registry binds 4 popular free apps to existing exact pins and records 21 explicit rejections.
 - Official ARLIS COA: H3 complete; 961 exact rows, 19 source-corroborated changes, and 11 anomaly dispositions are hash-bound in the promoted reference seed; native Odoo accounting remains unauthorized.
 - Work with concurrent changes in place. Never reset, rewrite historical release evidence, read customer payloads for a status refresh, or push without owner instruction.

@@ -38,7 +38,7 @@ msgstr "Փորձնական նմուշ չհանդիսացող ներմուծմա�
 #. odoo-python
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid "A staged raw row cannot be redirected to another batch."
-msgstr "Փուլային մշակման ընդունված չմշակված տողը չի կարող վերահասցեագրվել այլ փաթեթի։"
+msgstr "Նախապատրաստված չմշակված տողը չի կարող վերահասցեագրվել այլ փաթեթի։"
 
 #. module: a1_armsoft_import
 #. odoo-python
@@ -360,7 +360,7 @@ msgstr "Ապացույցի հեշ"
 #. module: a1_armsoft_import
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__evidence_legacy_gap
 msgid "Evidence Legacy Gap"
-msgstr "Ժառանգված ապացույցի բաց"
+msgstr "Ժառանգված ապացույցի թերություն"
 
 #. module: a1_armsoft_import
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__evidence_sealed_at
@@ -666,7 +666,7 @@ msgstr "Armsoft-ի չմշակված տողերը կարող են կցվել մի
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid ""
 "Raw Armsoft rows can be created only by the controlled staging pipeline."
-msgstr "Armsoft-ի չմշակված տողերը կարող են ստեղծվել միայն վերահսկվող փուլային մշակման հոսքով։"
+msgstr "Armsoft-ի չմշակված տողերը կարող են ստեղծվել միայն վերահսկվող նախապատրաստման հոսքի միջոցով։"
 
 #. module: a1_armsoft_import
 #. odoo-python
@@ -695,7 +695,7 @@ msgstr "Չմշակված տվյալների փաթեթ"
 #. odoo-python
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid "Raw rows may be staged only before the batch evidence is sealed."
-msgstr "Չմշակված տողերը կարող են ընդունվել փուլային մշակման միայն մինչև փաթեթի ապացույցի կնքումը։"
+msgstr "Չմշակված տողերը կարող են նախապատրաստվել միայն մինչև փաթեթի ապացույցի կնքումը։"
 
 #. module: a1_armsoft_import
 #: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__supersession_reason
@@ -792,7 +792,7 @@ msgstr "Նախապատրաստել ֆայլը"
 #. odoo-python
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid "Staged Armsoft batch evidence and lifecycle fields are immutable."
-msgstr "Փուլային մշակման ընդունված Armsoft փաթեթի ապացույցը և կենսափուլի դաշտերն անփոփոխելի են։"
+msgstr "Նախապատրաստված Armsoft փաթեթի ապացույցը և կենսափուլի դաշտերն անփոփոխելի են։"
 
 #. module: a1_armsoft_import
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__status
@@ -973,7 +973,7 @@ msgstr "Այս հեշով ֆայլն արդեն նախապատրաստվել կ�
 msgid ""
 "This upgraded legacy batch is missing its original source attachment and "
 "cannot be promoted."
-msgstr "Թարմացված այս ժառանգված փաթեթի սկզբնական սկզբնաղբյուրի կցորդը բացակայում է, ուստի փաթեթը չի կարող առաջ մղվել։"
+msgstr "Թարմացված այս ժառանգված փաթեթում բացակայում է սկզբնական սկզբնաղբյուրի կցորդը, ուստի այն չի կարող անցնել հետագա մշակման։"
 
 #. module: a1_armsoft_import
 #. odoo-python

@@ -42,7 +42,7 @@ msgid ""
 "line is retained as evidence but must be excluded from every report, "
 "aggregate, and balance. Consumers that query this model directly (without "
 "joining the batch status) must filter on this flag."
-msgstr "Մաքրվում է, երբ սկզբնաղբյուրի փաթեթը փոխարինվում է ուղղված վերաներմուծմամբ։ Տողը պահպանվում է որպես ապացույց, սակայն պետք է բացառվի բոլոր հաշվետվություններից, հանրագումարներից և մնացորդներից։ Այս մոդելն անմիջապես հարցում կատարող սպառողները (առանց փաթեթի կարգավիճակին միանալու) պետք է զտեն ըստ այս դրոշակի։"
+msgstr "Նշումը հանվում է, երբ սկզբնաղբյուրի փաթեթը փոխարինվում է ուղղված վերաներմուծմամբ։ Տողը պահպանվում է որպես ապացույց, սակայն պետք է բացառվի բոլոր հաշվետվություններից, հանրագումարներից և մնացորդներից։ Այս մոդելից անմիջապես հարցում կատարող սպառողները (առանց փաթեթի կարգավիճակին միանալու) պետք է զտեն ըստ այս դրոշակի։"
 
 #. module: a1_finance_reporting_readonly
 #: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__company_id
@@ -123,13 +123,13 @@ msgstr "Պաշտոնական հաշվային պլանի հաշիվ"
 #. odoo-python
 #: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
 msgid "Only an administrator may withdraw superseded reporting rows."
-msgstr "Փոխարինված հաշվետվական տողերը կարող է դուրս բերել միայն ադմինիստրատորը։"
+msgstr "Փոխարինված հաշվետվական տողերը հաշվետվություններից կարող է բացառել միայն համակարգի կառավարիչը։"
 
 #. module: a1_finance_reporting_readonly
 #. odoo-python
 #: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
 msgid "Only an imported batch can be withdrawn from reporting."
-msgstr "Հաշվետվություններից կարող է դուրս բերվել միայն ներմուծված փաթեթը։"
+msgstr "Հաշվետվություններից կարող է բացառվել միայն ներմուծված փաթեթը։"
 
 #. module: a1_finance_reporting_readonly
 #: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__partner_code
@@ -208,7 +208,7 @@ msgstr "Աղբյուր տող"
 #. odoo-python
 #: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
 msgid "The batch reporting projection has already been withdrawn."
-msgstr "Փաթեթի հաշվետվական արտապատկերումն արդեն դուրս է բերվել հաշվետվություններից։"
+msgstr "Փաթեթի հաշվետվական արտապատկերումն արդեն բացառվել է հաշվետվություններից։"
 
 #. module: a1_finance_reporting_readonly
 #. odoo-python

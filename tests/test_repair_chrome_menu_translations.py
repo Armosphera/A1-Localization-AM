@@ -230,6 +230,35 @@ def test_h2_validator_binds_complete_chrome_delta():
     )
 
 
+def test_h2_validator_accepts_explicit_inherited_chrome_delta_graph():
+    completion, delta, manifest_sha = _chrome_delta_binding()
+    completion["graph_sha256"] = "9" * 64
+    completion["chrome_menu_delta_graph_sha256"] = delta["graph_sha256"]
+
+    h2._validate_chrome_menu_delta(
+        completion, delta, manifest_sha256=manifest_sha
+    )
+
+
+def test_h2_validator_checks_inherited_repairs_remain_in_current_overlay(tmp_path):
+    root = _toy_root(tmp_path)
+    overlay_path = root / "i18n/overlays/demo/hy.po"
+    staged = chrome.stage_repairs(root, TOY_REPAIRS, provenance="inherited")
+    overlay_path.write_bytes(staged[overlay_path][1])
+
+    h2._validate_chrome_menu_repairs_present(
+        root, chrome.repair_records(TOY_REPAIRS)
+    )
+    overlay_path.write_text(OVERLAY, encoding="utf-8")
+    with pytest.raises(
+        h2.TranslationH2ApplicationError,
+        match="inherited chrome-menu repair differs",
+    ):
+        h2._validate_chrome_menu_repairs_present(
+            root, chrome.repair_records(TOY_REPAIRS)
+        )
+
+
 def test_h2_validator_rejects_tampered_chrome_translation():
     completion, delta, manifest_sha = _chrome_delta_binding()
     tampered = deepcopy(delta)

@@ -26,18 +26,18 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
         "modules": 129,
         "oca_modules": 14,
         "odoo_modules": 95,
-        "terms": 32025,
-        "translated": 32025,
+        "terms": 32105,
+        "translated": 32105,
     }
     assert state["coverage"]["review_pending"] == 0
     assert state["coverage"]["production_ready"] is True
     assert state["translation_h2_complete"] is True
-    assert state["translation_h2"]["carryforward_covered_decisions"] == 230
-    assert state["translation_h2"]["carryforward_covered_occurrences"] == 523
-    assert state["translation_h2"]["cycle_total_approved_decisions"] == 1281
-    assert state["translation_h2"]["cycle_total_approved_occurrences"] == 1700
-    assert state["translation_h2"]["total_approved_decisions"] == 11606
-    assert state["translation_h2"]["total_approved_occurrences"] == 15436
+    assert state["translation_h2"]["carryforward_covered_decisions"] == 0
+    assert state["translation_h2"]["carryforward_covered_occurrences"] == 0
+    assert state["translation_h2"]["cycle_total_approved_decisions"] == 85
+    assert state["translation_h2"]["cycle_total_approved_occurrences"] == 87
+    assert state["translation_h2"]["total_approved_decisions"] == 11691
+    assert state["translation_h2"]["total_approved_occurrences"] == 15523
     assert state["translation_h2"]["decision_count"] == 0
     assert state["translation_h2"]["occurrence_count"] == 0
     assert state["oca_tiers"] == {"default": 14, "held": 10, "optional": 21}
@@ -188,13 +188,11 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     else:
         assert "**Owner promotion review:** not proven by the current exact signed tuple" in joined
     assert "owner promotion review remains required" not in joined
-    assert "32,025/32,025" in joined
-    assert "15,436" in joined
-    assert "11,606" in joined
-    assert "1,281" in joined
-    assert "1,700" in joined
-    assert "230" in joined
-    assert "523" in joined
+    assert "32,105/32,105" in joined
+    assert "15,523" in joined
+    assert "11,691" in joined
+    assert "85" in joined
+    assert "87" in joined
     assert "pending is zero" in joined
     assert "PASS / H3 COMPLETE" in joined
     assert "961 reviewed rows" in joined

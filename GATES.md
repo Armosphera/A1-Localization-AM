@@ -6,8 +6,8 @@
 |---|---|---|
 | Immutable v1.0.0 pilot baseline | **PASS / GO** | Runtime intake PASS; historical artifact remains byte-bound and must not be rebuilt. |
 | Current product identity | **CONTROLLED** | Run `python3 scripts/validate_product_identity.py --root .` on every promotion candidate. |
-| Exact Armenian structural graph | **PASS** | 32,025/32,025; graph `7684b85f35e44d9c3bad2d015e66cb5cddb8f73263b20da008572500a869fd36`. |
-| Armenian linguistic H2 | **PASS** | Exact owner-authorized review is applied: 11,606 decisions cover 15,436 occurrences; pending is zero. |
+| Exact Armenian structural graph | **PASS** | 32,105/32,105; graph `71afcc90e7c4d2af3085990195986ad2d579d6ee1a6928e13d6c0db89fcdd30a`. |
+| Armenian linguistic H2 | **PASS** | Exact owner-authorized review is applied: 11,691 decisions cover 15,523 occurrences; pending is zero. |
 | Current signed release tuple | **HOLD / STALE** | `release/a1-suite-release-tuple.json` exists but does not match the current exact source graph. |
 | Current clean install, clone-upgrade, bundle, and restore | **HOLD / STALE ATTESTATION** | Replace and validate `release/a1-suite-promotion-attestation.json` for the exact current tuple. |
 | Accounting and valuation lockdown | **REQUIRED INVARIANT** | Zero unauthorized native accounting, payment, reconciliation, analytic, and valuation writes. |
