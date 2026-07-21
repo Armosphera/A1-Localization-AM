@@ -1,0 +1,16 @@
+{
+  "issues": [
+    "base_setup.menu_config: database hy_AM 'Հիմանակն լարքեր' drifted from overlay 'ԿԱՐԳԱՎՈՐՈՒՄՆԵՐ'"
+  ],
+  "menu_dump": "menus_a1_armosphera_2026-07-21.tsv",
+  "ok": false,
+  "schema_version": 1,
+  "totals": {
+    "already_translated": 6,
+    "covered_pending_import": 115,
+    "issues": 1,
+    "rows": 122,
+    "warnings": 0
+  },
+  "warnings": []
+}

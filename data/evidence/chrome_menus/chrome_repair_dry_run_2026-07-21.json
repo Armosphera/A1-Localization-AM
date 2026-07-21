@@ -1,0 +1,415 @@
+{
+  "gate": "TRANSLATION_CHROME_MENU_DELTA",
+  "graph_sha256": "5dc45614d2260333a2ccc538de92b502576a082a4aba28711c5a876bf5e6c548",
+  "mode": "dry_run",
+  "modules": [
+    "account",
+    "base",
+    "base_import_module",
+    "base_setup",
+    "mail",
+    "mrp",
+    "phone_validation",
+    "project",
+    "sale",
+    "sms"
+  ],
+  "ok": true,
+  "repair_count": 35,
+  "repair_set_sha256": "7c31010bab6c03369fd9fd4392f3f0db06cab052490bade1f446c101747ca1ef",
+  "repairs": [
+    {
+      "after": "Կցվածներ",
+      "after_target_sha256": "0001841ad79788a4f66f0edce34c971eaa13801bc54d7f4178a166108c4a3a55",
+      "before": "Միացվածքներ",
+      "before_target_sha256": "f42fc516a27c2265fb44bbe56d78f9ab0519ef0dd0212206171b38645d94cbe8",
+      "module": "account",
+      "msgid": "Attachments",
+      "rationale": "Same defect as base; align mail/web",
+      "source_sha256": "634de114775082f002bb5cfdba0a28e768be807c798159c549e7bc930525b476"
+    },
+    {
+      "after": "Հասանելիության իրավունքներ",
+      "after_target_sha256": "14fb2c20907e5536647ca8d4d4a5351b9ee7a926856a5448458cc3b5468a18ee",
+      "before": "Իրավունքների անհամապատասխանություն",
+      "before_target_sha256": "fa627b8d2f5ac185b6d632ed24fd124f0db4dc9889ec0fae5c0195ab8416ee7f",
+      "module": "base",
+      "msgid": "Access Rights",
+      "rationale": "Before-text means 'rights mismatch'; align web",
+      "source_sha256": "ecf11ac3c96a74d679ee4f5ed9e0937de6e25554cc3315f92c7563e09780f092"
+    },
+    {
+      "after": "Հավելվածի տերմիններ",
+      "after_target_sha256": "2fcb1ecc577c6d9c9e8273dd537c6fd47eb001a65c7f9e5acdc56c692154cc61",
+      "before": "Կիրառության Պայմաններ",
+      "before_target_sha256": "c54c0a99ef57f9577b7befb0293bf12b16bc020dd540479275a4f0be9d6c8ffa",
+      "module": "base",
+      "msgid": "Application Terms",
+      "rationale": "Before-text reads as 'terms of use'; the menu lists translatable UI terms",
+      "source_sha256": "69ed48cd035d1728f5bc4bb5b31e39e8211169ed1bd3a758b7ebde56a1fa2cce"
+    },
+    {
+      "after": "Հավելվածներ",
+      "after_target_sha256": "e8a216623cb7b11780567e81785d426e4c97dd1942503e90e3c752f0a9a08c12",
+      "before": "Ծրագրեր",
+      "before_target_sha256": "75fdc5d01be5b4096d21a04da8bc30074e35a2c1e04358f1784e3cc7b0f7b0bb",
+      "module": "base",
+      "msgid": "Apps",
+      "rationale": "Three different words are used for Apps; unify on the reviewed 'Third-Party Apps'/'Update Apps List' family",
+      "source_sha256": "89dd748442c194857825848e1500abbbc5f52fb067ad27fb05dc9fb23eebba3b"
+    },
+    {
+      "after": "Վեբ ռեսուրսներ",
+      "after_target_sha256": "4f0c3ccaca11acfc2ffe13504c3e3762f7788e81059ef10fa441023de10e0d11",
+      "before": "Ակտիվներ",
+      "before_target_sha256": "c11e122f2e2572b025cb572c772a7603664ff6059f21e77b50c8ea84b4502df2",
+      "module": "base",
+      "msgid": "Assets",
+      "rationale": "ir.asset bundles are web assets, not financial assets; avoids confusing an accounting audience",
+      "source_sha256": "bd12731d7bc9b843d8523e654ae92abe735ee95f0777e46e77ee286b17833acd"
+    },
+    {
+      "after": "Կցվածներ",
+      "after_target_sha256": "0001841ad79788a4f66f0edce34c971eaa13801bc54d7f4178a166108c4a3a55",
+      "before": "Միացվածքներ",
+      "before_target_sha256": "f42fc516a27c2265fb44bbe56d78f9ab0519ef0dd0212206171b38645d94cbe8",
+      "module": "base",
+      "msgid": "Attachments",
+      "rationale": "Non-standard coinage; align mail/web",
+      "source_sha256": "634de114775082f002bb5cfdba0a28e768be807c798159c549e7bc930525b476"
+    },
+    {
+      "after": "Կլիենտի գործողություններ",
+      "after_target_sha256": "ab62d646422f5d280c8831da51b0fdf12a1c58772c45909260ad996cc2d58c5f",
+      "before": "Հաճախորդի գործողություններ",
+      "before_target_sha256": "6d1ca0a12506e5583381a27a6b1bbd517df17f1c1f17d07194c8404f8aa7fa90",
+      "module": "base",
+      "msgid": "Client Actions",
+      "rationale": "'Հաճախորդ' means customer; ir.actions.client is the web client",
+      "source_sha256": "031b45c1f6243e410af4017dceac5465399013782ce1ebb24e57c72fc035f726"
+    },
+    {
+      "after": "Անհատական դյուրանցումներ",
+      "after_target_sha256": "53786290b83adb8575eeb88cf9160cb3a47056e36f479f79ec81cac4125ccda8",
+      "before": "Հատուկ կարճ հղումներ",
+      "before_target_sha256": "771de9a832bf87fef7f5d7134d2a712fabb1f175996312161932c7a68d7af5c0",
+      "module": "base",
+      "msgid": "Custom Shortcuts",
+      "rationale": "Before-text means 'special short links'; UI shortcut is 'դյուրանցում'",
+      "source_sha256": "afa1b56705f99cdf3beccdadc10128384bd5f791270f8804167e8862834782ac"
+    },
+    {
+      "after": "Լոգեր",
+      "after_target_sha256": "6d61476a463db92fa6ca483961477fe6323036c20b88fe79fd303d2a8278d815",
+      "before": "Մուտքագրում",
+      "before_target_sha256": "819c835f4dd2f99320f8e4d9b739b4342900bb9be7256159f8f9295bd901ee41",
+      "module": "base",
+      "msgid": "Logging",
+      "rationale": "Before-text means 'data entry'; ir.logging lists system logs; align 'Privacy Logs'",
+      "source_sha256": "d3ef01b4a9c9910364c9b26b2499c8787a0461d2d24ab80376fff736a288b34c"
+    },
+    {
+      "after": "Հիմնական հավելվածներ",
+      "after_target_sha256": "ae82e2899b6cfe286850df7288164434aed6322006102d66b561fa342b02e0a4",
+      "before": "Հիմնական կիրառություններ",
+      "before_target_sha256": "c40abbde8a23eabf6952c5b37098cb75b85d0a1d99049489d020c93299276a79",
+      "module": "base",
+      "msgid": "Main Apps",
+      "rationale": "Same unification as base",
+      "source_sha256": "aff5f9d3565584acf1abd8e53dd330147a1802a68c7182c732025aa8a670d24b"
+    },
+    {
+      "after": "Ելքային էլ. փոստի սերվերներ",
+      "after_target_sha256": "071d2aa31cb43dfed803006f50331eea89ccc4983addf4efedf9a1e1bc7c9b60",
+      "before": "Դուրս եկող նամակների սերվերներ",
+      "before_target_sha256": "85980172ac7f347e020f40e61bfaa3f37236a4fb8711218a8438bb27b27ebc6f",
+      "module": "base",
+      "msgid": "Outgoing Mail Servers",
+      "rationale": "Pair with the reviewed 'Incoming Mail Servers' form",
+      "source_sha256": "9d1c0e1daf832ca3125b8f3218c915526d9afeb2bf3514b669e810ed16312f53"
+    },
+    {
+      "after": "Պրոֆիլավորում",
+      "after_target_sha256": "a1649180eccd4bfa5188f647cf3b2038e8a1082b0f437feaac86c7808a8e0445",
+      "before": "Վերլուծություն",
+      "before_target_sha256": "8e45aafed9570077560f02d35bb8908f692277c70d71872fdc25693346ec10f2",
+      "module": "base",
+      "msgid": "Profiling",
+      "rationale": "Before-text means 'analysis' and collides with Analysis terms",
+      "source_sha256": "88d90d834b4293f5172e44df525be76416e41a4a6ca477ecb4ada8432ff74c04"
+    },
+    {
+      "after": "Գրառումների կանոններ",
+      "after_target_sha256": "90bb301585bd2d6361b6767b71e78e6e520d627936666722c195cd010a82c932",
+      "before": "Ձևաթղթերի կանոններ",
+      "before_target_sha256": "2d29ccf9bf74147828945addd78ff1d049f0e4d4b6adc5ac5a1d0ae74bb8a080",
+      "module": "base",
+      "msgid": "Record Rules",
+      "rationale": "Before-text means 'form/template rules'; align web",
+      "source_sha256": "7a57902a8d74910a72fe02b1ac4f2eeedddfabf9a3b7d64b0ba68d81d33bc102"
+    },
+    {
+      "after": "Նախատեսված գործողություններ",
+      "after_target_sha256": "8b137ae9ef2d4670a22a8559149ee52d5a2ebea9ec3160e4e628715b93dacfca",
+      "before": "Նախնական գործողություններ",
+      "before_target_sha256": "124f73721fc9d7d632c7dba5e420795bb8440da02adb84a44703cc1e55871bd7",
+      "module": "base",
+      "msgid": "Scheduled Actions",
+      "rationale": "Before-text means 'preliminary actions'; align the reviewed 'Scheduled Messages'/'Apply Scheduled Upgrades' family",
+      "source_sha256": "27bc04e97394882ce9817eca149619cc601601c81982470cd37bd0fe4db33f52"
+    },
+    {
+      "after": "Նախատեսված գործողությունների գործարկիչներ",
+      "after_target_sha256": "4344d9be7bdc1442ff634c9bb4768232be095f482705f109dbd1164901d1734f",
+      "before": "Նախնական գործողությունների խթանիչներ",
+      "before_target_sha256": "ac9fb2f83984cdb080acc673622f278b37d6f2dd554c3781a301182e62faa82b",
+      "module": "base",
+      "msgid": "Scheduled Actions Triggers",
+      "rationale": "'Խթանիչ' means 'stimulant'; trigger is 'գործարկիչ'",
+      "source_sha256": "7ce767e472a01ccf072093fc1fed293277fa1ae168bec1e760cc400c51e073a0"
+    },
+    {
+      "after": "Հաջորդականություններ և նույնականացուցիչներ",
+      "after_target_sha256": "e8f90a808a19e6785fe5c99db0dd7fc43810771986e0f1daf95bb07e9bdcf279",
+      "before": "Հաջորդականություններ և նույնացուցիչներ",
+      "before_target_sha256": "dd444c41f36ce25dae4fe461e141a702aa45ad4ae52984eb5c04bed812f17bf8",
+      "module": "base",
+      "msgid": "Sequences & Identifiers",
+      "rationale": "Align the reviewed 'External Identifiers' form",
+      "source_sha256": "8c6b54dc314460fa2dae2975049f2ddbf72dc84b0717851ee5b574f0f8381e7b"
+    },
+    {
+      "after": "Օգտատերերի սարքեր",
+      "after_target_sha256": "76fbf0d5c4980108d288343bf9bbda1c61681548aca5407b9ef265640a884bde",
+      "before": "Օգտատերի սարքեր",
+      "before_target_sha256": "6f5432ecee5b75fd64c8adb70430b1220ad3183cab389220e61f5d6bf47258fe",
+      "module": "base",
+      "msgid": "User Devices",
+      "rationale": "Broken declension; the menu lists devices of all users",
+      "source_sha256": "ca4d9e6ec6cda62f0962495fc040266d6e7b21f118abe50619a49a7583a867e3"
+    },
+    {
+      "after": "Օգտատերեր և ընկերություններ",
+      "after_target_sha256": "ac3a537e51aa30d23a01d432427007b0c0c90eaf5f0f3da54e095a8b782aed93",
+      "before": "Օգտատերեր & Ընկերություններ",
+      "before_target_sha256": "0860ca8f279cd26a018e673c71f20068e4501fdf045cddfdbf8add3e0963e1fa",
+      "module": "base",
+      "msgid": "Users & Companies",
+      "rationale": "Armenian conjunction and casing; align 'Sequences & Identifiers'",
+      "source_sha256": "7fb6d39562255cbbf33e6525d27af984518e9211d28b0223f7140a15eb4f455c"
+    },
+    {
+      "after": "Հավելվածներ",
+      "after_target_sha256": "e8a216623cb7b11780567e81785d426e4c97dd1942503e90e3c752f0a9a08c12",
+      "before": "Ծրագրեր",
+      "before_target_sha256": "75fdc5d01be5b4096d21a04da8bc30074e35a2c1e04358f1784e3cc7b0f7b0bb",
+      "module": "base_import_module",
+      "msgid": "Apps",
+      "rationale": "Same unification as base",
+      "source_sha256": "89dd748442c194857825848e1500abbbc5f52fb067ad27fb05dc9fb23eebba3b"
+    },
+    {
+      "after": "Ընդհանուր կարգավորումներ",
+      "after_target_sha256": "d6238d5047052d7e0bf5112454354f455d61ab47e1f5255f263ba703c6eb793e",
+      "before": "ԿԱՐԳԱՎՈՐՈՒՄՆԵՐ",
+      "before_target_sha256": "dc290ed08e2054cc2aebe92c3e5344729b5a41bd9ad3f66302dce7b32d0eb9a4",
+      "module": "base_setup",
+      "msgid": "General Settings",
+      "rationale": "All-caps 'SETTINGS' on the General Settings menu; align base",
+      "source_sha256": "de322f87b5f5957b54dc467054983c18cbd04a213066155347d00d04b34215e2"
+    },
+    {
+      "after": "Գործունեության ակնարկ",
+      "after_target_sha256": "baa9a12986b1fad87c5cb10bfcd47f817ec361606364f360f8e758d9b5fbcb0d",
+      "before": "Գործունեության գերակայություն",
+      "before_target_sha256": "bc7835e86580834aaca31b64cf706fe8e3fada0dac706bf95ba23c075d394dfe",
+      "module": "mail",
+      "msgid": "Activity Overview",
+      "rationale": "Before-text means 'activity supremacy/priority'",
+      "source_sha256": "8ecd65eb9d71059187c8fa3fd21eba844f52b3a90773e5e1af0646500eadc68a"
+    },
+    {
+      "after": "Գործունեության պլաններ",
+      "after_target_sha256": "9648a351fc3a0c7ffb7dc823a26ce7b2e2481e74f9aa1f99c7c1e6f136e22a08",
+      "before": "Գործունեության վիճակ",
+      "before_target_sha256": "89d211853766549de70169e3c99f704e5fd3f9db7e38ae51a9965a9438c6e506",
+      "module": "mail",
+      "msgid": "Activity Plans",
+      "rationale": "Before-text means 'activity status'; align the reviewed singular 'Activity Plan'",
+      "source_sha256": "bcc795c2f2e5e8215d171bdfac3fb36304fccc27aa43bafc7fd91740516d76d4"
+    },
+    {
+      "after": "Գործունեության տեսակներ",
+      "after_target_sha256": "d5ba46780239a6274141a8a70f577b1142ce823c27e7f76ba02ace543e1a124e",
+      "before": "Գործունեությունը կատարող",
+      "before_target_sha256": "9e8610f2bffeff9d9b8ea23f2165033dc139babd05b9d8eca7b313b4e75531ad",
+      "module": "mail",
+      "msgid": "Activity Types",
+      "rationale": "Before-text means 'the one performing the activity'; align project",
+      "source_sha256": "b8317d5879872b7edfc35d5863e58bab7c757f89c18f9ecb15eb4816d77bcd64"
+    },
+    {
+      "after": "Էլ. փոստի ձևանմուշներ",
+      "after_target_sha256": "ebf259b6dc9653bdfaa9b48a55c9cfa16d21bc6f40e9d3e0dfb20b3e9214c451",
+      "before": "Էլ. ձևանմուշներ",
+      "before_target_sha256": "319a631dfc5172152775401fc8865131ef54e9fe12140707379356d68ec9d697",
+      "module": "mail",
+      "msgid": "Email Templates",
+      "rationale": "Before-text reads 'electronic templates'; align 'Incoming Mail Servers' family",
+      "source_sha256": "d83b17a9faf253c4930e15d498dcda164a5feb40ebdcbe14eb8a66d293e005db"
+    },
+    {
+      "after": "ICE սերվերներ",
+      "after_target_sha256": "de0e30fe697259987c0539f2b7353113c1ecc637c935c65d4d42b210b1dc910b",
+      "before": "ICE Սերվերներ",
+      "before_target_sha256": "8a8f70a5085b9f44dd01c1d3335de29464d171bfcc877bc5b01329a9cc07f851",
+      "module": "mail",
+      "msgid": "ICE Servers",
+      "rationale": "Armenian lowercases common nouns inside a phrase",
+      "source_sha256": "44c1249245262e7d7c9ae0907c69609db5d5f5de0bb7b94dfe4dc828abf97dc2"
+    },
+    {
+      "after": "Թույլատրված փոստային դարպասներ",
+      "after_target_sha256": "1cee1955c9051dd6776fae69b5e1650672e70674d5151a4b3b1aba91896308dc",
+      "before": "Թույլատրված էլ. փոսթգեյթեր",
+      "before_target_sha256": "65ec0e85c9d68bc20221c2126e4a7af634a139b087e969ce7467e36e3daf163c",
+      "module": "mail",
+      "msgid": "Mail Gateway Allowed",
+      "rationale": "'Փոսթգեյթեր' is not an Armenian word",
+      "source_sha256": "4ee21c334bafc7cbd069ffa60c7fc56e44c7bc67dc775f29b5fc8ae87fa16dde"
+    },
+    {
+      "after": "Նախատեսված գործողություններ",
+      "after_target_sha256": "8b137ae9ef2d4670a22a8559149ee52d5a2ebea9ec3160e4e628715b93dacfca",
+      "before": "Նախնական գործողություններ",
+      "before_target_sha256": "124f73721fc9d7d632c7dba5e420795bb8440da02adb84a44703cc1e55871bd7",
+      "module": "mail",
+      "msgid": "Scheduled Actions",
+      "rationale": "Same defect as base; keep ir.cron naming consistent",
+      "source_sha256": "27bc04e97394882ce9817eca149619cc601601c81982470cd37bd0fe4db33f52"
+    },
+    {
+      "after": "Ենթատեսակներ",
+      "after_target_sha256": "19bc2fee8758a920887c1b857b994db95b652899e02374af34dc7344bc0206b6",
+      "before": "Առաջարկել հաջորդ գործունեությունը",
+      "before_target_sha256": "14b1ca7932d901b7f13cd8312a00dfaa2fa69a6e872157ccf25d284a0bafc818",
+      "module": "mail",
+      "msgid": "Subtypes",
+      "rationale": "Before-text means 'Suggest the next activity' (copy of an unrelated string)",
+      "source_sha256": "280b31be6e58fa6fc49d5f1f590c0cd99e4c53f08ad0992deab6f52ed396a09c"
+    },
+    {
+      "after": "Օգտատիրոջ կարգավորումներ",
+      "after_target_sha256": "79e607ee15490152a46e1aa10f9956a8e61bed3d3f32ffbb9ff15061093c89f8",
+      "before": "Օգտատիրոչ կարգավորումներ",
+      "before_target_sha256": "3ae28ce3bb9af49e3d2e2823a48a3e93b9b4d3a9e50751c4915e3579cb9f3968",
+      "module": "mail",
+      "msgid": "User Settings",
+      "rationale": "Typo; align web",
+      "source_sha256": "818ed0c87562281ca9470dfc4f15bf6f6669b9a2a705adf4eb30a7718b878edf"
+    },
+    {
+      "after": "Կցվածներ",
+      "after_target_sha256": "0001841ad79788a4f66f0edce34c971eaa13801bc54d7f4178a166108c4a3a55",
+      "before": "Միացվածքներ",
+      "before_target_sha256": "f42fc516a27c2265fb44bbe56d78f9ab0519ef0dd0212206171b38645d94cbe8",
+      "module": "mrp",
+      "msgid": "Attachments",
+      "rationale": "Same defect as base; align mail/web",
+      "source_sha256": "634de114775082f002bb5cfdba0a28e768be807c798159c549e7bc930525b476"
+    },
+    {
+      "after": "Հեռախոսահամարների սև ցանկ",
+      "after_target_sha256": "297e666a5aa825d64b45e1bb4e2a9669014f180c0eb0f7612b75b8dcb3fb3e38",
+      "before": "Սև ցուցակ",
+      "before_target_sha256": "86f0d14c3fca5ff54442401484c831fd61dd49df3207e9c5c04d881ce3846000",
+      "module": "phone_validation",
+      "msgid": "Phone Blacklist",
+      "rationale": "Drops 'Phone' and mixes ցուցակ/ցանկ; align 'Email Blacklist'",
+      "source_sha256": "e12c10d3496e00976e33fc3ca5e78223247785a21ab10714e708bcf3a5bfe4ac"
+    },
+    {
+      "after": "Գործունեության պլաններ",
+      "after_target_sha256": "9648a351fc3a0c7ffb7dc823a26ce7b2e2481e74f9aa1f99c7c1e6f136e22a08",
+      "before": "Գործունեության վիճակ",
+      "before_target_sha256": "89d211853766549de70169e3c99f704e5fd3f9db7e38ae51a9965a9438c6e506",
+      "module": "project",
+      "msgid": "Activity Plans",
+      "rationale": "Same defect as mail",
+      "source_sha256": "bcc795c2f2e5e8215d171bdfac3fb36304fccc27aa43bafc7fd91740516d76d4"
+    },
+    {
+      "after": "Գործունեության պլաններ",
+      "after_target_sha256": "9648a351fc3a0c7ffb7dc823a26ce7b2e2481e74f9aa1f99c7c1e6f136e22a08",
+      "before": "Գործունեության վիճակ",
+      "before_target_sha256": "89d211853766549de70169e3c99f704e5fd3f9db7e38ae51a9965a9438c6e506",
+      "module": "sale",
+      "msgid": "Activity Plans",
+      "rationale": "Same defect as mail",
+      "source_sha256": "bcc795c2f2e5e8215d171bdfac3fb36304fccc27aa43bafc7fd91740516d76d4"
+    },
+    {
+      "after": "Գործունեության տեսակներ",
+      "after_target_sha256": "d5ba46780239a6274141a8a70f577b1142ce823c27e7f76ba02ace543e1a124e",
+      "before": "Գործունեությունը կատարող",
+      "before_target_sha256": "9e8610f2bffeff9d9b8ea23f2165033dc139babd05b9d8eca7b313b4e75531ad",
+      "module": "sale",
+      "msgid": "Activity Types",
+      "rationale": "Same defect as mail; align project",
+      "source_sha256": "b8317d5879872b7edfc35d5863e58bab7c757f89c18f9ecb15eb4816d77bcd64"
+    },
+    {
+      "after": "SMS ձևանմուշներ",
+      "after_target_sha256": "ea0f5456d5bcd7fe5e138d20ea63ca3a848d4fca4caf4537f372d71f4ce5bf17",
+      "before": "ծՏ ձևանմուշներ",
+      "before_target_sha256": "3852b29fc64b20f482bbb5dd2bc2b457a81ac11e3d11364c69ab3f4466310740",
+      "module": "sms",
+      "msgid": "SMS Templates",
+      "rationale": "'ծՏ' is mojibake; SMS stays Latin elsewhere in the module",
+      "source_sha256": "4392756805f98cded0546aca7030942593a65d7990fe727dc1900206c6cd8be0"
+    }
+  ],
+  "schema_version": 1,
+  "staged_overlays": {
+    "i18n/overlays/account/hy.po": {
+      "after_sha256": "a542143c7c9099a7e32799fe582694f47fb49b7e20bf5eafd9cc9831f008a458",
+      "before_sha256": "2e0d3feeb0dbb8c4d627e23f0728c21872901795e0311e249f1b72a957c34376"
+    },
+    "i18n/overlays/base/hy.po": {
+      "after_sha256": "ebd3beb095a385e529ad78433e1ca8936b74a9d5f58e6e9fec384ca7992ea345",
+      "before_sha256": "424bdaa55cab8b539b3debc4745c030f3492ab2a98adc59d4e16b7c96c900e5a"
+    },
+    "i18n/overlays/base_import_module/hy.po": {
+      "after_sha256": "9e14fd1261897d2a7c387b89d01748e48760293f71fcf3a6a9af72d0da7af099",
+      "before_sha256": "e9f8d15de65280fa518f84defbe5913ed728a7ebea7035003f124796dd5823f4"
+    },
+    "i18n/overlays/base_setup/hy.po": {
+      "after_sha256": "4cbdacd68a3ab6b233e8c3c37cbec1a5cb85871c26398b0fe10efae1a5f229aa",
+      "before_sha256": "d7a1d8e9eec6e93b12e430079055d88cd15f709aef7895d0cf474fec9ba7178b"
+    },
+    "i18n/overlays/mail/hy.po": {
+      "after_sha256": "b84da80dac3107fa6ca7ca4f2819736f64d6781aafcb0da28ce684712d3c4208",
+      "before_sha256": "dacfece21a53f9c34d97d9ed2dbf9773bd6cbc495d35e1164540a8045f863395"
+    },
+    "i18n/overlays/mrp/hy.po": {
+      "after_sha256": "aa876f0b91c5bc89ab9d7538974cd84a856018f032ff8a51783ac6dba5ff61a4",
+      "before_sha256": "c5a48b58cf060bcdd545b49402b87ab9971ec24c7ea81384067a16c8a4291bb9"
+    },
+    "i18n/overlays/phone_validation/hy.po": {
+      "after_sha256": "9a7e30e7574dc92d0dbc476e0332575dc660fd319b7092e7b1e3175a11c05eb3",
+      "before_sha256": "2c716159e1d5f78a3d7aa635e472f30e7016366c21b4ebeb261162be49d65f96"
+    },
+    "i18n/overlays/project/hy.po": {
+      "after_sha256": "ba6c39eed76b859b951d4d42c7cfd87b0e36c471a96b43d573644a2b36a2b61e",
+      "before_sha256": "9094b48fa33efda4cf734d1ec57b35fbccd604a8eb64e6de45121777e0c69301"
+    },
+    "i18n/overlays/sale/hy.po": {
+      "after_sha256": "e04e484f52fc5510ff8f91c07b308a9b6d56d7c4233d4313b6e0d6b03711d2f2",
+      "before_sha256": "9682ae1425b1baced7394c79a00b5795caa0f46c83197789ff1b0729268ad154"
+    },
+    "i18n/overlays/sms/hy.po": {
+      "after_sha256": "24a1b061386bb1db9845808a39717727f74835cc4ae2cf6fe4723f808ae1f184",
+      "before_sha256": "bda19011b584e171a593e3cb50013b2462d3f0cde3e0c4039015d393ffdc904a"
+    }
+  }
+}
