@@ -31,7 +31,7 @@ Set these only after approval:
 ```bash
 export ODOO_STAGING_ENABLED=true
 export ODOO_URL=http://127.0.0.1:8069
-export ODOO_DB=a1suite
+export ODOO_DB=a1_dev
 export ODOO_API_KEY=${ODOO_LIMITED_API_KEY}
 ```
 
