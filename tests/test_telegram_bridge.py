@@ -353,6 +353,189 @@ def test_ledger_dialect_adapts_to_either_schema():
     assert wizard.account == "reporting_account_code"
 
 
+# --- ledger dialect TTL cache (upgrade under a live bridge) -----------------
+
+def _clear_schema_cache():
+    _engine._dialect = None
+    _engine._dialect_at = None
+    _engine._models = None
+    _engine._models_at = None
+
+
+def _fake_fields_odoo(monkeypatch, fields_provider, clock):
+    """Wire a fake Odoo.execute that returns fields_get from *fields_provider*.
+
+    *fields_provider* is a zero-arg callable returning the fields_get dict.
+    *clock* is a one-element list of floats monkeypatched as ``_now``.
+    Returns the list of (model, method) call records.
+    """
+    calls: list[tuple[str, str]] = []
+
+    def execute(self, model, method, **kwargs):
+        calls.append((model, method))
+        if model == _engine.LEDGER and method == "fields_get":
+            return fields_provider()
+        raise AssertionError(f"unexpected execute({model!r}, {method!r})")
+
+    monkeypatch.setattr(_engine.Odoo, "execute", execute)
+    monkeypatch.setattr(_engine, "_now", lambda: clock[0])
+    return calls
+
+
+def test_ledger_dialect_within_ttl_probes_once(monkeypatch):
+    _clear_schema_cache()
+    clock = [1_000.0]
+    fields = {"amount_debit": {"type": "float"},
+              "amount_credit": {"type": "float"}}
+    calls = _fake_fields_odoo(monkeypatch, lambda: fields, clock)
+    monkeypatch.setenv("A1_BRIDGE_DIALECT_TTL_SECONDS", "300")
+
+    odoo = _engine.Odoo()
+    first = _engine.ledger_dialect(odoo)
+    clock[0] = 1_100.0  # still within 300s
+    second = _engine.ledger_dialect(odoo)
+
+    assert first is second
+    assert first.base_domain == []
+    assert sum(1 for m, meth in calls if meth == "fields_get") == 1
+
+
+def test_ledger_dialect_reprobes_after_ttl_and_picks_up_reporting_flag(
+        monkeypatch):
+    _clear_schema_cache()
+    clock = [1_000.0]
+    # Starts without reporting_enabled (pre-upgrade wizard schema).
+    schema = [{"amount_debit": {"type": "float"},
+               "amount_credit": {"type": "float"}}]
+    calls = _fake_fields_odoo(monkeypatch, lambda: schema[0], clock)
+    monkeypatch.setenv("A1_BRIDGE_DIALECT_TTL_SECONDS", "300")
+
+    odoo = _engine.Odoo()
+    before = _engine.ledger_dialect(odoo)
+    assert before.base_domain == []
+    assert before.reporting_flag is False
+
+    # Addon upgrade lands reporting_enabled; TTL expires.
+    schema[0] = {
+        "reporting_enabled": {"type": "boolean"},
+        "debit": {"type": "float"},
+        "credit": {"type": "float"},
+        "coa_account_id": {"type": "many2one"},
+    }
+    clock[0] = 1_000.0 + 301.0
+    after = _engine.ledger_dialect(odoo)
+
+    assert after.reporting_flag is True
+    assert after.base_domain == [("reporting_enabled", "=", True)]
+    assert sum(1 for m, meth in calls if meth == "fields_get") == 2
+
+
+def test_ledger_execute_failure_invalidates_dialect_cache(monkeypatch):
+    _clear_schema_cache()
+    clock = [1_000.0]
+    schema = [{"amount_debit": {"type": "float"},
+               "amount_credit": {"type": "float"}}]
+    fields_gets = {"n": 0}
+
+    def json2(self, model, method, **kwargs):
+        if model == _engine.LEDGER and method == "fields_get":
+            fields_gets["n"] += 1
+            return schema[0]
+        if model == _engine.LEDGER and method == "search_count":
+            raise RuntimeError("upgrade in progress")
+        raise AssertionError(f"unexpected _json2({model!r}, {method!r})")
+
+    monkeypatch.setattr(_engine.Odoo, "_json2", json2)
+    monkeypatch.setattr(_engine, "_now", lambda: clock[0])
+    monkeypatch.setenv("A1_BRIDGE_DIALECT_TTL_SECONDS", "300")
+
+    odoo = _engine.Odoo()
+    d1 = _engine.ledger_dialect(odoo)
+    assert d1.base_domain == []
+    assert fields_gets["n"] == 1
+    assert _engine._dialect is not None
+    assert _engine._dialect_at == clock[0]
+
+    with pytest.raises(RuntimeError, match="upgrade"):
+        odoo.execute(_engine.LEDGER, "search_count", domain=[])
+    # Cache is marked stale so the next reader re-probes.
+    assert _engine._dialect_at is None
+
+    # Next dialect call re-probes even though wall-TTL has not expired.
+    schema[0] = {
+        "reporting_enabled": {"type": "boolean"},
+        "debit": {"type": "float"},
+        "credit": {"type": "float"},
+    }
+    d2 = _engine.ledger_dialect(odoo)
+    assert fields_gets["n"] == 2
+    assert d2.base_domain == [("reporting_enabled", "=", True)]
+    assert _engine._dialect_at == clock[0]
+
+
+def test_ledger_dialect_ttl_zero_probes_every_call(monkeypatch):
+    _clear_schema_cache()
+    clock = [1_000.0]
+    fields = {"amount_debit": {"type": "float"},
+              "amount_credit": {"type": "float"}}
+    calls = _fake_fields_odoo(monkeypatch, lambda: fields, clock)
+    monkeypatch.setenv("A1_BRIDGE_DIALECT_TTL_SECONDS", "0")
+
+    odoo = _engine.Odoo()
+    _engine.ledger_dialect(odoo)
+    _engine.ledger_dialect(odoo)
+    _engine.ledger_dialect(odoo)
+
+    assert sum(1 for m, meth in calls if meth == "fields_get") == 3
+
+
+def test_ledger_dialect_change_logs_only_on_flag_flip(monkeypatch, caplog):
+    import logging
+
+    _clear_schema_cache()
+    clock = [1_000.0]
+    schema = [{"amount_debit": {"type": "float"},
+               "amount_credit": {"type": "float"}}]
+    _fake_fields_odoo(monkeypatch, lambda: schema[0], clock)
+    monkeypatch.setenv("A1_BRIDGE_DIALECT_TTL_SECONDS", "0")  # always re-probe
+
+    odoo = _engine.Odoo()
+    logger_name = _engine.log.name
+    with caplog.at_level(logging.INFO, logger=logger_name):
+        _engine.ledger_dialect(odoo)  # cold probe — no prior dialect
+        change_msgs = [r for r in caplog.records
+                       if "reporting_enabled" in r.getMessage()
+                       and "re-probe changed" in r.getMessage()]
+        assert change_msgs == []
+
+        # Same schema again — re-probe but no flag change.
+        caplog.clear()
+        _engine.ledger_dialect(odoo)
+        change_msgs = [r for r in caplog.records
+                       if "re-probe changed" in r.getMessage()]
+        assert change_msgs == []
+
+        # Flag appears — exactly one change log line.
+        schema[0] = {
+            "reporting_enabled": {"type": "boolean"},
+            "debit": {"type": "float"},
+            "credit": {"type": "float"},
+        }
+        caplog.clear()
+        _engine.ledger_dialect(odoo)
+        change_msgs = [r for r in caplog.records
+                       if "re-probe changed" in r.getMessage()]
+        assert len(change_msgs) == 1
+        assert "False → True" in change_msgs[0].getMessage()
+
+        # Flag still present — no further change log.
+        caplog.clear()
+        _engine.ledger_dialect(odoo)
+        change_msgs = [r for r in caplog.records
+                       if "re-probe changed" in r.getMessage()]
+        assert change_msgs == []
+
+
 def test_counterparty_domain_uses_the_wizard_account_field():
     wizard = _engine.LedgerDialect({"amount_debit", "amount_credit",
                                     "reporting_account_code"})
