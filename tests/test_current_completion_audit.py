@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
 from pathlib import Path
 
+from scripts import generate_current_completion_audit as completion_audit
 from scripts.generate_current_completion_audit import (
     OUTPUT_PATHS,
     load_state,
@@ -171,6 +173,58 @@ def test_generated_completion_surfaces_are_in_sync():
     assert update_outputs(ROOT, check=True) == []
 
 
+def test_generated_surface_check_ignores_post_signing_source_commit(tmp_path, monkeypatch):
+    signed_state = load_state(ROOT)
+    signed_state.update(
+        {
+            "signed_tuple_present": True,
+            "signed_tuple_valid": True,
+            "signed_tuple_error": None,
+            "signed_tuple_owner_review_complete": True,
+            "signed_tuple_status": "successor_candidate",
+            "signed_tuple_required_holds": [
+                "native_linux_production_site_backup_restore_certification",
+                "optional_customer_connector_provider_and_channel_certifications",
+            ],
+            "promotion_attestation_present": False,
+            "promotion_attestation_valid": False,
+            "promotion_attestation_error": None,
+            "promotion_attestation": None,
+            "current_status": "SIGNED CANDIDATE / PRODUCTION HOLD",
+            "current_holds": [
+                "the detached exact-candidate promotion attestation is absent",
+                "native Linux production-site backup/restore certification remains required",
+                "customer-bound optional connector, provider, and channel certifications remain required",
+            ],
+        }
+    )
+    for relative, content in render_outputs(signed_state).items():
+        path = tmp_path / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+
+    # Simulate one extra committed source file beyond the signed manifest. The
+    # live validators reject the exact-source tuple and its bound attestation,
+    # but committed status surfaces must remain byte-stable for --check.
+    stale_state = deepcopy(signed_state)
+    stale_state.update(
+        {
+            "signed_tuple_valid": False,
+            "signed_tuple_error": "source manifest does not match after docs/post-signing-change.md",
+            "signed_tuple_owner_review_complete": False,
+            "signed_tuple_status": None,
+            "signed_tuple_required_holds": [],
+            "promotion_attestation_valid": False,
+            "promotion_attestation_error": "bound release tuple is stale",
+            "current_status": "HOLD",
+            "current_holds": ["the existing signed release tuple is stale for the current exact source graph"],
+        }
+    )
+    monkeypatch.setattr(completion_audit, "load_state", lambda _root: stale_state)
+
+    assert update_outputs(tmp_path, check=True) == []
+
+
 def test_generated_surfaces_keep_release_and_scope_claims_honest():
     state = load_state(ROOT)
     outputs = render_outputs(state)
@@ -181,12 +235,9 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert "expanded development graph" in joined.lower()
     assert "one-input fail-closed certifier is ready" in joined
     assert "make a1-linux-production-certify A1_LINUX_BACKUP_DIR=" in joined
-    if state["signed_tuple_valid"]:
-        assert "**Owner promotion review:** COMPLETE" in joined
-        assert "owner approval does not waive engineering" in joined
-        assert "production activation remains fail-closed until every signed non-owner hold passes" in joined
-    else:
-        assert "**Owner promotion review:** not proven by the current exact signed tuple" in joined
+    assert "**Owner promotion review:** assessed through the signed tuple at read time" in joined
+    assert "Owner approval never waives engineering" in joined
+    assert "production activation remains fail-closed and independent" in joined
     assert "owner promotion review remains required" not in joined
     assert "32,105/32,105" in joined
     assert "15,523" in joined
@@ -226,16 +277,11 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert "Cross-language and arbitrary installed-voice fallback are mechanically forbidden" in joined
     assert "real streaming first-audio latency" in joined
     assert "hardened digest-pinned on-prem profile" in joined
-    if state["signed_tuple_valid"]:
-        assert "signed successor candidate" in joined
-        assert "needs its own clean promotion run and signed tuple" not in joined
-        if state["promotion_attestation_valid"]:
-            assert "PASS / EXACT CANDIDATE ATTESTED" in joined
-            assert "Production approval remains false" in joined
-        else:
-            assert "attestation remains a promotion-time gate" in joined
-    elif state["signed_tuple_present"]:
-        assert "HOLD / STALE" in joined
+    assert "assessed at read time — run `python3 scripts/a1_release_tuple.py validate`" in joined
+    assert "assessed at read time — run `python3 scripts/a1_promotion_attestation.py validate`" in joined
+    assert "| Current signed release tuple | **VALID**" not in joined
+    assert "| Current signed release tuple | **HOLD / STALE**" not in joined
+    assert "PASS / EXACT CANDIDATE ATTESTED" not in joined
     assert "Meta Graph API `v25.0` is exact-pinned" in joined
     assert "customer-site Linux/egress certification" in joined
     assert "Generic value-free Linux amd64/arm64 passes" in joined
@@ -250,7 +296,7 @@ def test_generated_surfaces_do_not_embed_customer_specific_pilot_details():
         assert forbidden not in joined
 
 
-def test_gate_surface_reports_exact_detached_promotion_attestation() -> None:
+def test_gate_surface_defers_detached_promotion_attestation_to_read_time() -> None:
     state = load_state(ROOT)
     state["signed_tuple_valid"] = True
     state["promotion_attestation_present"] = True
@@ -278,9 +324,9 @@ def test_gate_surface_reports_exact_detached_promotion_attestation() -> None:
     }
 
     gates = render_gates(state)
-    assert "PASS / EXACT CANDIDATE ATTESTED" in gates
-    assert "973 host tests" in gates
-    assert "13/15 default/optional install tests" in gates
-    assert "91/106 upgrade tests" in gates
-    assert "91 restore tests" in gates
-    assert "Production approval remains false" in gates
+    assert "Current clean install, clone-upgrade, bundle, and restore | **ASSESSED AT READ TIME**" in gates
+    assert "python3 scripts/a1_promotion_attestation.py validate" in gates
+    assert "PASS / EXACT CANDIDATE ATTESTED" not in gates
+    assert "973 host tests" not in gates
+    assert "aaaaaaaaaaaa" not in gates
+    assert "bbbbbbbbbbbb" not in gates
