@@ -149,6 +149,27 @@ def test_ci_workflow_validator():
     assert p.returncode == 0, p.stdout
 
 
+def test_ci_workflow_validator_rejects_shallow_signed_source_checkout(tmp_path):
+    workflow = Path('.github/workflows/ci.yml').read_text(encoding='utf-8')
+    full_checkout = (
+        '      - uses: actions/checkout@v4\n'
+        '        with:\n'
+        '          # Release identity compares the PR merge commit with its parents.\n'
+        '          fetch-depth: 0\n'
+    )
+    assert full_checkout in workflow
+    shallow_workflow = tmp_path / 'ci.yml'
+    shallow_workflow.write_text(
+        workflow.replace(full_checkout, '      - uses: actions/checkout@v4\n'),
+        encoding='utf-8',
+    )
+
+    p = run('scripts/validate_ci_workflows.py', str(shallow_workflow))
+
+    assert p.returncode == 1
+    assert 'full history for signed-source merge identity' in p.stdout
+
+
 def test_release_evidence_generator(tmp_path):
     out = tmp_path / 'evidence.md'
     p = run('scripts/generate_release_evidence.py', '--root', '.', '--out', str(out))
