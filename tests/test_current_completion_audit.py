@@ -90,12 +90,18 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["wav_evaluation"]["customer_production_enabled"] is False
     assert (
         state["bank"]["connector"]["status"]
-        == "sandbox_data_plane_signed_projection_and_activation_contract_implemented"
+        == "sandbox_data_plane_signed_projection_activation_and_explicit_launcher_implemented"
     )
+    assert state["bank"]["connector"]["version"] == "0.5.0"
     assert state["bank"]["connector"]["request_method_allowlist"] == ["GET"]
     assert state["bank"]["connector"]["payment_or_write_operations_present"] is False
     assert state["bank"]["connector"]["normalized_projection_odoo_append_only"] is True
     assert state["bank"]["connector"]["normalized_projection_customer_enabled"] is False
+    assert state["bank"]["connector"]["sandbox_network_runner"] is True
+    assert state["bank"]["connector"]["explicit_network_approval_required"] is True
+    assert state["bank"]["connector"]["runtime_credentials_file_only"] is True
+    assert state["bank"]["connector"]["network_denied_without_customer_drop_in"] is True
+    assert state["bank"]["connector"]["live_provider_certified"] is False
     assert state["bank"]["application_plane"]["odoo_online_projection_present"] is True
     assert state["bank"]["application_plane"]["odoo_online_projection_enabled"] is False
     assert state["bank"]["linux_certification"]["status"] == "pass_provider_off_native_linux_matrix"
@@ -107,6 +113,7 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["bank"]["provider_activation"]["production_receipt_present"] is False
     assert state["bank"]["provider_activation"]["production_enabled"] is False
     assert state["bank"]["activation_gates"]["all_currently_satisfied"] is False
+    assert state["bank"]["activation_gates"]["sandbox_network_launcher_implementation"] == "satisfied"
     assert state["voice_development"]["voice_stt"]["status"] == "pass_dual_arch_native_linux_runtime_candidates"
     assert state["voice_development"]["architecture_matrix"]["runtime_candidate_platforms"] == [
         "linux/amd64",
@@ -275,7 +282,7 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert "4 popular free OCA modules" in joined
     assert "21 high-visibility candidates" in joined
     assert "Odoo Apps marketplace admission | **PASS**" in joined
-    assert "SIGNED PROJECTION + ACTIVATION CERTIFIER + PROVIDER-OFF LINUX PASS / ACTIVATION HOLD" in joined
+    assert "EXPLICIT SANDBOX RUNNER + SIGNED PROJECTION + ACTIVATION CERTIFIER / LIVE HOLD" in joined
     assert "no production receipt exists" in joined.lower()
     assert "reconciliation before cursor advance" in joined
     assert "No broad administrator account, silent fallback, or guessed nearest version" in joined

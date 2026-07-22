@@ -97,10 +97,13 @@ def _owner_file(path: Path, *, maximum: int) -> bytes:
         if (
             not stat.S_ISREG(before.st_mode)
             or before.st_uid != os.getuid()
-            or stat.S_IMODE(before.st_mode) != 0o600
+            or stat.S_IMODE(before.st_mode) not in {0o400, 0o600}
             or not 0 < before.st_size <= maximum
         ):
-            raise BankSyncError("signing_key_permissions", "bank inbox signing key must be mode 0600")
+            raise BankSyncError(
+                "signing_key_permissions",
+                "bank inbox signing key must be owner-only mode 0400 or 0600",
+            )
         chunks: list[bytes] = []
         remaining = maximum + 1
         while remaining:

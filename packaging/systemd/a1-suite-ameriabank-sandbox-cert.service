@@ -1,0 +1,51 @@
+[Unit]
+Description=A1 Suite explicit Ameriabank sandbox certification sync
+After=network-online.target
+Wants=network-online.target
+ConditionPathIsDirectory=/opt/a1-suite/current
+
+[Service]
+Type=oneshot
+User=a1-bank
+Group=a1-bank
+UMask=0077
+WorkingDirectory=/opt/a1-suite/current
+StateDirectory=a1-suite-ameriabank
+StateDirectoryMode=0700
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONPATH=/opt/a1-suite/current:/opt/a1-suite/current/connectors/a1_bank_readonly
+EnvironmentFile=/etc/a1-suite/ameriabank-sandbox-cert.env
+LoadCredential=bank-runtime:/etc/a1-suite/private/ameriabank/runtime-credential.json
+LoadCredential=inbox-signing-key:/etc/a1-suite/private/ameriabank/inbox-signing-key.pem
+ExecStart=/usr/bin/python3 -m a1_bank_readonly sync-sandbox --onboarding ${A1_BANK_ONBOARDING} --contract ${A1_BANK_CONTRACT} --state ${A1_BANK_STATE} --inbox ${A1_BANK_INBOX} --audit-log ${A1_BANK_AUDIT_LOG} --through-date ${A1_BANK_THROUGH_DATE} --initial-start-date ${A1_BANK_INITIAL_START_DATE} --systemd-credentials --approve-networked-sandbox-sync
+TimeoutStartSec=4h
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectClock=true
+ProtectControlGroups=true
+ProtectHome=true
+ProtectHostname=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectSystem=strict
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RemoveIPC=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+IPAddressAllow=localhost
+IPAddressDeny=any
+LimitNOFILE=256
+TasksMax=16
+MemoryMax=512M
+MemorySwapMax=0
+LimitCORE=0
+
+# Deliberately not enableable. Each networked sandbox run is an explicit operator action.

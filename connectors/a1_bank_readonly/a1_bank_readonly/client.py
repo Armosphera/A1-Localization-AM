@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import ssl
+import stat
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
+from pathlib import Path
 from types import MappingProxyType
 from typing import Any, Protocol
 
@@ -56,6 +59,123 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 class UrllibGetTransport:
     """GET-only transport with no proxy inheritance and no redirects."""
 
+    def __init__(
+        self,
+        *,
+        tls_minimum: str | None = None,
+        client_certificate_path: Path | None = None,
+        client_private_key_path: Path | None = None,
+        expected_certificate_sha256: str | None = None,
+    ) -> None:
+        supplied = (client_certificate_path, client_private_key_path, expected_certificate_sha256)
+        if any(item is not None for item in supplied) and not all(item is not None for item in supplied):
+            raise BankSyncError("mtls_material_incomplete", "bank mTLS material is incomplete")
+        if tls_minimum not in {None, "TLSv1.2", "TLSv1.3"}:
+            raise BankSyncError("tls_minimum_invalid", "bank TLS minimum is invalid")
+        self._tls_minimum = tls_minimum
+        self._context = self._build_context(
+            tls_minimum=tls_minimum or "TLSv1.2",
+            client_certificate_path=client_certificate_path,
+            client_private_key_path=client_private_key_path,
+            expected_certificate_sha256=expected_certificate_sha256,
+        )
+
+    @staticmethod
+    def _secure_identity(path: Path, *, label: str, maximum_bytes: int) -> tuple[Path, os.stat_result, bytes]:
+        expanded = Path(path).expanduser()
+        if not expanded.is_absolute():
+            raise BankSyncError("mtls_path_invalid", f"bank {label} path must be absolute")
+        candidate = Path(os.path.abspath(str(expanded)))
+        flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0)
+        try:
+            descriptor = os.open(candidate, flags)
+        except OSError as exc:
+            raise BankSyncError("mtls_material_unavailable", f"bank {label} cannot be opened") from exc
+        try:
+            before = os.fstat(descriptor)
+            if (
+                not stat.S_ISREG(before.st_mode)
+                or before.st_uid != os.geteuid()
+                or stat.S_IMODE(before.st_mode) not in {0o400, 0o600}
+                or not 0 < before.st_size <= maximum_bytes
+            ):
+                raise BankSyncError(
+                    "mtls_material_permissions",
+                    f"bank {label} must be an owner-only mode 0400 or 0600 regular file",
+                )
+            chunks: list[bytes] = []
+            remaining = maximum_bytes + 1
+            while remaining:
+                chunk = os.read(descriptor, min(64 * 1024, remaining))
+                if not chunk:
+                    break
+                chunks.append(chunk)
+                remaining -= len(chunk)
+            payload = b"".join(chunks)
+            after = os.fstat(descriptor)
+            if len(payload) > maximum_bytes or (
+                before.st_dev,
+                before.st_ino,
+                before.st_size,
+                before.st_mtime_ns,
+            ) != (
+                after.st_dev,
+                after.st_ino,
+                after.st_size,
+                after.st_mtime_ns,
+            ):
+                raise BankSyncError("mtls_material_changed", f"bank {label} changed while read")
+            return candidate, after, payload
+        finally:
+            os.close(descriptor)
+
+    @classmethod
+    def _build_context(
+        cls,
+        *,
+        tls_minimum: str,
+        client_certificate_path: Path | None,
+        client_private_key_path: Path | None,
+        expected_certificate_sha256: str | None,
+    ) -> ssl.SSLContext:
+        context = ssl.create_default_context()
+        context.minimum_version = (
+            ssl.TLSVersion.TLSv1_3 if tls_minimum == "TLSv1.3" else ssl.TLSVersion.TLSv1_2
+        )
+        if client_certificate_path is None:
+            return context
+        certificate, certificate_before, certificate_payload = cls._secure_identity(
+            client_certificate_path,
+            label="mTLS certificate",
+            maximum_bytes=256 * 1024,
+        )
+        private_key, private_key_before, _private_key_payload = cls._secure_identity(
+            client_private_key_path,  # type: ignore[arg-type]
+            label="mTLS private key",
+            maximum_bytes=256 * 1024,
+        )
+        if hashlib.sha256(certificate_payload).hexdigest() != expected_certificate_sha256:
+            raise BankSyncError("mtls_certificate_mismatch", "bank mTLS certificate differs from the profile")
+        try:
+            context.load_cert_chain(certfile=str(certificate), keyfile=str(private_key))
+        except (OSError, ssl.SSLError) as exc:
+            raise BankSyncError("mtls_material_invalid", "bank mTLS identity cannot be loaded") from exc
+        for path, before, label in (
+            (certificate, certificate_before, "mTLS certificate"),
+            (private_key, private_key_before, "mTLS private key"),
+        ):
+            try:
+                after = os.lstat(path)
+            except OSError as exc:
+                raise BankSyncError("mtls_material_changed", f"bank {label} changed while loaded") from exc
+            if (
+                stat.S_ISLNK(after.st_mode)
+                or (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)
+                != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns)
+            ):
+                raise BankSyncError("mtls_material_changed", f"bank {label} changed while loaded")
+        return context
+
     def get(
         self,
         *,
@@ -69,13 +189,11 @@ class UrllibGetTransport:
     ) -> bytes:
         encoded = urllib.parse.urlencode(sorted(query.items()), doseq=False, safe="")
         url = f"{origin}{path}" + (f"?{encoded}" if encoded else "")
-        context = ssl.create_default_context()
-        context.minimum_version = (
-            ssl.TLSVersion.TLSv1_3 if tls_minimum == "TLSv1.3" else ssl.TLSVersion.TLSv1_2
-        )
+        if self._tls_minimum is not None and tls_minimum != self._tls_minimum:
+            raise BankTransportError("bank TLS policy differs from the certified launcher")
         opener = urllib.request.build_opener(
             urllib.request.ProxyHandler({}),
-            urllib.request.HTTPSHandler(context=context),
+            urllib.request.HTTPSHandler(context=self._context),
             _NoRedirect(),
         )
         request = urllib.request.Request(url, method="GET", headers=dict(headers))
@@ -169,9 +287,8 @@ class BankApiClient:
         self.monotonic = monotonic
         self._last_request_at: float | None = None
 
-    @staticmethod
-    def _headers(value: Mapping[str, str]) -> Mapping[str, str]:
-        if not isinstance(value, Mapping) or not value:
+    def _headers(self, value: Mapping[str, str]) -> Mapping[str, str]:
+        if not isinstance(value, Mapping):
             raise BankSyncError("authentication_headers_missing", "bank authentication headers are unavailable")
         result: dict[str, str] = {"Accept": "application/json"}
         seen = {"accept"}
@@ -189,6 +306,17 @@ class BankApiClient:
                 raise BankSyncError("authentication_headers_invalid", "bank authentication headers are invalid")
             seen.add(lowered)
             result[name] = item
+        requires_oauth = "oauth2" in self.profile.authentication_method
+        has_authorization = "authorization" in seen
+        if requires_oauth != has_authorization:
+            raise BankSyncError(
+                "authentication_headers_invalid",
+                "bank authentication headers differ from the certified method",
+            )
+        if requires_oauth:
+            authorization = next(value for name, value in result.items() if name.lower() == "authorization")
+            if not authorization.startswith("Bearer ") or len(authorization) <= len("Bearer "):
+                raise BankSyncError("authentication_headers_invalid", "bank bearer authorization is invalid")
         return MappingProxyType(result)
 
     def _request(self, *, operation: BankApiOperation, query: dict[str, str]) -> bytes:

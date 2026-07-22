@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Added bank connector 0.5.0 explicit sandbox certification runs. Exact
+  OAuth bearer and optional mTLS material now load only from owner-only files
+  or systemd credentials, mTLS certificates are profile-hash-bound, each run
+  requires an explicit operator flag and appends value-free audit evidence,
+  and existing immutable/reconciliation publication controls remain
+  authoritative. The hardened one-shot systemd unit denies non-local network
+  access until an exact customer IP drop-in is reviewed and cannot be enabled
+  as a recurring service. No production endpoint, credential, customer
+  activation, or provider certification is shipped.
 - Added Armsoft mirror connector 0.10.0 reconciliation-gated hybrid trace
   candidates. The existing exact-version route authority is now joined by an
   owner-only complete document-type policy, independently bound REST and SQL

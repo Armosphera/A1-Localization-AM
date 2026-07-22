@@ -290,8 +290,9 @@ def load_state(root: Path) -> dict[str, Any]:
     )
     _require(
         bank_connector.get("name") == "a1_bank_readonly"
-        and bank_connector.get("version") == "0.4.0"
-        and bank_connector.get("status") == "sandbox_data_plane_signed_projection_and_activation_contract_implemented"
+        and bank_connector.get("version") == "0.5.0"
+        and bank_connector.get("status")
+        == "sandbox_data_plane_signed_projection_activation_and_explicit_launcher_implemented"
         and bank_connector.get("normalized_projection_bundle") == "canonical_signed_zip"
         and bank_connector.get("normalized_projection_signature") == "Ed25519"
         and bank_connector.get("request_method_allowlist") == ["GET"]
@@ -316,6 +317,11 @@ def load_state(root: Path) -> dict[str, Any]:
                 "normalized_projection_odoo_append_only",
                 "reconciliation_before_cursor_advance",
                 "cursor_advance_atomic_with_publication",
+                "sandbox_network_runner",
+                "explicit_network_approval_required",
+                "runtime_credentials_file_only",
+                "mtls_certificate_hash_bound",
+                "network_denied_without_customer_drop_in",
             )
         )
         and all(
@@ -327,6 +333,7 @@ def load_state(root: Path) -> dict[str, Any]:
                 "native_odoo_accounting_writes",
                 "mcp_or_model_required",
                 "normalized_projection_customer_enabled",
+                "live_provider_certified",
             )
         ),
         "Ameriabank sandbox connector claims are incomplete or unsafe",
@@ -383,6 +390,7 @@ def load_state(root: Path) -> dict[str, Any]:
         }
         and bank_activation.get("production_scheduler") == "disabled"
         and bank_activation.get("generic_provider_off_linux_matrix") == "satisfied"
+        and bank_activation.get("sandbox_network_launcher_implementation") == "satisfied"
         and bank_activation.get("network_enabled_provider_launcher_linux_amd64") == "required"
         and bank_activation.get("network_enabled_provider_launcher_linux_arm64") == "required"
         and bank_activation.get("all_currently_satisfied") is False,
@@ -1470,7 +1478,7 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         (
             "Dynamic cash flow and familiar workbook intake",
             "FILE AND SIGNED PROJECTION INTAKE IMPLEMENTED / LIVE API HOLD",
-            "The contract-locked GET-only connector preserves signed raw pages, immutable normalized versions, an overlap cursor, idempotency, retries, and reconciliation before cursor advance. Its canonical signed normalized bundle enters an append-only Odoo cash-flow projection with deterministic quarantine and no native accounting writes. A provider-off native Linux amd64/arm64 matrix passes for the exact runtime tree. The signed customer/provider activation certifier now binds the exact release, connector, ten external gates, and latest reconciled projection, but no production receipt exists. Live activation remains HOLD for the exact bank contract, sandbox source-to-A1 tie-out, network-enabled signed launchers, IP allowlist, secret-store evidence, customer reconciliation, and signed provider tuple.",
+            "The contract-locked GET-only connector preserves signed raw pages, immutable normalized versions, an overlap cursor, idempotency, retries, and reconciliation before cursor advance. Its canonical signed normalized bundle enters an append-only Odoo cash-flow projection with deterministic quarantine and no native accounting writes. A provider-off native Linux amd64/arm64 matrix passes for the exact runtime tree. Version 0.5.0 adds an explicit sandbox-only OAuth/mTLS runner, value-free audit, systemd credentials, and a one-shot unit that denies non-local egress until an exact customer drop-in is reviewed. The signed customer/provider activation certifier binds the exact release, connector, ten external gates, and latest reconciled projection, but no production receipt exists. Live activation remains HOLD for the exact private bank contract, sandbox source-to-A1 tie-out, customer-native network-enabled amd64/arm64 receipts, IP allowlist, secret-store evidence, customer reconciliation, and signed provider tuple.",
             "`addons_a1/a1_suite_dynamic_cashflow`, `connectors/a1_bank_readonly`, `release/ameriabank_readonly_development.yml`, `docs/runbooks/ameriabank_readonly_onboarding.md`",
         ),
         (
@@ -1733,7 +1741,7 @@ def render_parity(state: dict[str, Any]) -> str:
                 "| Studio / low-code | Implemented governed scalar configuration baseline; generic builder deferred. |",
                 f"| Marketplace apps | Certified discovery baseline: {state['marketplace']['summary']['admitted']} popular free OCA modules are exact-pin-bound ({state['marketplace']['summary']['admitted_default']} default, {state['marketplace']['summary']['admitted_optional']} optional); {state['marketplace']['summary']['rejected']} reviewed candidates are explicitly rejected. Popularity never auto-admits code. |",
                 "| Armsoft connectivity | Selectable file, database, online API, or hybrid profile; online has signed acquisition scheduling plus a durable exact-request handoff to a network-disabled, secret-free, append-only application stager. Hybrid additionally has a complete-document-type, latest-SQL-reconciled, append-only trace candidate with bounded owner diagnostics. Full customer-wide reconciliation, signed production activation, production projection/cursor, and per-customer certification remain pending. |",
-                "| Bank cash-flow connectivity | Signed append-only projection, fail-closed customer/provider activation certifier, and provider-off Linux amd64/arm64 packaging pass; no production receipt exists and every live bank/customer tuple remains contract, sandbox, launcher, secret-store, reconciliation, and activation gated. |",
+                "| Bank cash-flow connectivity | Signed append-only projection, fail-closed customer/provider activation certifier, provider-off Linux amd64/arm64 packaging, and an explicit deny-by-default sandbox runner pass; no production receipt exists and every live bank/customer tuple remains private-contract, sandbox, customer-native launcher, secret-store, reconciliation, and activation gated. |",
                 "",
                 "The current expanded profile's promotion state is assessed at read time — run "
                 "`python3 scripts/a1_release_tuple.py validate` and "
@@ -1788,7 +1796,7 @@ def render_gates(state: dict[str, Any]) -> str:
                 f"{state['coa_h3_completion']['source_anomaly_count']} anomaly dispositions are hash-bound and promoted; native Odoo accounting remains unauthorized. |",
                 "| Armsoft database mirror | **OPTIONAL HOLD** | Exact customer profile, source rights, read-only principal proof, full reconciliation, Linux, H2, and signed connector tuple. |",
                 "| Armsoft online API / hybrid | **SIGNED TRACE PUBLICATION CERTIFIER / CUSTOMER ACTIVATION HOLD** | Connector 0.11.0 adds a short-lived Ed25519 customer activation, append-only trace publication, and transactional monotonic trace cursor over the complete reconciled candidate. Backdated corrections cannot regress the cursor. SQL remains the sole financial projection; published trace rows carry keys and hashes only. No customer receipt exists, so customer policy/route evidence, full dual-source reconciliation, entitlement, customer-native Linux, H5/rights, recovery, exact release identity, and scoped activation remain required before publication. No silent fallback, amount-only link, guessed document type, source write, or native Odoo accounting write. |",
-                "| Ameriabank live feed | **SIGNED PROJECTION + ACTIVATION CERTIFIER + PROVIDER-OFF LINUX PASS / ACTIVATION HOLD** | Generic GET-only acquisition, signed raw evidence, immutable normalized versions, cursor safety, reconciliation, append-only Odoo cash-flow projection, a fail-closed signed customer/provider certifier, and provider-off Linux amd64/arm64 packaging pass. No production receipt exists; exact bank agreement/API/sandbox tie-out, network-enabled signed launchers, IP allowlist, customer tie-out, secret store, and provider tuple remain required. |",
+                "| Ameriabank live feed | **EXPLICIT SANDBOX RUNNER + SIGNED PROJECTION + ACTIVATION CERTIFIER / LIVE HOLD** | Generic GET-only acquisition, signed raw evidence, immutable normalized versions, cursor safety, reconciliation, append-only Odoo cash-flow projection, a fail-closed signed customer/provider certifier, provider-off Linux amd64/arm64 packaging, and a deny-by-default OAuth/mTLS sandbox runner pass. No production receipt exists; exact private bank agreement/API/sandbox tie-out, customer-native network-enabled amd64/arm64 receipts, IP allowlist, customer tie-out, secret store, and provider tuple remain required. |",
                 "| Telegram | **SIGNED ACTIVATION CERTIFIER / PROVIDER DISABLED / CUSTOMER HOLD** | Version 0.3.0 is disabled by default and requires a short-lived Ed25519 receipt bound to the exact customer, bot, registry, contract, signed release, features, retention, Unix gateway, and nine distinct evidence gates plus two when voice is enabled. Systemd revalidates everything before startup. No receipt, credential, registry, or provider activation exists; owner authorization closes only the owner gate. |",
                 "| WhatsApp | **EXACT ACTIVATION CERTIFIER / PROVIDER DISABLED / CUSTOMER ACTIVATION HOLD** | Version 0.3.0 uses 31-day Ed25519 receipts, exact signed A1 release binding, canonical owner-only gate receipts, and a systemd preflight. Production additionally requires a semantically validated signed component archive and exact copilot socket. Generic value-free Linux amd64/arm64 passes; no customer-bound Ed25519 production receipt, credential, registry, provider call, or production enablement exists, and owner authorization closes only the owner gate. |",
                 "| Community Copilot / legal RAG | **SIGNED ACTIVATION CERTIFIER IMPLEMENTED / EXACT ATE-2 CANDIDATE / PRODUCTION HOLD** | Direct production booleans are rejected. A systemd preflight now requires a short-lived Ed25519 receipt bound to the customer identities, exact signed release, reviewed production corpus and indexes, provider route, production evaluation, and nine distinct evidence gates. No production receipt is present. The model-off Linux amd64/arm64 matrix and 51-case ATE-2 development benchmark pass; ATE-2 remains ranking-only. Commercial rights, reviewed production sources, native customer-site evidence, expert review, production evaluation, customer policy, provider tuple, and scoped owner activation remain required. |",
@@ -1838,7 +1846,7 @@ def render_handoff(state: dict[str, Any]) -> str:
             "- Voice STT consented Armenian business-language quality certification and a signed deployment tuple; both supported Linux architectures currently pass only the non-promoting model-load candidate gate.",
             "- Natural Eastern Armenian TTS now has an exact no-fallback runtime candidate that passes model-load synthesis on Linux amd64 and arm64 plus a 12-case business listening packet, but no production default; training-data/commercial rights, completed native listening, finance-number pronunciation, real streaming first-audio latency, provider/customer activation, and a signed successor tuple remain mandatory.",
             "- Armsoft online API/hybrid customer policy and route evidence, complete dual-source reconciliation, signed production activation, production cursor, scheduler activation, and per-customer certification.",
-            "- Ameriabank agreement/sandbox, network-enabled launcher, secret-store, customer reconciliation, and provider-tuple controls; the generic provider-off Linux matrix already passes both architectures.",
+            "- Ameriabank agreement/sandbox, customer-native execution of the packaged deny-by-default network runner on amd64/arm64, secret-store, customer reconciliation, and provider-tuple controls; the generic provider-off Linux matrix and explicit sandbox runner implementation already pass.",
             "- Telegram exact bot registration, sender/privacy review, customer-native Linux, bounded egress, sidecar and secret-store certification, rollback, and optional model/voice evidence; the signed certifier and systemd preflight are implemented, but no customer receipt or provider activation exists.",
             "- WhatsApp Business registration, sender/privacy review, customer-site Linux and egress evidence, exact component release tuple, private credentials, and customer-bound Ed25519 production activation; the generic model-off Linux matrix already passes both architectures.",
             "- Community copilot commercial corpus rights, reviewed production corpus, native customer-site evidence, expert review, a >=100-case production evaluation, exact customer policy, provider tuple, and scoped owner activation. The fail-closed Ed25519 certifier and systemd preflight are implemented but no production receipt exists; the exact ATE-2 snapshot, candidate Linux runs, retrieval-only implementation, 51-case development benchmark, protected acquisition contract, immutable corpus contract, and generic model-off Linux matrix already pass.",
