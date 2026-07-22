@@ -417,6 +417,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_armsoft_source.py \
     tests/test_armsoft_mcp.py \
     tests/test_copilot_gateway.py \
+    tests/test_bridge_stack_health.py \
     tests/test_a1_agent.py \
     tests/test_wav_am_adapter.py \
     tests/test_copilot_linux_certification.py \
@@ -544,6 +545,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_armsoft_source.py \
     tests/test_armsoft_mcp.py \
     tests/test_copilot_gateway.py \
+    tests/test_bridge_stack_health.py \
     tests/test_a1_agent.py \
     tests/test_wav_am_adapter.py \
     tests/test_copilot_linux_certification.py \
