@@ -10,7 +10,9 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import os
 import re
+import stat
 import uuid
 from collections import Counter, defaultdict
 from collections.abc import Mapping, Sequence
@@ -42,19 +44,25 @@ from .online_document_detail import (
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_HYBRID_RECONCILIATION_LOCK = PACKAGE_ROOT / "online_hybrid_reconciliation_lock.json"
 DEFAULT_HYBRID_RECONCILIATION_DIGEST = PACKAGE_ROOT / "online_hybrid_reconciliation_lock.sha256"
-ROUTE_DISPOSITIONS = frozenset({"exact-hybrid-candidate", "requires-review"})
+ROUTE_DISPOSITIONS = frozenset({"exact-hybrid-candidate", "profile-certification-required", "requires-review"})
+RESULT_DISPOSITIONS = ROUTE_DISPOSITIONS | {"profile-certified-hybrid-candidate"}
 VALUE_KINDS = frozenset({"date", "decimal", "integer", "material_key", "text"})
 ISSUE_CODE_RE = re.compile(r"[A-Z][A-Z0-9_]{2,95}\Z")
 FIELD_RE = re.compile(r"[A-Za-z][A-Za-z0-9_]{0,63}\Z")
 MAX_ENTITIES = 5_000_000
 MAX_API_PAGES = 10_000
 MAX_API_PAGE_BYTES = 20 * 1024 * 1024
+MAX_ROUTE_AUTHORITY_BYTES = 128 * 1024
+GLOBALLY_EXACT_ROUTES = frozenset({"invoice", "materials_movement", "storage_input_order"})
+PROFILE_CERTIFIABLE_ROUTES = frozenset({"retail_sale", "transfer_invoice"})
 
 EXPECTED_ROUTE_IDENTITIES = MappingProxyType(
     {
         "invoice": ("outbound_invoice_line", "sourceRowId", "source_row_id"),
         "materials_movement": ("material_movement", "sourceRowId", "source_row_id"),
+        "retail_sale": ("outbound_invoice_line", "sourceRowId", "source_row_id"),
         "storage_input_order": ("material_receipt", "sourceRowId", "source_row_id"),
+        "transfer_invoice": ("outbound_invoice_line", "sourceRowId", "source_row_id"),
     }
 )
 EXPECTED_TRANSACTION_FIELDS = (
@@ -105,6 +113,29 @@ EXPECTED_ROUTE_CONTROLS = MappingProxyType(
                 "sourceRowId": ("source_row_id", "integer"),
             },
         },
+        "retail_sale": {
+            "header": {
+                "documentDate": ("date", "date"),
+                "documentNumber": ("document_number", "text"),
+                "documentState": ("document_state", "integer"),
+                "documentTotalAmount": ("amount", "decimal"),
+            },
+            "line": {
+                "discountPercent": ("discount", "decimal"),
+                "expenseAccount": ("expense_account", "text"),
+                "incomeAccount": ("income_account", "text"),
+                "itemId": ("source_item_id", "integer"),
+                "itemName": ("item_name", "text"),
+                "itemType": ("source_item_type", "integer"),
+                "lineAmount": ("amount", "decimal"),
+                "quantity": ("quantity", "decimal"),
+                "sourceRowId": ("source_row_id", "integer"),
+                "sourceRowNumber": ("source_row_number", "integer"),
+                "unit": ("unit_brief", "text"),
+                "unitPrice": ("unit_price", "decimal"),
+                "warehouseCode": ("storage_code", "text"),
+            },
+        },
         "storage_input_order": {
             "header": {
                 "documentDate": ("date", "date"),
@@ -119,6 +150,27 @@ EXPECTED_ROUTE_CONTROLS = MappingProxyType(
                 "sourceRowId": ("source_row_id", "integer"),
                 "sourceRowNumber": ("source_row_number", "integer"),
                 "unitPrice": ("unit_cost", "decimal"),
+            },
+        },
+        "transfer_invoice": {
+            "header": {
+                "documentDate": ("date", "date"),
+                "documentNumber": ("document_number", "text"),
+                "documentState": ("document_state", "integer"),
+                "documentTotalAmount": ("amount", "decimal"),
+            },
+            "line": {
+                "discountPercent": ("discount", "decimal"),
+                "itemId": ("source_item_id", "integer"),
+                "itemName": ("item_name", "text"),
+                "itemType": ("source_item_type", "integer"),
+                "lineAmount": ("amount", "decimal"),
+                "quantity": ("quantity", "decimal"),
+                "sourceRowId": ("source_row_id", "integer"),
+                "sourceRowNumber": ("source_row_number", "integer"),
+                "unit": ("unit_brief", "text"),
+                "unitPrice": ("unit_price", "decimal"),
+                "warehouseCode": ("storage_code", "text"),
             },
         },
     }
@@ -205,9 +257,7 @@ class HybridReconciliationContract:
         document_contract: AccountantDocumentDetailContract | None = None,
         mirror_contract: MirrorContract | None = None,
     ) -> HybridReconciliationContract:
-        online_contract = online_contract or AccountantApiContract.load(
-            DEFAULT_ONLINE_LOCK, DEFAULT_ONLINE_DIGEST
-        )
+        online_contract = online_contract or AccountantApiContract.load(DEFAULT_ONLINE_LOCK, DEFAULT_ONLINE_DIGEST)
         document_contract = document_contract or AccountantDocumentDetailContract.load(
             DEFAULT_DOCUMENT_DETAIL_LOCK, DEFAULT_DOCUMENT_DETAIL_DIGEST
         )
@@ -251,9 +301,8 @@ class HybridReconciliationContract:
             not isinstance(payload, dict)
             or set(payload) != expected_top
             or payload.get("schema_version") != 1
-            or payload.get("contract_version") != "0.3.0"
-            or payload.get("source_family")
-            != "armsoft-accountant9-rest-over-authoritative-sql-mirror"
+            or payload.get("contract_version") != "0.4.0"
+            or payload.get("source_family") != "armsoft-accountant9-rest-over-authoritative-sql-mirror"
             or payload.get("online_contract_sha256") != online_contract.digest
             or payload.get("document_detail_contract_sha256") != document_contract.digest
             or payload.get("sql_mirror_contract_sha256") != mirror_contract.digest
@@ -264,8 +313,7 @@ class HybridReconciliationContract:
         transaction = payload.get("transaction_control")
         if (
             not isinstance(transaction, dict)
-            or set(transaction)
-            != {"control_fields", "dataset", "identity_claim", "request_policy", "row_coalescing"}
+            or set(transaction) != {"control_fields", "dataset", "identity_claim", "request_policy", "row_coalescing"}
             or transaction.get("dataset") != "transactions"
             or transaction.get("request_policy") != "unfiltered_bounded_date_window"
             or transaction.get("identity_claim") != "control_multiset_only"
@@ -313,28 +361,30 @@ class HybridReconciliationContract:
                     or line_controls
                 ):
                     raise ContractError(f"Armsoft unsupported hybrid route {route} claims a projection")
-            elif (
-                disposition != "exact-hybrid-candidate"
-                or (target_entity_type, api_identity_field, target_identity_field) != expected_identity
-                or api_identity_field not in document_contract.operations[route].line_field_map.values()
-                or target_entity_type
-                not in {"material_receipt", "material_movement", "outbound_invoice_line"}
-                or not header_controls
-                or not line_controls
-                or api_identity_field not in line_controls
-                or line_controls[api_identity_field].target_field != target_identity_field
-                or {
-                    source: (binding.target_field, binding.value_kind)
-                    for source, binding in header_controls.items()
-                }
-                != EXPECTED_ROUTE_CONTROLS[route]["header"]
-                or {
-                    source: (binding.target_field, binding.value_kind)
-                    for source, binding in line_controls.items()
-                }
-                != EXPECTED_ROUTE_CONTROLS[route]["line"]
-            ):
-                raise ContractError(f"Armsoft exact hybrid route {route} identity drifted")
+            else:
+                expected_disposition = (
+                    "exact-hybrid-candidate" if route in GLOBALLY_EXACT_ROUTES else "profile-certification-required"
+                )
+                if route not in GLOBALLY_EXACT_ROUTES | PROFILE_CERTIFIABLE_ROUTES:
+                    raise ContractError(f"Armsoft hybrid route {route} has no authority policy")
+                if (
+                    disposition != expected_disposition
+                    or (target_entity_type, api_identity_field, target_identity_field) != expected_identity
+                    or api_identity_field not in document_contract.operations[route].line_field_map.values()
+                    or target_entity_type not in {"material_receipt", "material_movement", "outbound_invoice_line"}
+                    or not header_controls
+                    or not line_controls
+                    or api_identity_field not in line_controls
+                    or line_controls[api_identity_field].target_field != target_identity_field
+                    or {
+                        source: (binding.target_field, binding.value_kind)
+                        for source, binding in header_controls.items()
+                    }
+                    != EXPECTED_ROUTE_CONTROLS[route]["header"]
+                    or {source: (binding.target_field, binding.value_kind) for source, binding in line_controls.items()}
+                    != EXPECTED_ROUTE_CONTROLS[route]["line"]
+                ):
+                    raise ContractError(f"Armsoft exact hybrid route {route} identity drifted")
             routes[route] = HybridRouteBinding(
                 route=route,
                 disposition=disposition,
@@ -381,6 +431,299 @@ class HybridReconciliationContract:
                 value_kind=spec["value_kind"],
             )
         return result
+
+
+@dataclass(frozen=True)
+class HybridRouteAuthorityBinding:
+    route: str
+    document_types: tuple[str, ...]
+    target_entity_type: str
+    source_table: str
+    evidence_sha256: str
+
+    def __post_init__(self) -> None:
+        canonical_types: list[str] = []
+        for value in self.document_types:
+            if not isinstance(value, str):
+                raise ContractError("Armsoft hybrid route authority document type is invalid")
+            try:
+                canonical = str(integer(value, field="route authority document type", signed=False))
+            except SourceError as exc:
+                raise ContractError("Armsoft hybrid route authority document type is invalid") from exc
+            canonical_types.append(canonical)
+        if (
+            not self.route
+            or self.route not in PROFILE_CERTIFIABLE_ROUTES
+            or not canonical_types
+            or tuple(sorted(set(canonical_types), key=int)) != tuple(canonical_types)
+            or not FIELD_RE.fullmatch(self.target_entity_type)
+            or re.fullmatch(r"[A-Z][A-Z0-9_]{0,63}", self.source_table) is None
+            or SHA256_RE.fullmatch(self.evidence_sha256) is None
+        ):
+            raise ContractError("Armsoft hybrid route authority binding is invalid")
+
+
+@dataclass(frozen=True)
+class HybridRouteAuthority:
+    authority_id: str
+    authority_generation: int
+    profile_id: str
+    profile_generation: int
+    source_company_code: str
+    source_product: str
+    source_edition: str
+    source_version: str
+    source_build: str
+    base_profile_sha256: str
+    document_profile_sha256: str
+    hybrid_contract_sha256: str
+    sql_mirror_contract_sha256: str
+    profile_admission_receipt_sha256: str
+    route_bindings: Mapping[str, HybridRouteAuthorityBinding]
+
+    def __post_init__(self) -> None:
+        if (
+            not SAFE_ID.fullmatch(self.authority_id)
+            or not SAFE_ID.fullmatch(self.profile_id)
+            or not SAFE_ID.fullmatch(self.source_company_code)
+            or isinstance(self.authority_generation, bool)
+            or not isinstance(self.authority_generation, int)
+            or not 1 <= self.authority_generation <= 1_000_000
+            or isinstance(self.profile_generation, bool)
+            or not isinstance(self.profile_generation, int)
+            or not 1 <= self.profile_generation <= 1_000_000
+            or not isinstance(self.route_bindings, Mapping)
+            or not self.route_bindings
+        ):
+            raise ContractError("Armsoft hybrid route authority identity is invalid")
+        for value in (self.source_product, self.source_edition, self.source_version, self.source_build):
+            if (
+                not isinstance(value, str)
+                or not value
+                or value != value.strip()
+                or len(value) > 128
+                or any(ord(character) < 32 or ord(character) == 127 for character in value)
+            ):
+                raise ContractError("Armsoft hybrid route authority source identity is invalid")
+        for value in (
+            self.base_profile_sha256,
+            self.document_profile_sha256,
+            self.hybrid_contract_sha256,
+            self.sql_mirror_contract_sha256,
+            self.profile_admission_receipt_sha256,
+        ):
+            if SHA256_RE.fullmatch(value) is None:
+                raise ContractError("Armsoft hybrid route authority digest is invalid")
+        normalized: dict[str, HybridRouteAuthorityBinding] = {}
+        for route, binding in self.route_bindings.items():
+            if route != binding.route or route in normalized:
+                raise ContractError("Armsoft hybrid route authority inventory is invalid")
+            normalized[route] = binding
+        object.__setattr__(self, "route_bindings", MappingProxyType(dict(sorted(normalized.items()))))
+
+    @property
+    def digest(self) -> str:
+        return digest(self.as_dict())
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "schema_version": 1,
+            "authority_id": self.authority_id,
+            "authority_generation": self.authority_generation,
+            "profile_id": self.profile_id,
+            "profile_generation": self.profile_generation,
+            "source_company_code": self.source_company_code,
+            "source_product": self.source_product,
+            "source_edition": self.source_edition,
+            "source_version": self.source_version,
+            "source_build": self.source_build,
+            "base_profile_sha256": self.base_profile_sha256,
+            "document_profile_sha256": self.document_profile_sha256,
+            "hybrid_contract_sha256": self.hybrid_contract_sha256,
+            "sql_mirror_contract_sha256": self.sql_mirror_contract_sha256,
+            "profile_admission_receipt_sha256": self.profile_admission_receipt_sha256,
+            "route_bindings": {
+                route: {
+                    "document_types": list(binding.document_types),
+                    "target_entity_type": binding.target_entity_type,
+                    "source_table": binding.source_table,
+                    "evidence_sha256": binding.evidence_sha256,
+                }
+                for route, binding in self.route_bindings.items()
+            },
+            "amount_only_links_permitted": False,
+            "approved_read_only": True,
+            "native_odoo_accounting_writes": False,
+            "production_publication_permitted": False,
+            "source_writes": False,
+        }
+
+    def validate(
+        self,
+        *,
+        document_profile: AccountantDocumentDetailProfile,
+        contract: HybridReconciliationContract,
+    ) -> None:
+        if (
+            self.profile_id != document_profile.profile_id
+            or self.profile_generation != document_profile.profile_generation
+            or self.base_profile_sha256 != document_profile.base_profile_sha256
+            or self.document_profile_sha256 != document_profile.digest
+            or self.hybrid_contract_sha256 != contract.digest
+            or self.sql_mirror_contract_sha256 != contract.sql_mirror_contract_sha256
+        ):
+            raise ContractError("Armsoft hybrid route authority is not bound to the exact customer contracts")
+        for route, binding in self.route_bindings.items():
+            route_contract = contract.routes.get(route)
+            if (
+                route_contract is None
+                or route_contract.disposition != "profile-certification-required"
+                or route_contract.target_entity_type != binding.target_entity_type
+                or route_contract.target_entity_type not in EXPECTED_LINEAGE_TABLES
+                or EXPECTED_LINEAGE_TABLES[route_contract.target_entity_type] != (binding.source_table,)
+                or any(document_profile.document_type_routes.get(value) != route for value in binding.document_types)
+            ):
+                raise ContractError("Armsoft hybrid route authority claims an uncertified route mapping")
+
+    def validate_source(self, hydration: DocumentDetailHydration) -> None:
+        source = hydration.source_bundle
+        if (
+            source.profile_id != self.profile_id
+            or source.source_company_code != self.source_company_code
+            or source.source_product != self.source_product
+            or source.source_edition != self.source_edition
+            or source.source_version != self.source_version
+            or source.source_build != self.source_build
+        ):
+            raise ContractError("Armsoft hybrid route authority source identity drifted")
+
+    def authorizes(self, *, route: str, document_type: str) -> bool:
+        binding = self.route_bindings.get(route)
+        return binding is not None and document_type in binding.document_types
+
+    @classmethod
+    def load(
+        cls,
+        path: Path,
+        *,
+        document_profile: AccountantDocumentDetailProfile,
+        contract: HybridReconciliationContract,
+    ) -> HybridRouteAuthority:
+        expanded = Path(path).expanduser()
+        if not expanded.is_absolute():
+            raise ContractError("Armsoft hybrid route authority must use an absolute path")
+        candidate = Path(os.path.abspath(str(expanded)))
+        flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0)
+        try:
+            descriptor = os.open(candidate, flags)
+        except OSError as exc:
+            raise ContractError("Armsoft hybrid route authority cannot be opened") from exc
+        try:
+            before = os.fstat(descriptor)
+            if (
+                not stat.S_ISREG(before.st_mode)
+                or before.st_uid != os.getuid()
+                or stat.S_IMODE(before.st_mode) != 0o600
+                or not 0 < before.st_size <= MAX_ROUTE_AUTHORITY_BYTES
+            ):
+                raise ContractError("Armsoft hybrid route authority must be an owner-only mode 0600 file")
+            raw = b""
+            while len(raw) <= MAX_ROUTE_AUTHORITY_BYTES:
+                chunk = os.read(descriptor, min(64 * 1024, MAX_ROUTE_AUTHORITY_BYTES + 1 - len(raw)))
+                if not chunk:
+                    break
+                raw += chunk
+            after = os.fstat(descriptor)
+            if (
+                before.st_dev != after.st_dev
+                or before.st_ino != after.st_ino
+                or before.st_size != after.st_size
+                or before.st_mtime_ns != after.st_mtime_ns
+                or len(raw) != after.st_size
+            ):
+                raise ContractError("Armsoft hybrid route authority changed while it was read")
+        finally:
+            os.close(descriptor)
+        if len(raw) > MAX_ROUTE_AUTHORITY_BYTES:
+            raise ContractError("Armsoft hybrid route authority exceeds its size bound")
+        try:
+            payload = json.loads(raw.decode("utf-8"), object_pairs_hook=_strict_object)
+        except ContractError:
+            raise
+        except (UnicodeError, ValueError, json.JSONDecodeError) as exc:
+            raise ContractError("Armsoft hybrid route authority cannot be parsed") from exc
+        expected = {
+            "approved_read_only",
+            "authority_generation",
+            "authority_id",
+            "base_profile_sha256",
+            "document_profile_sha256",
+            "hybrid_contract_sha256",
+            "native_odoo_accounting_writes",
+            "profile_admission_receipt_sha256",
+            "profile_generation",
+            "profile_id",
+            "production_publication_permitted",
+            "route_bindings",
+            "schema_version",
+            "source_build",
+            "source_company_code",
+            "source_edition",
+            "source_product",
+            "source_version",
+            "source_writes",
+            "sql_mirror_contract_sha256",
+            "amount_only_links_permitted",
+        }
+        controls = {
+            "amount_only_links_permitted": False,
+            "approved_read_only": True,
+            "native_odoo_accounting_writes": False,
+            "production_publication_permitted": False,
+            "source_writes": False,
+        }
+        if (
+            not isinstance(payload, dict)
+            or set(payload) != expected
+            or payload.get("schema_version") != 1
+            or any(payload.get(name) is not value for name, value in controls.items())
+            or not isinstance(payload.get("route_bindings"), dict)
+        ):
+            raise ContractError("Armsoft hybrid route authority shape or safety controls drifted")
+        bindings: dict[str, HybridRouteAuthorityBinding] = {}
+        for route, value in payload["route_bindings"].items():
+            if (
+                not isinstance(value, dict)
+                or set(value) != {"document_types", "evidence_sha256", "source_table", "target_entity_type"}
+                or not isinstance(value.get("document_types"), list)
+            ):
+                raise ContractError("Armsoft hybrid route authority binding shape is invalid")
+            bindings[route] = HybridRouteAuthorityBinding(
+                route=route,
+                document_types=tuple(value["document_types"]),
+                target_entity_type=value["target_entity_type"],
+                source_table=value["source_table"],
+                evidence_sha256=value["evidence_sha256"],
+            )
+        authority = cls(
+            authority_id=payload["authority_id"],
+            authority_generation=payload["authority_generation"],
+            profile_id=payload["profile_id"],
+            profile_generation=payload["profile_generation"],
+            source_company_code=payload["source_company_code"],
+            source_product=payload["source_product"],
+            source_edition=payload["source_edition"],
+            source_version=payload["source_version"],
+            source_build=payload["source_build"],
+            base_profile_sha256=payload["base_profile_sha256"],
+            document_profile_sha256=payload["document_profile_sha256"],
+            hybrid_contract_sha256=payload["hybrid_contract_sha256"],
+            sql_mirror_contract_sha256=payload["sql_mirror_contract_sha256"],
+            profile_admission_receipt_sha256=payload["profile_admission_receipt_sha256"],
+            route_bindings=MappingProxyType(bindings),
+        )
+        authority.validate(document_profile=document_profile, contract=contract)
+        return authority
 
 
 @dataclass(frozen=True)
@@ -457,6 +800,7 @@ class HybridDocumentReconciliation:
     source_bundle_sha256: str
     sql_entity_set_sha256: str
     contract_sha256: str
+    route_authority_sha256: str | None
     disposition: str
     document_entity_key: str | None
     journal_entity_keys: tuple[str, ...]
@@ -468,7 +812,7 @@ class HybridDocumentReconciliation:
 
     def __post_init__(self) -> None:
         expected_eligible = (
-            self.disposition == "exact-hybrid-candidate"
+            self.disposition in {"exact-hybrid-candidate", "profile-certified-hybrid-candidate"}
             and self.document_entity_key is not None
             and bool(self.journal_entity_keys)
             and bool(self.line_links)
@@ -479,10 +823,12 @@ class HybridDocumentReconciliation:
             or not SAFE_ID.fullmatch(self.source_company_code)
             or not self.route
             or _canonical_isn(self.document_isn, field="hybrid report document ISN") != self.document_isn
-            or self.disposition not in ROUTE_DISPOSITIONS
+            or self.disposition not in RESULT_DISPOSITIONS
             or not SHA256_RE.fullmatch(self.source_bundle_sha256)
             or not SHA256_RE.fullmatch(self.sql_entity_set_sha256)
             or not SHA256_RE.fullmatch(self.contract_sha256)
+            or (self.route_authority_sha256 is not None and SHA256_RE.fullmatch(self.route_authority_sha256) is None)
+            or ((self.disposition == "profile-certified-hybrid-candidate") != (self.route_authority_sha256 is not None))
             or tuple(sorted(self.journal_entity_keys)) != self.journal_entity_keys
             or tuple(sorted(self.line_links, key=lambda item: item.target_entity_key)) != self.line_links
             or len({item.target_entity_key for item in self.line_links}) != len(self.line_links)
@@ -499,7 +845,7 @@ class HybridDocumentReconciliation:
 
     def as_dict(self, *, include_content_sha256: bool = True) -> dict[str, Any]:
         value = {
-            "schema_version": 1,
+            "schema_version": 2,
             "profile_id": self.profile_id,
             "source_company_code": self.source_company_code,
             "document_isn": self.document_isn,
@@ -508,6 +854,7 @@ class HybridDocumentReconciliation:
             "source_bundle_sha256": self.source_bundle_sha256,
             "sql_entity_set_sha256": self.sql_entity_set_sha256,
             "contract_sha256": self.contract_sha256,
+            "route_authority_sha256": self.route_authority_sha256,
             "disposition": self.disposition,
             "document_entity_key": self.document_entity_key,
             "journal_entity_keys": list(self.journal_entity_keys),
@@ -577,10 +924,7 @@ def _validate_api_source_evidence(bundle: ApiDatasetBundle) -> None:
         if (
             not SHA256_RE.fullmatch(row.source_position)
             or not SHA256_RE.fullmatch(row.content_sha256)
-            or (
-                row.business_identity_sha256 is not None
-                and not SHA256_RE.fullmatch(row.business_identity_sha256)
-            )
+            or (row.business_identity_sha256 is not None and not SHA256_RE.fullmatch(row.business_identity_sha256))
         ):
             raise ContractError("Armsoft hybrid reconciliation projected row identity is invalid")
 
@@ -611,6 +955,7 @@ def reconcile_hybrid_document(
     sql_profile_id: str,
     sql_source_company_code: str,
     contract: HybridReconciliationContract | None = None,
+    route_authority: HybridRouteAuthority | None = None,
 ) -> HybridDocumentReconciliation:
     """Bind one signed REST document to exact SQL-normalized identities.
 
@@ -636,8 +981,7 @@ def reconcile_hybrid_document(
         or document_profile.profile_id != sql_profile_id
         or document_profile.base_profile_sha256 != hydration.source_bundle.profile_sha256
         or document_profile.document_contract_sha256 != active.document_detail_contract_sha256
-        or hydration.source_bundle.request_parameters.get("documentDetailProfileSha256")
-        != document_profile.digest
+        or hydration.source_bundle.request_parameters.get("documentDetailProfileSha256") != document_profile.digest
     ):
         raise ContractError("Armsoft hybrid document evidence is not bound to the exact customer profile")
     if hydration.line_count > document_profile.maximum_lines_per_document:
@@ -655,6 +999,9 @@ def reconcile_hybrid_document(
         or hydration.source_bundle.request_parameters.get("route") != hydration.route
     ):
         raise ContractError("Armsoft hybrid document request identity drifted")
+    if route.disposition == "profile-certification-required" and route_authority is not None:
+        route_authority.validate(document_profile=document_profile, contract=active)
+        route_authority.validate_source(hydration)
     source_rows = tuple(hydration.source_bundle.rows)
     header_rows = [row for row in source_rows if row.values.get("recordKind") == "header"]
     line_rows = [row for row in source_rows if row.values.get("recordKind") == "line"]
@@ -732,9 +1079,7 @@ def reconcile_hybrid_document(
                 observed=row.values.get("documentRoute"),
             )
         try:
-            row_document_type = str(
-                integer(row.values.get("documentType"), field="row.documentType", signed=False)
-            )
+            row_document_type = str(integer(row.values.get("documentType"), field="row.documentType", signed=False))
         except SourceError as exc:
             issue(
                 "HYBRID_API_DOCUMENT_TYPE_INVALID",
@@ -767,8 +1112,24 @@ def reconcile_hybrid_document(
         )
     if hydration.line_count != len(line_rows):
         issue("HYBRID_DOCUMENT_LINE_CARDINALITY_INVALID", expected=hydration.line_count, observed=len(line_rows))
-    if route.disposition != "exact-hybrid-candidate":
+    resolved_disposition = route.disposition
+    route_authority_sha256: str | None = None
+    if route.disposition == "profile-certification-required":
+        if route_authority is None or not route_authority.authorizes(
+            route=hydration.route,
+            document_type=document_type,
+        ):
+            issue(
+                "HYBRID_DOCUMENT_ROUTE_AUTHORITY_REQUIRED",
+                expected=route.reason,
+                observed=f"{hydration.route}:{document_type}",
+            )
+        else:
+            resolved_disposition = "profile-certified-hybrid-candidate"
+            route_authority_sha256 = route_authority.digest
+    elif route.disposition != "exact-hybrid-candidate":
         issue("HYBRID_DOCUMENT_ROUTE_REQUIRES_REVIEW", expected=route.reason, observed=hydration.route)
+    if resolved_disposition not in {"exact-hybrid-candidate", "profile-certified-hybrid-candidate"}:
         return HybridDocumentReconciliation(
             profile_id=hydration.source_bundle.profile_id,
             source_company_code=hydration.source_bundle.source_company_code,
@@ -778,7 +1139,8 @@ def reconcile_hybrid_document(
             source_bundle_sha256=hydration.source_bundle.content_sha256,
             sql_entity_set_sha256=_entity_set_sha256(entities),
             contract_sha256=active.digest,
-            disposition=route.disposition,
+            route_authority_sha256=None,
+            disposition=resolved_disposition,
             document_entity_key=None,
             journal_entity_keys=(),
             line_links=(),
@@ -1084,9 +1446,7 @@ def reconcile_hybrid_document(
                     target_entity_type=route.target_entity_type,
                     target_entity_key=target.entity_key,
                     target_content_sha256=target.content_sha256,
-                    exact_key_sha256=digest(
-                        {"document_isn": document_isn, route.api_identity_field: source_id}
-                    ),
+                    exact_key_sha256=digest({"document_isn": document_isn, route.api_identity_field: source_id}),
                     control_set_sha256=digest(compared_controls),
                     amount_only_link_used=False,
                 )
@@ -1119,7 +1479,8 @@ def reconcile_hybrid_document(
         source_bundle_sha256=hydration.source_bundle.content_sha256,
         sql_entity_set_sha256=_entity_set_sha256(entities),
         contract_sha256=active.digest,
-        disposition=route.disposition,
+        route_authority_sha256=route_authority_sha256,
+        disposition=resolved_disposition,
         document_entity_key=document_entity.entity_key if document_entity is not None else None,
         journal_entity_keys=tuple(sorted(journal_keys)),
         line_links=sorted_links,
@@ -1350,9 +1711,7 @@ def reconcile_hybrid_transaction_controls(
         if entity.entity_type != "journal":
             continue
         try:
-            journal_date = dt.date.fromisoformat(
-                date_text(entity.payload.get("date"), field="journal.date")
-            )
+            journal_date = dt.date.fromisoformat(date_text(entity.payload.get("date"), field="journal.date"))
         except SourceError:
             invalid_sql_rows.append(digest({"entity_key": entity.entity_key, "reason": "date"}))
             continue
@@ -1422,10 +1781,16 @@ def _sql_transaction_control(journal: Entity, document: Entity) -> dict[str, Any
         "date": date_text(journal.payload.get("date"), field="journal.date"),
         "document_number": text(journal.payload.get("document_number"), field="journal.document_number", maximum=12),
         "document_type": integer(document.payload.get("document_type"), field="document.document_type", signed=False),
-        "debit_account": text(journal.payload.get("debit_account"), field="journal.debit_account", required=True, maximum=12),
-        "credit_account": text(journal.payload.get("credit_account"), field="journal.credit_account", required=True, maximum=12),
+        "debit_account": text(
+            journal.payload.get("debit_account"), field="journal.debit_account", required=True, maximum=12
+        ),
+        "credit_account": text(
+            journal.payload.get("credit_account"), field="journal.credit_account", required=True, maximum=12
+        ),
         "amount": format(decimal(journal.payload.get("amount"), field="journal.amount"), "f"),
-        "currency_amount": format(decimal(journal.payload.get("currency_amount"), field="journal.currency_amount"), "f"),
+        "currency_amount": format(
+            decimal(journal.payload.get("currency_amount"), field="journal.currency_amount"), "f"
+        ),
     }
 
 
@@ -1438,6 +1803,8 @@ __all__ = [
     "HybridReconciliationContract",
     "HybridReconciliationIssue",
     "HybridRouteBinding",
+    "HybridRouteAuthority",
+    "HybridRouteAuthorityBinding",
     "HybridTraceLink",
     "HybridTransactionReconciliation",
     "reconcile_hybrid_document",

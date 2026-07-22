@@ -82,7 +82,7 @@ FORBIDDEN_MODELS = {
     "stock.quant",
     "stock.valuation.layer",
 }
-EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "4983d976f360b00fa457140a720334f4ea3e55ca84ff3ef7dbbca31e8bcbd9a9"
+EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "a49f259e7674a31a856db74b44818faddc24d26c9cc67ba57b18f310c80aec7a"
 
 
 def _read(path: Path) -> str:
@@ -211,7 +211,7 @@ def validate() -> list[str]:
         }:
             problems.append("development lock weakens the signed v1.0.0 boundary")
         if (
-            connector.get("version") != "0.8.0"
+            connector.get("version") != "0.9.0"
             or connector.get("contract_sha256") != contract.digest
             or connector.get("imported_tables") != 18
             or connector.get("known_table_dispositions") != 84
@@ -237,7 +237,7 @@ def validate() -> list[str]:
                 "mode_change_requires_full_reconciliation": True,
                 "exact_profile_admission_required_for_new_profiles": True,
                 "profile_admission_policy": "connectors/a1_armsoft_mirror/profile_admission_policy.json",
-                "profile_admission_policy_sha256": "b5a12f33b619615e98ec6e4767b5be6edb4f0db9a7e21d1a74cc51ed5be7c1ec",
+                "profile_admission_policy_sha256": "db8a251f072bce03b0af41b28012fb1a39ece416053dd4f6d492ad4133130979",
                 "rolling_recent_version_window_years": 2,
                 "legacy_online_and_hybrid_admission": False,
                 "profile_admission_enables_production": False,
@@ -274,11 +274,15 @@ def validate() -> list[str]:
                 problems.append(f"online document-detail contract lock is invalid: {exc}")
                 document_contract = None
             try:
-                hybrid_contract = HybridReconciliationContract.load(
-                    online_contract=online_contract,
-                    document_contract=document_contract,
-                    mirror_contract=contract,
-                ) if document_contract is not None else None
+                hybrid_contract = (
+                    HybridReconciliationContract.load(
+                        online_contract=online_contract,
+                        document_contract=document_contract,
+                        mirror_contract=contract,
+                    )
+                    if document_contract is not None
+                    else None
+                )
             except Exception as exc:
                 problems.append(f"online hybrid reconciliation contract lock is invalid: {exc}")
                 hybrid_contract = None
@@ -297,9 +301,7 @@ def validate() -> list[str]:
                 "inbox_model_independent": True,
                 "inbox_projection_created": False,
                 "online_mapping_contract": "connectors/a1_armsoft_mirror/online_mapping_lock.json",
-                "online_mapping_contract_sha256": (
-                    online_mapping.digest if online_mapping is not None else None
-                ),
+                "online_mapping_contract_sha256": (online_mapping.digest if online_mapping is not None else None),
                 "verified_staging_runtime": "a1_armsoft_mirror.VerifiedApiInboxStager",
                 "verified_raw_reconstruction": True,
                 "source_neutral_staging_present": True,
@@ -346,6 +348,10 @@ def validate() -> list[str]:
                     hybrid_contract.digest if hybrid_contract is not None else None
                 ),
                 "exact_hybrid_route_count": 3,
+                "profile_certifiable_hybrid_route_count": 2,
+                "hybrid_route_authority_runtime": "a1_armsoft_mirror.HybridRouteAuthority",
+                "hybrid_route_authority_owner_only": True,
+                "hybrid_route_authority_publication_eligible": False,
                 "exact_hybrid_document_linkage_candidate_present": True,
                 "exact_hybrid_transaction_multiset_control_present": True,
                 "financial_reconciliation_present": False,
@@ -387,6 +393,11 @@ def validate() -> list[str]:
             "exact_document_isn_required": True,
             "exact_line_identity_required": True,
             "supported_exact_line_routes": ["invoice", "materials_movement", "storage_input_order"],
+            "profile_certifiable_line_routes": ["retail_sale", "transfer_invoice"],
+            "profile_certifiable_route_authority_required": True,
+            "route_authority_exact_source_version_build_required": True,
+            "route_authority_profile_admission_receipt_required": True,
+            "route_authority_sql_schema_evidence_required": True,
             "unsupported_routes_quarantined": True,
             "source_lineage_required": True,
             "candidate_projection_only": True,
@@ -501,7 +512,7 @@ def validate() -> list[str]:
     gateway_source = _read(SERVICE / "a1_armsoft_mcp/gateway.py")
     if 'if __name__ == "__main__":' not in gateway_source:
         problems.append("Unix gateway has no executable module guard")
-    for control in ("authorize_odoo_actor", "outcome=\"denied\"", "0o027"):
+    for control in ("authorize_odoo_actor", 'outcome="denied"', "0o027"):
         if control not in gateway_source:
             problems.append(f"Unix gateway owner/audit boundary is missing: {control}")
     engine_source = _read(CONNECTOR / "a1_armsoft_mirror/engine.py")

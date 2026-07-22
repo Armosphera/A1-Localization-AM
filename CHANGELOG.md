@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Added Armsoft mirror connector 0.9.0 exact-version hybrid route authority.
+  Retail-sale and transfer-invoice document lines can now become
+  non-publishing trace candidates only when an owner-only authority binds the
+  exact customer product, edition, version/build, numeric document type,
+  admitted profiles, contracts, SQL target table, and independent schema
+  evidence. Missing or drifting authority remains deterministically
+  quarantined. The final connector tree passed the value-free native Linux
+  `amd64` and `arm64` matrix; no customer activation or accounting write is
+  enabled.
 - Added a release-bound Armenian, English, and Russian product-language
   baseline. Armenian remains the exact-graph H2-controlled default, English is
   the source and explicit fallback, and all 1,814 A1-owned exact identities now

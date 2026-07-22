@@ -42,14 +42,32 @@ line ID. Publish the resulting `source_bundle` through `ImmutableApiInbox`,
 then use `VerifiedDocumentDetailStager` to rebuild it from signed raw evidence.
 This hydration is trace evidence only. In a certified hybrid profile,
 `reconcile_hybrid_document` may compare it with the already reconciled SQL
-mirror. It permits only the checksummed outbound-invoice, storage-input, and
-material-movement route bindings, requires the exact customer profile's numeric
-type-to-route mapping plus SQL document and `(fBASE, fTRANS, fDBCR)` journal
-evidence, validates raw lineage and full line cardinality, and treats amounts as
-controls rather than keys. Its passing output is still a non-publishing
-candidate certificate. Do not connect it to supplier balances, P&L, reports,
-or a production cursor until the complete customer reconciliation and remaining
-activation gates pass.
+mirror. It globally permits only the checksummed outbound-invoice,
+storage-input, and material-movement route bindings. Retail-sale and
+transfer-invoice may use the same normalized `MTINVOICELIST` trace entity only
+after a separate owner-only route authority binds an independently reviewed
+mapping decision and its evidence hashes to the exact customer product,
+edition, version, build, numeric document type, admitted profiles, contracts,
+and SQL schema. Copy
+`packaging/systemd/a1-suite-armsoft-hybrid-route-authority.example.json` into
+the private configuration directory, fill only evidence-backed values, and
+keep it mode `0600`. Validate it before use:
+
+```sh
+python3 scripts/armsoft_hybrid_route_authority.py \
+  --profile /etc/a1-suite/private/armsoft-online/profile.json \
+  --document-profile /etc/a1-suite/private/armsoft-online/document-profile.json \
+  --authority /etc/a1-suite/private/armsoft-online/hybrid-route-authority.json
+```
+
+The authority cannot enable memorial or payment routes, cannot infer a table
+from values, and cannot be reused across a different customer or Armsoft
+version/build. Reconciliation still requires the exact SQL document and
+`(fBASE, fTRANS, fDBCR)` journal evidence, validates raw lineage and full line
+cardinality, and treats amounts as controls rather than keys. Its passing
+output is still a non-publishing candidate certificate. Do not connect it to
+supplier balances, P&L, reports, or a production cursor until the complete
+customer reconciliation and remaining activation gates pass.
 
 The developer candidate also has `OnlineSyncStateRepository`,
 `OnlineSyncRunner`, `OnlineApplicationPipelineRunner`, and disabled-by-default

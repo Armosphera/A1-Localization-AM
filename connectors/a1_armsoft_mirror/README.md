@@ -1,4 +1,4 @@
-# A1 Armsoft Source Mirror 0.8.0
+# A1 Armsoft Source Mirror 0.9.0
 
 **Status:** optional post-v1.0.0 development candidate; not production approved
 
@@ -33,11 +33,16 @@ request, row, cursor, projection, and bundle digest, and classify all 13 REST
 datasets. Five exact-identity datasets enter source-neutral candidate staging,
 four summary datasets remain analytics-only controls, and four journal/line
 datasets are quarantined because the API omits exact linkage keys. In hybrid
-mode, `online_hybrid_reconciliation_lock.json` permits three explicit line
-bindings only: customer-profile-mapped outbound invoice `rowId` to
+mode, `online_hybrid_reconciliation_lock.json` permits three globally proven
+line bindings: customer-profile-mapped outbound invoice `rowId` to
 `MTINVOICELIST.fROWID`, storage-input `rowId` to `MTINCOMELIST.fROWID`, and
 material-movement `rowId` to `MTMOVELIST.fROWID`, all under the exact document
-ISN.
+ISN. Retail-sale and transfer-invoice routes are additionally
+profile-certifiable, but remain quarantined unless an owner-only mode-`0600`
+route authority binds the exact customer product, edition, version, build,
+numeric document type, admitted base/document profiles, hybrid and SQL
+contracts, target table, and independent route-to-table evidence. This avoids
+turning one customer's schema fact into a global Armsoft assumption.
 The authoritative SQL graph must also supply at least one complete journal pair
 identified by `(fBASE, fTRANS, fDBCR)`. A separate unfiltered REST transaction-
 window multiset checks SQL journal controls without claiming REST row identity.
@@ -123,9 +128,11 @@ scheduler still cannot create a production projection, advance a production
 cursor, or mark data publication-eligible.
 `scripts/armsoft_online_activation.py readiness` reports stable production
 blockers; API-only publication remains blocked on exact journal and line
-identities. Hybrid has document-level exact linkage for three routes, but full
-customer source-to-A1 reconciliation, the production cursor, and reporting
-activation remain blocked.
+identities. Hybrid has document-level exact linkage for three globally proven
+routes and an exact-version authority mechanism for retail sale and transfer
+invoice. No packaged customer authority is enabled, and full customer
+source-to-A1 reconciliation, the production cursor, and reporting activation
+remain blocked.
 
 `VerifiedApiInboxStager` accepts only a signature-verified bundle with all raw
 pages present and an exact customer profile binding. It independently verifies

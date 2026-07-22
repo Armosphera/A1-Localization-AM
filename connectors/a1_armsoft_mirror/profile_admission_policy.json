@@ -66,7 +66,7 @@
     "hybrid": {
       "adapter_id": "armsoft_hybrid_control_v1",
       "contract_path": "connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json",
-      "contract_sha256": "f1df4e9168fb0a9df0a89a36c8d5968845704a7ff53278888c23077b5e5d0ae3"
+      "contract_sha256": "a052267e6736c4d7b87d5329b44d0f76edb28920d6490d8e0521c18b99cc86c3"
     }
   },
   "common_next_gates": [
