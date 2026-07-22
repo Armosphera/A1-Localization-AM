@@ -101,6 +101,7 @@ python3 -m py_compile \
   scripts/fetch_ate2_model_snapshot.py \
   scripts/lock_ate2_semantic_dependencies.py \
   scripts/run_ate2_linux_certification.py \
+  scripts/validate_ate2_linux_evidence.py \
   scripts/run_voice_receptionist_linux_certification.py \
   scripts/lock_voice_receptionist_dependencies.py \
   scripts/validate_copilot_linux.py \
@@ -360,6 +361,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_legal_rag_engine.py \
     tests/test_ate2_semantic_retrieval.py \
     tests/test_ate2_linux_certification.py \
+    tests/test_validate_ate2_linux_evidence.py \
     tests/test_extract_arlis_profiled_act.py \
     tests/test_build_legal_rag_domain_corpus.py \
     tests/test_evaluate_ate2_domain_benchmark.py \
@@ -489,6 +491,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_legal_rag_engine.py \
     tests/test_ate2_semantic_retrieval.py \
     tests/test_ate2_linux_certification.py \
+    tests/test_validate_ate2_linux_evidence.py \
     tests/test_extract_arlis_profiled_act.py \
     tests/test_build_legal_rag_domain_corpus.py \
     tests/test_evaluate_ate2_domain_benchmark.py \
