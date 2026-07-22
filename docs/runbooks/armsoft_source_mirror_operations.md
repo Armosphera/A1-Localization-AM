@@ -69,6 +69,38 @@ output is still a non-publishing candidate certificate. Do not connect it to
 supplier balances, P&L, reports, or a production cursor until the complete
 customer reconciliation and remaining activation gates pass.
 
+For complete-window trace certification, copy
+`packaging/systemd/a1-suite-armsoft-hybrid-trace-policy.example.json` into the
+private configuration directory. Replace every placeholder with the exact
+customer profile, SQL source labels, database identity, numeric document
+types, route decisions, and independent evidence hashes. The REST and SQL
+product/version labels are separate bindings; never make them equal merely to
+pass validation. Canonicalize the final JSON, keep it mode `0600`, and validate
+it before constructing a candidate:
+
+```sh
+python3 scripts/armsoft_hybrid_trace_policy.py \
+  --profile /etc/a1-suite/private/armsoft-online/profile.json \
+  --policy /etc/a1-suite/private/armsoft-online/hybrid-trace-policy.json
+```
+
+Every document type observed in the unfiltered transaction window must be
+listed. Use `exact-trace-required` only when the exact route and every item
+line reconcile. Use `sql-journal-only` only with customer evidence that no
+certifiable REST line route exists; these documents remain visible through
+`unmapped_records`. Missing types, extra unresolved datasets, a stale SQL
+publication, a failed SQL gate, a mismatched transaction multiset, or a
+changed document/line hash rejects the entire candidate.
+
+The resulting `HybridTraceProjectionRepository` path is a separate mode-`0600`
+SQLite file under an owner-only directory. It uses DELETE journaling and stores
+only trace identities, hashes, disposition evidence, and audit events. Set
+`A1_ARMSOFT_HYBRID_TRACE_DB` only to expose bounded owner diagnostics through
+`sync_status`, `trace_document`, and `unmapped_records`. This is a candidate
+cursor, not report freshness. Do not create a production cursor, copy journal
+amounts into this store, or connect it to P&L. A signed production activation
+layer is still required and is not shipped by connector 0.10.0.
+
 The developer candidate also has `OnlineSyncStateRepository`,
 `OnlineSyncRunner`, `OnlineApplicationPipelineRunner`, and disabled-by-default
 systemd acquisition and application-staging timers. The
@@ -78,10 +110,9 @@ the API fetch leaves it unchanged. Do not interpret this as reconciliation or
 report freshness. Online mode is still not production-reporting operational: a
 signed non-publishing acquisition-and-staging receipt can authorize
 customer-specific source receipt and append-only normalized application
-staging, but no production
-cursor, production mirror projection, or customer-wide reconciliation
-publication exists yet. The document-level hybrid
-candidate does not change that boundary.
+staging, but no production cursor, production mirror projection, or
+customer-wide reconciliation publication exists yet. The hybrid trace ledger
+does not change that boundary.
 
 ### Online acquisition runtime
 

@@ -28,7 +28,7 @@ from .source import SqlSourceProfile
 COMPONENT_TUPLE = MappingProxyType(
     {
         "addon": "a1_suite_armsoft_trace:19.0.0.1.0",
-        "connector": "a1_armsoft_mirror:0.9.0",
+        "connector": "a1_armsoft_mirror:0.10.0",
         "service": "a1_armsoft_mcp:0.1.0",
     }
 )
@@ -81,6 +81,7 @@ RUNTIME_FILES = (
     "packaging/systemd/a1-suite-armsoft-online-profile.example.json",
     "packaging/systemd/a1-suite-armsoft-online-document-profile.example.json",
     "packaging/systemd/a1-suite-armsoft-hybrid-route-authority.example.json",
+    "packaging/systemd/a1-suite-armsoft-hybrid-trace-policy.example.json",
     "packaging/systemd/a1-suite-armsoft-online-schedule.example.json",
     "packaging/systemd/a1-suite-armsoft-online-source-selection.example.json",
     "packaging/systemd/a1-suite-armsoft-online-worker.service",
@@ -94,6 +95,7 @@ RUNTIME_FILES = (
     "scripts/armsoft_release_tuple.py",
     "scripts/armsoft_online_activation.py",
     "scripts/armsoft_hybrid_route_authority.py",
+    "scripts/armsoft_hybrid_trace_policy.py",
     "scripts/armsoft_sql_principal.py",
     "scripts/armsoft_sync_activation.py",
     "scripts/build_armsoft_trace_h2_packet.py",

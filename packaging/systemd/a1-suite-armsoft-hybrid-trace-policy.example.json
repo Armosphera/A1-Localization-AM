@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "policy_id": "customer-accountant9-hybrid-trace-generation-1",
+  "policy_generation": 1,
+  "profile_id": "customer-accountant9-generation-1",
+  "profile_generation": 1,
+  "profile_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "source_company_code": "EXACT-ARMSOFT-COMPANY-CODE-REQUIRED",
+  "source_product": "EXACT-ONLINE-PRODUCT-LABEL-REQUIRED",
+  "source_edition": "EXACT-ONLINE-EDITION-REQUIRED",
+  "source_version": "EXACT-ONLINE-VERSION-REQUIRED",
+  "source_build": "EXACT-ONLINE-BUILD-REQUIRED",
+  "sql_source_product": "EXACT-SQL-PRODUCT-LABEL-REQUIRED",
+  "sql_source_version": "EXACT-SQL-VERSION-REQUIRED",
+  "source_database_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "projection_contract_sha256": "c440bb57dd88c9c9dcb6b45e7212316a330cd9c0489d9ad6d649451194f71288",
+  "document_types": {
+    "1234567890": {
+      "disposition": "exact-trace-required",
+      "evidence_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "reason": "Replace with independent customer evidence for this exact numeric document type.",
+      "route": "storage_input_order",
+      "route_authority_sha256": null
+    },
+    "987654321": {
+      "disposition": "sql-journal-only",
+      "evidence_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "reason": "Replace with customer evidence that this type has no certifiable REST item route.",
+      "route": null,
+      "route_authority_sha256": null
+    }
+  },
+  "controls": {
+    "amount_only_links_permitted": false,
+    "duplicate_financial_projection_permitted": false,
+    "every_document_type_disposition_required": true,
+    "financial_source": "authoritative_sql_mirror",
+    "native_odoo_accounting_writes": false,
+    "online_projection": "trace_only",
+    "production_cursor_permitted": false,
+    "production_publication_permitted": false,
+    "silent_document_omission_permitted": false
+  }
+}

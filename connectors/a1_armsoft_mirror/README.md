@@ -1,4 +1,4 @@
-# A1 Armsoft Source Mirror 0.9.0
+# A1 Armsoft Source Mirror 0.10.0
 
 **Status:** optional post-v1.0.0 development candidate; not production approved
 
@@ -50,6 +50,24 @@ The current publication worker remains SQL-only until full source
 reconciliation, runtime proof, and separate activation are certified. See
 `docs/armsoft_connection_modes.md` and
 `data/governance/armsoft_source_modes_v1.json`.
+
+Version 0.10.0 adds a separate, append-only hybrid trace candidate ledger. It
+accepts no balances, journal amounts, or P&L projection from REST. A candidate
+is created only after the complete unfiltered transaction window matches the
+authoritative SQL entity set, the latest SQL publication and every SQL
+reconciliation gate pass, the application cycle and all deterministic issues
+re-verify, and every observed numeric document type has an explicit
+customer-evidenced disposition. `exact-trace-required` types must resolve to
+the exact SQL document, journal pair, and item-line identities;
+`sql-journal-only` types remain visible in `unmapped_records` and require an
+independent evidence hash. REST and SQL product/version labels are separately
+bound in the owner-only policy so interface naming differences cannot weaken
+exact customer identity. The mode-`0600` SQLite store is append-only and has a
+candidate date cursor only. A later-certified backdated correction becomes the
+active trace for that document while the profile cursor remains monotonic.
+`sync_status`, `trace_document`, and `unmapped_records` expose bounded
+owner-only diagnostics when `A1_ARMSOFT_HYBRID_TRACE_DB` is configured. The
+store still has no production cursor or publication path.
 
 New customer profiles also pass the hash-locked
 `profile_admission_policy.json` before source selection or activation. The

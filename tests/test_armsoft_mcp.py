@@ -93,12 +93,15 @@ class TestArmsoftMcp(unittest.TestCase):
         self.assertEqual(unmapped["run_id"], self.result.run_id)
         self.assertIsNone(status["online_application_staging"])
         self.assertIsNone(status["online_application_queue"])
+        self.assertIsNone(status["hybrid_trace_projection"])
         self.assertIsNone(unmapped["online_application_staging"])
+        self.assertIsNone(unmapped["hybrid_trace_projection"])
         self.assertNotIn("raw_values", str(trace))
 
     def test_owner_status_and_unmapped_can_include_online_application_staging(self):
         online_application = mock.Mock()
         online_queue = mock.Mock()
+        hybrid_trace = mock.Mock()
         online_application.latest_cycle.return_value = {
             "cycle_id": "online-stage-synthetic",
             "state": "quarantined",
@@ -117,11 +120,26 @@ class TestArmsoftMcp(unittest.TestCase):
             "production_cursor_present": False,
             "publication_eligible": False,
         }
+        hybrid_trace.status.return_value = {
+            "profile_id": "synthetic-profile",
+            "candidate_count": 1,
+            "latest_candidate": {"candidate_id": "hybrid-trace-synthetic"},
+            "candidate_trace_cursor": "2026-07-21",
+            "production_cursor_present": False,
+        }
+        hybrid_trace.unmapped_records.return_value = {
+            "candidate_id": "hybrid-trace-synthetic",
+            "records": [{"document_type": "99", "disposition": "sql-journal-only"}],
+            "total": 1,
+            "truncated": False,
+            "production_publication_eligible": False,
+        }
         service = ArmsoftMirrorService(
             policy=self.policy,
             repository=self.repository,
             online_application_repository=online_application,
             online_application_queue_repository=online_queue,
+            hybrid_trace_repository=hybrid_trace,
         )
 
         status = service.sync_status()
@@ -134,16 +152,50 @@ class TestArmsoftMcp(unittest.TestCase):
         self.assertFalse(status["online_application_staging"]["publication_eligible"])
         self.assertEqual(status["online_application_queue"]["request_counts"], {"waiting": 1})
         self.assertFalse(status["online_application_queue"]["publication_eligible"])
+        self.assertEqual(status["hybrid_trace_projection"]["candidate_trace_cursor"], "2026-07-21")
+        self.assertFalse(status["hybrid_trace_projection"]["production_cursor_present"])
         self.assertIn("online-stage-synthetic", service._result_ids(status))
+        self.assertIn("hybrid-trace-synthetic", service._result_ids(status))
         self.assertEqual(
             unmapped["online_application_staging"]["records"][0]["dataset"],
             "transactions",
+        )
+        self.assertEqual(
+            unmapped["hybrid_trace_projection"]["records"][0]["disposition"],
+            "sql-journal-only",
         )
         online_application.latest_cycle.assert_called_once_with("synthetic-profile")
         online_queue.status.assert_called_once_with(profile_id="synthetic-profile")
         online_application.unmapped_records.assert_called_once_with(
             "synthetic-profile",
             limit=25,
+        )
+        hybrid_trace.status.assert_called_once_with("synthetic-profile")
+        hybrid_trace.unmapped_records.assert_called_once_with("synthetic-profile", limit=25)
+
+    def test_document_trace_can_include_bounded_hybrid_item_projection(self):
+        hybrid_trace = mock.Mock()
+        hybrid_trace.trace_document.return_value = {
+            "candidate_id": "hybrid-trace-synthetic",
+            "document_isn": PURCHASE_ISN,
+            "document_type": "8",
+            "disposition": "exact-trace-required",
+            "line_entity_keys": [f"invoice_line:{PURCHASE_ISN}:1"],
+            "production_publication_eligible": False,
+        }
+        service = ArmsoftMirrorService(
+            policy=self.policy,
+            repository=self.repository,
+            hybrid_trace_repository=hybrid_trace,
+        )
+
+        result = service.trace_document(source_isn=PURCHASE_ISN, limit=100)
+
+        self.assertEqual(result["hybrid_trace"]["candidate_id"], "hybrid-trace-synthetic")
+        self.assertFalse(result["hybrid_trace"]["production_publication_eligible"])
+        hybrid_trace.trace_document.assert_called_once_with(
+            "synthetic-profile",
+            document_isn=PURCHASE_ISN,
         )
 
     def test_sync_now_requires_confirmation_and_only_enqueues_idempotently(self):
@@ -241,6 +293,7 @@ class TestArmsoftMcp(unittest.TestCase):
         self.assertEqual(valid.profile_id, "synthetic-profile")
         self.assertIsNone(valid.online_application_database)
         self.assertIsNone(valid.online_application_queue_database)
+        self.assertIsNone(valid.hybrid_trace_database)
 
         with self.assertRaises(AuthorizationError):
             RuntimePolicy.from_env({**base, "A1_MCP_ROLE": "viewer"})
@@ -254,6 +307,8 @@ class TestArmsoftMcp(unittest.TestCase):
             RuntimePolicy.from_env({key: value for key, value in base.items() if key != "A1_ARMSOFT_ODOO_PEER_UID"})
         with self.assertRaises(ContractError):
             RuntimePolicy.from_env({**base, "A1_ARMSOFT_ONLINE_APPLICATION_DB": "/tmp/application.sqlite3"})
+        with self.assertRaises(ContractError):
+            RuntimePolicy.from_env({**base, "A1_ARMSOFT_HYBRID_TRACE_DB": "relative.sqlite3"})
 
     def test_gateway_reads_kernel_authenticated_peer_uid(self):
         left, right = socket.socketpair()

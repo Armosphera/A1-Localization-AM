@@ -31,6 +31,7 @@ from a1_armsoft_mirror import (  # noqa: E402
     SyncEngine,
     SyncWorker,
     TableExtract,
+    load_sql_publication_evidence,
 )
 from a1_armsoft_mirror.canonical import sha256_text  # noqa: E402
 from a1_armsoft_mirror.errors import (  # noqa: E402
@@ -538,6 +539,7 @@ class TestArmsoftMirror(unittest.TestCase):
             {name for name, table in self.contract.tables.items() if table.imports_rows},
         )
         self.assertNotIn("cursor_token", status["cursors"][0])
+
         self.assertTrue(status["latest_reconciliation"]["passed"])
         self.assertEqual(status["latest_reconciliation"]["failed_gate_count"], 0)
 
@@ -594,6 +596,22 @@ class TestArmsoftMirror(unittest.TestCase):
             [payables[0]["entity_key"]],
         )
         self.assertTrue({"journal", "document", "invoice_line", "material", "unit", "warehouse"} <= supplier_types)
+
+    def test_hybrid_sql_publication_evidence_rebinds_latest_entities_and_all_gates(self):
+        result = self.engine.sync(make_bundle(self.contract))
+
+        evidence = load_sql_publication_evidence(
+            self.repository,
+            profile_id="synthetic-profile",
+            run_id=result.run_id,
+        )
+
+        self.assertEqual(evidence.run_id, result.run_id)
+        self.assertEqual(evidence.contract_sha256, self.contract.digest)
+        self.assertEqual(evidence.source_database_identity_sha256, "a" * 64)
+        self.assertGreater(evidence.reconciliation_gate_count, 0)
+        self.assertTrue(evidence.entities)
+        self.assertRegex(evidence.entity_set_sha256, r"^[0-9a-f]{64}$")
 
     def test_outbound_invoice_lines_preserve_exact_links_without_financial_duplication(self):
         rows = synthetic_rows()

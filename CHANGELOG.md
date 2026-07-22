@@ -2,15 +2,16 @@
 
 ## Unreleased
 
-- Added Armsoft mirror connector 0.9.0 exact-version hybrid route authority.
-  Retail-sale and transfer-invoice document lines can now become
-  non-publishing trace candidates only when an owner-only authority binds the
-  exact customer product, edition, version/build, numeric document type,
-  admitted profiles, contracts, SQL target table, and independent schema
-  evidence. Missing or drifting authority remains deterministically
-  quarantined. The final connector tree passed the value-free native Linux
-  `amd64` and `arm64` matrix; no customer activation or accounting write is
-  enabled.
+- Added Armsoft mirror connector 0.10.0 reconciliation-gated hybrid trace
+  candidates. The existing exact-version route authority is now joined by an
+  owner-only complete document-type policy, independently bound REST and SQL
+  product labels, latest-SQL-publication and full reconciliation checks, an
+  append-only trace ledger, idempotent replay, and correction-aware document
+  lookup that does not regress the candidate date cursor. Every document must
+  be exact-traced or explicitly retained as customer-evidenced SQL-journal-only;
+  the latter stays visible through owner diagnostics. SQL remains the sole
+  financial projection, while the new ledger has no balances, P&L, production
+  cursor, publication path, source write, or native Odoo accounting write.
 - Added a release-bound Armenian, English, and Russian product-language
   baseline. Armenian remains the exact-graph H2-controlled default, English is
   the source and explicit fallback, and all 1,814 A1-owned exact identities now

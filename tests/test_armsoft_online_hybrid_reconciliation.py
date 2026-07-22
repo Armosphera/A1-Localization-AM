@@ -15,13 +15,21 @@ from a1_armsoft_mirror import (
     ContractError,
     DocumentDetailHydration,
     Entity,
+    HybridApplicationEvidence,
+    HybridDocumentTypeControl,
     HybridReconciliationContract,
     HybridRouteAuthority,
     HybridRouteAuthorityBinding,
+    HybridTraceCoveragePolicy,
+    HybridTraceProjectionContract,
+    HybridTraceProjectionRepository,
+    SqlMirrorPublicationEvidence,
+    build_hybrid_trace_projection,
+    hybrid_entity_set_sha256,
     reconcile_hybrid_document,
     reconcile_hybrid_transaction_controls,
 )
-from a1_armsoft_mirror.canonical import digest
+from a1_armsoft_mirror.canonical import canonical_json, digest
 from a1_armsoft_mirror.online_document_detail import (
     AccountantDocumentDetailContract,
     AccountantDocumentDetailProfile,
@@ -29,6 +37,7 @@ from a1_armsoft_mirror.online_document_detail import (
 )
 
 from scripts.armsoft_hybrid_route_authority import validate_authority
+from scripts.armsoft_hybrid_trace_policy import validate_policy
 
 DOCUMENT_ISN = "11111111-2222-4333-8444-555555555555"
 DOCUMENT_ISN_UPPER = DOCUMENT_ISN.upper()
@@ -1059,3 +1068,337 @@ def test_document_contract_or_publication_claim_drift_is_rejected():
     publishing_bundle = replace(hydration.source_bundle, publication_eligible=True)
     with pytest.raises(ContractError, match="hydration is invalid"):
         replace(hydration, source_bundle=publishing_bundle)
+
+
+def _trace_profile():
+    return replace(_online_profile(), enabled_datasets=("documents", "transactions"))
+
+
+def _trace_policy(profile, *, include_type=True, journal_only=False):
+    projection_contract = HybridTraceProjectionContract.load()
+    controls = {}
+    if include_type:
+        controls["42"] = HybridDocumentTypeControl(
+            document_type="42",
+            disposition="sql-journal-only" if journal_only else "exact-trace-required",
+            route=None if journal_only else "storage_input_order",
+            reason="Synthetic exact customer document-type evidence.",
+            evidence_sha256="e" * 64,
+            route_authority_sha256=None,
+        )
+    return HybridTraceCoveragePolicy(
+        policy_id="synthetic-hybrid-trace-policy",
+        policy_generation=1,
+        profile_id=profile.profile_id,
+        profile_generation=profile.profile_generation,
+        profile_sha256=profile.digest,
+        source_company_code=profile.source_company_code,
+        source_product=profile.source_product,
+        source_edition=profile.source_edition,
+        source_version=profile.source_version,
+        source_build=profile.source_build,
+        sql_source_product=profile.source_product,
+        sql_source_version=profile.source_version,
+        source_database_identity_sha256="d" * 64,
+        projection_contract_sha256=projection_contract.digest,
+        document_types=MappingProxyType(controls),
+    )
+
+
+def _trace_application(profile, bundle, *, extra_issue=False):
+    issue_groups = [
+        MappingProxyType(
+            {
+                "count": len(bundle.rows),
+                "dataset": "transactions",
+                "field": field,
+                "rule_code": "ONLINE_EXACT_LINKAGE_MISSING",
+            }
+        )
+        for field in ("fBASE", "fDBCR", "fTRANS")
+    ]
+    issue_count = len(bundle.rows) * 3
+    datasets = [
+        MappingProxyType(
+            {
+                "api_bundle_content_sha256": bundle.content_sha256,
+                "dataset": "transactions",
+                "enabled": True,
+                "inventory_disposition": "requires-review",
+                "issue_count": issue_count,
+                "present": True,
+                "row_count": len(bundle.rows),
+            }
+        )
+    ]
+    if extra_issue:
+        issue_groups.append(
+            MappingProxyType(
+                {
+                    "count": 1,
+                    "dataset": "received_items_services",
+                    "field": "fROWNUM",
+                    "rule_code": "ONLINE_EXACT_LINKAGE_MISSING",
+                }
+            )
+        )
+        issue_count += 1
+        datasets.append(
+            MappingProxyType(
+                {
+                    "api_bundle_content_sha256": "b" * 64,
+                    "dataset": "received_items_services",
+                    "enabled": True,
+                    "inventory_disposition": "requires-review",
+                    "issue_count": 1,
+                    "present": True,
+                    "row_count": 1,
+                }
+            )
+        )
+    mapping = HybridTraceProjectionContract.load()
+    return HybridApplicationEvidence(
+        cycle_id="synthetic-hybrid-application-cycle",
+        profile_id=profile.profile_id,
+        profile_sha256=profile.digest,
+        source_company_code=profile.source_company_code,
+        through_date="2026-04-10",
+        cycle_content_sha256="a" * 64,
+        source_set_sha256="b" * 64,
+        state="quarantined",
+        reference_controls_passed=True,
+        issue_count=issue_count,
+        issue_groups=tuple(issue_groups),
+        datasets=tuple(datasets),
+        online_contract_sha256=mapping.online_contract_sha256,
+        mapping_contract_sha256=mapping.online_mapping_contract_sha256,
+        sql_mirror_contract_sha256=mapping.sql_mirror_contract_sha256,
+    )
+
+
+def _trace_sql_publication(entities):
+    contract = HybridTraceProjectionContract.load()
+    return SqlMirrorPublicationEvidence(
+        profile_id=PROFILE_ID,
+        run_id="synthetic-sql-publication",
+        snapshot_sha256="1" * 64,
+        contract_sha256=contract.sql_mirror_contract_sha256,
+        source_product="Armsoft Accountant",
+        source_version="9.0.0",
+        source_database_identity_sha256="d" * 64,
+        reconciliation_sha256="2" * 64,
+        reconciliation_gate_count=12,
+        entities=entities,
+        entity_set_sha256=hybrid_entity_set_sha256(entities),
+    )
+
+
+def test_hybrid_trace_coverage_policy_requires_owner_only_canonical_json(tmp_path):
+    profile = _trace_profile()
+    policy = _trace_policy(profile)
+    policy_path = tmp_path / "hybrid-trace-policy.json"
+    policy_path.write_text(canonical_json(policy.value()) + "\n", encoding="utf-8")
+    policy_path.chmod(0o600)
+
+    loaded = HybridTraceCoveragePolicy.load(policy_path, profile=profile)
+
+    assert loaded.digest == policy.digest
+    profile_path = tmp_path / "online-profile.json"
+    profile_path.write_text(json.dumps(_profile_payload(profile)), encoding="utf-8")
+    profile_path.chmod(0o600)
+    receipt = validate_policy(profile_path=profile_path, policy_path=policy_path)
+    assert receipt["status"] == "PASS_NONPUBLISHING_HYBRID_TRACE_POLICY"
+    assert receipt["policy_sha256"] == policy.digest
+    assert receipt["production_publication_eligible"] is False
+    policy_path.write_text(json.dumps(policy.value(), indent=2) + "\n", encoding="utf-8")
+    with pytest.raises(ContractError, match="shape is invalid"):
+        HybridTraceCoveragePolicy.load(policy_path, profile=profile)
+
+
+def _build_trace_projection(*, policy=None, application=None, entities=None, documents=None, bundle=None):
+    profile = _trace_profile()
+    sql_entities = entities or _sql_entities()
+    transaction_bundle = replace(bundle or _transaction_bundle(), profile_sha256=profile.digest)
+    transaction = reconcile_hybrid_transaction_controls(
+        transaction_bundle,
+        sql_entities,
+        sql_profile_id=PROFILE_ID,
+        sql_source_company_code=COMPANY_CODE,
+    )
+    return build_hybrid_trace_projection(
+        profile=profile,
+        policy=policy or _trace_policy(profile),
+        application=application or _trace_application(profile, transaction_bundle),
+        sql_publication=_trace_sql_publication(sql_entities),
+        transactions_bundle=transaction_bundle,
+        transaction_reconciliation=transaction,
+        document_reconciliations=(
+            tuple(documents) if documents is not None else (_reconcile_document(_hydration(), sql_entities),)
+        ),
+    )
+
+
+def test_hybrid_trace_projection_references_sql_finance_without_duplicating_it(tmp_path):
+    projection = _build_trace_projection()
+
+    assert projection.candidate_projection_eligible is True
+    assert projection.production_publication_eligible is False
+    assert projection.production_cursor_advanced is False
+    assert projection.duplicate_financial_projection is False
+    assert projection.native_odoo_accounting_writes is False
+    assert projection.financial_source == "authoritative_sql_mirror"
+    assert projection.online_projection == "trace_only"
+    assert projection.document_count == projection.exact_trace_count == 1
+    assert projection.line_link_count == 2
+
+    root = tmp_path / "trace"
+    root.mkdir(mode=0o700)
+    repository = HybridTraceProjectionRepository(root / "trace.sqlite3")
+    first = repository.record_candidate(projection, created_at="2026-07-22T12:00:00Z")
+    replay = repository.record_candidate(projection, created_at="2026-07-22T12:05:00Z")
+
+    assert first.created is True
+    assert replay.created is False
+    assert first.candidate_id == replay.candidate_id
+    assert repository.status(PROFILE_ID)["candidate_trace_cursor"] == "2026-04-10"
+    assert repository.status(PROFILE_ID)["production_cursor_present"] is False
+    trace = repository.trace_document(PROFILE_ID, document_isn=DOCUMENT_ISN, document_type="42")
+    assert trace is not None
+    assert trace["document_entity_key"] == f"document:{DOCUMENT_ISN_UPPER}"
+    assert trace["line_entity_keys"] == [
+        f"material_receipt:{DOCUMENT_ISN_UPPER}:91",
+        f"material_receipt:{DOCUMENT_ISN_UPPER}:92",
+    ]
+    assert repository.unmapped_records(PROFILE_ID)["total"] == 0
+
+
+def test_hybrid_trace_policy_binds_rest_and_sql_product_labels_independently():
+    profile = _trace_profile()
+    policy = replace(
+        _trace_policy(profile),
+        sql_source_product="Armsoft Accountant SQL mirror",
+        sql_source_version="9.0.0-sql-schema-1",
+    )
+    sql_publication = replace(
+        _trace_sql_publication(_sql_entities()),
+        source_product=policy.sql_source_product,
+        source_version=policy.sql_source_version,
+    )
+    bundle = replace(_transaction_bundle(), profile_sha256=profile.digest)
+    transaction = reconcile_hybrid_transaction_controls(
+        bundle,
+        sql_publication.entities,
+        sql_profile_id=PROFILE_ID,
+        sql_source_company_code=COMPANY_CODE,
+    )
+
+    projection = build_hybrid_trace_projection(
+        profile=profile,
+        policy=policy,
+        application=_trace_application(profile, bundle),
+        sql_publication=sql_publication,
+        transactions_bundle=bundle,
+        transaction_reconciliation=transaction,
+        document_reconciliations=(_reconcile_document(_hydration(), sql_publication.entities),),
+    )
+
+    assert projection.document_count == 1
+    with pytest.raises(ContractError, match="SQL publication differs"):
+        build_hybrid_trace_projection(
+            profile=profile,
+            policy=replace(policy, sql_source_version="9.0.0-other"),
+            application=_trace_application(profile, bundle),
+            sql_publication=sql_publication,
+            transactions_bundle=bundle,
+            transaction_reconciliation=transaction,
+            document_reconciliations=(_reconcile_document(_hydration(), sql_publication.entities),),
+        )
+
+
+def test_hybrid_trace_projection_refuses_silent_or_unresolved_document_coverage():
+    profile = _trace_profile()
+    unrelated = HybridDocumentTypeControl(
+        document_type="99",
+        disposition="sql-journal-only",
+        route=None,
+        reason="Synthetic unrelated customer disposition.",
+        evidence_sha256="9" * 64,
+        route_authority_sha256=None,
+    )
+    policy = replace(_trace_policy(profile), document_types=MappingProxyType({"99": unrelated}))
+    with pytest.raises(ContractError, match="no explicit disposition"):
+        _build_trace_projection(policy=policy)
+
+    with pytest.raises(ContractError, match="issue cardinality|another unresolved dataset"):
+        bundle = replace(_transaction_bundle(), profile_sha256=profile.digest)
+        _build_trace_projection(application=_trace_application(profile, bundle, extra_issue=True), bundle=bundle)
+
+    with pytest.raises(ContractError, match="reconciliation is missing"):
+        _build_trace_projection(documents=())
+
+
+def test_hybrid_trace_projection_rejects_stale_sql_target_and_failed_transaction_control():
+    entities = list(_sql_entities())
+    line = entities[1]
+    changed_payload = dict(line.payload)
+    changed_payload["amount"] = "191999"
+    entities[1] = _entity(line.entity_type, line.entity_key, changed_payload)
+    with pytest.raises(ContractError, match="exact document trace is incomplete|target changed"):
+        _build_trace_projection(entities=tuple(entities))
+
+    duplicate = _transaction_bundle(duplicate=True)
+    with pytest.raises(ContractError, match="transaction reconciliation is not publishable"):
+        _build_trace_projection(bundle=duplicate)
+
+
+def test_hybrid_trace_journal_only_disposition_is_explicit_and_visible(tmp_path):
+    profile = _trace_profile()
+    projection = _build_trace_projection(policy=_trace_policy(profile, journal_only=True), documents=())
+
+    assert projection.exact_trace_count == 0
+    assert projection.journal_only_count == 1
+    root = tmp_path / "journal-only"
+    root.mkdir(mode=0o700)
+    repository = HybridTraceProjectionRepository(root / "trace.sqlite3")
+    repository.record_candidate(projection, created_at="2026-07-22T12:00:00Z")
+    unmapped = repository.unmapped_records(PROFILE_ID)
+    assert unmapped["total"] == 1
+    assert unmapped["records"][0]["disposition"] == "sql-journal-only"
+    assert unmapped["records"][0]["evidence_sha256"] == "e" * 64
+
+    wrong_type_entities = list(_sql_entities())
+    wrong_document = wrong_type_entities[0]
+    wrong_payload = dict(wrong_document.payload)
+    wrong_payload["document_type"] = 99
+    wrong_type_entities[0] = _entity("document", wrong_document.entity_key, wrong_payload)
+    with pytest.raises(ContractError, match="transaction reconciliation|lacks exact SQL document"):
+        _build_trace_projection(
+            policy=_trace_policy(profile, journal_only=True),
+            documents=(),
+            entities=tuple(wrong_type_entities),
+        )
+
+
+def test_hybrid_trace_backdated_candidate_never_regresses_cursor_and_correction_supersedes(tmp_path):
+    root = tmp_path / "corrections"
+    root.mkdir(mode=0o700)
+    repository = HybridTraceProjectionRepository(root / "trace.sqlite3")
+    current = _build_trace_projection()
+    first = repository.record_candidate(current, created_at="2026-07-22T12:00:00Z")
+
+    backdated = replace(current, window_start="2026-04-09", window_end="2026-04-09")
+    backdated_receipt = repository.record_candidate(backdated, created_at="2026-07-22T12:01:00Z")
+    assert repository.status(PROFILE_ID)["candidate_trace_cursor"] == "2026-04-10"
+    assert (
+        repository.trace_document(PROFILE_ID, document_isn=DOCUMENT_ISN, document_type="42")["candidate_id"]
+        == backdated_receipt.candidate_id
+    )
+
+    corrected = replace(current, policy_sha256="f" * 64)
+    correction = repository.record_candidate(corrected, created_at="2026-07-22T12:02:00Z")
+    assert correction.supersedes_candidate_id == first.candidate_id
+    assert repository.status(PROFILE_ID)["latest_candidate"]["candidate_id"] == correction.candidate_id
+    assert (
+        repository.trace_document(PROFILE_ID, document_isn=DOCUMENT_ISN, document_type="42")["candidate_id"]
+        == correction.candidate_id
+    )
