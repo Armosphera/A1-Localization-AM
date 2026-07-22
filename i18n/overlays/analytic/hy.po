@@ -253,11 +253,11 @@ msgid "Applicability"
 msgstr "Կիրառելիություն"
 
 #. module: analytic
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_account_form model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_account_search
 msgid "Archived"
-msgstr "Վերացված"
+msgstr "Արխիվացված"
 
 #. module: analytic
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact

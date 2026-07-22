@@ -1,0 +1,275 @@
+{
+  "forbidden_target_fragments": [
+    {
+      "fragment": "Անտառաձին",
+      "rationale": "Owner-corrected Armenian street spelling is Անտառային."
+    },
+    {
+      "fragment": "ՀԻՄԱՆԱԿՆ ԼԱՐՔԵՐ",
+      "rationale": "Known malformed rendering of ԿԱՐԳԱՎՈՐՈՒՄՆԵՐ."
+    },
+    {
+      "fragment": "բյուջեավորում",
+      "rationale": "Use the accepted Eastern Armenian term բյուջետավորում."
+    },
+    {
+      "fragment": "գլխագրի տարբերությունների",
+      "rationale": "Known machine mistranslation in finance variance text."
+    },
+    {
+      "fragment": "կոմունիկացիաների",
+      "rationale": "Use հաղորդակցությունների in Armenian UI prose."
+    },
+    {
+      "fragment": "շարժական կանխատես",
+      "rationale": "Use շարունակաբար թարմացվող կանխատեսում for rolling forecast."
+    },
+    {
+      "fragment": "տարբերությունների վերլուծություն",
+      "rationale": "Use շեղումների վերլուծություն for variance analysis."
+    },
+    {
+      "fragment": "զուգավորված",
+      "rationale": "Use համադրված for reconciled finance data."
+    }
+  ],
+  "glossary": "addons_a1/a1_hy_translation_pack/glossary/a1_hy_translation_memory.json",
+  "latin_word_advisory_threshold": 3,
+  "required_targets": [
+    {
+      "id": "activity_exception_decoration",
+      "source": "Activity Exception Decoration",
+      "target": "Գործունեության բացառության ձևավորում"
+    },
+    {
+      "id": "activity_state",
+      "source": "Activity State",
+      "target": "Գործունեության կարգավիճակ"
+    },
+    {
+      "id": "activity_type_icon",
+      "source": "Activity Type Icon",
+      "target": "Գործունեության տեսակի պատկերակ"
+    },
+    {
+      "id": "archived",
+      "source": "Archived",
+      "target": "Արխիվացված"
+    },
+    {
+      "id": "attachment",
+      "source": "Attachment",
+      "target": "Կցորդ"
+    },
+    {
+      "id": "channels",
+      "source": "Channels",
+      "target": "Ալիքներ"
+    },
+    {
+      "id": "conversation_empty",
+      "must_exist": false,
+      "source": "Conversation is empty",
+      "target": "Զրույցը դատարկ է"
+    },
+    {
+      "id": "create_new_document",
+      "must_exist": false,
+      "source": "Create new document",
+      "target": "Ստեղծել նոր փաստաթուղթ"
+    },
+    {
+      "id": "direct_messages",
+      "source": "Direct messages",
+      "target": "Անձնական հաղորդագրություններ"
+    },
+    {
+      "id": "effective_date",
+      "source": "Effective Date",
+      "target": "Ուժի մեջ մտնելու ամսաթիվ"
+    },
+    {
+      "id": "enterprise_apps_neutral",
+      "modules": [
+        "web"
+      ],
+      "source": "Access to all Enterprise Apps",
+      "target": "A1 Suite Community տարբերակում չներառված հավելվածներ"
+    },
+    {
+      "id": "enterprise_upsell_neutral",
+      "modules": [
+        "web"
+      ],
+      "source": "Get this feature and much more with Odoo Enterprise!",
+      "target": "Այս հնարավորությունը ներառված չէ A1 Suite Community տարբերակում։"
+    },
+    {
+      "id": "general_settings",
+      "source": "General Settings",
+      "target": "Ընդհանուր կարգավորումներ"
+    },
+    {
+      "id": "icon",
+      "source": "Icon",
+      "target": "Պատկերակ"
+    },
+    {
+      "id": "no_conversation_selected",
+      "source": "No conversation selected.",
+      "target": "Զրույց ընտրված չէ։"
+    },
+    {
+      "id": "no_starred_messages",
+      "source": "No starred messages",
+      "target": "Աստղանշված հաղորդագրություններ չկան"
+    },
+    {
+      "id": "responsible_user",
+      "source": "Responsible User",
+      "target": "Պատասխանատու օգտատեր"
+    },
+    {
+      "id": "search",
+      "source": "Search...",
+      "target": "Որոնել..."
+    },
+    {
+      "id": "search_menus",
+      "source": "Search menus...",
+      "target": "Որոնել մենյուներում..."
+    },
+    {
+      "id": "settings",
+      "source": "Settings",
+      "target": "Կարգավորումներ"
+    },
+    {
+      "id": "sources",
+      "source": "Sources",
+      "target": "Աղբյուրներ"
+    },
+    {
+      "id": "starred_messages",
+      "source": "Starred messages",
+      "target": "Աստղանշված հաղորդագրություններ"
+    },
+    {
+      "id": "the_conversation_is_empty",
+      "source": "The conversation is empty.",
+      "target": "Զրույցը դատարկ է։"
+    },
+    {
+      "id": "website_communication_history",
+      "source": "Website communication history",
+      "target": "Կայքի հաղորդակցության պատմություն"
+    },
+    {
+      "id": "welcome_to_odoo",
+      "must_exist": false,
+      "source": "Welcome to Odoo!",
+      "target": "Բարի գալուստ A1 Suite"
+    }
+  ],
+  "schema_version": 1,
+  "target_fragment_repairs": [
+    {
+      "after": "ոչ թե իրական կյանքում",
+      "before": "ոչ թե疇կյանքում",
+      "module": "base",
+      "source_sha256": "f1346fb42ba9c59dfe31a8750d825555e030cc7b54b898616a5fc5a2ee13c679"
+    },
+    {
+      "after": "։ Այն որոշվում է կլորացման գործակցով։",
+      "before": "։畆ոլորվում է շրջանակային գործոնով։",
+      "module": "base",
+      "source_sha256": "eebe8b28a54d169e6f6e6e18f03b7aca9eb919bab9b59282d646c292105dde7d"
+    },
+    {
+      "after": "գնումների",
+      "before": "շॉպինգի",
+      "module": "base",
+      "source_sha256": "90c181cceb4cfd349d2afda396eea05908ce0d5ae0e58bcee31efa5386356b51"
+    },
+    {
+      "after": "Եվ շատ ավելին...",
+      "before": "Եվ շատ 洙յ...",
+      "module": "base",
+      "source_sha256": "55514bc02ca41f013cbbc18b84dad8b36817e327df740f3c4d757c9cae2da52a"
+    },
+    {
+      "after": "CORS-ը չի խաթարում այն",
+      "before": "CORS-ից չի彈վում",
+      "module": "base",
+      "source_sha256": "0a8cc968139b31ba00ca0e51bb611470243c97a3a7defab669e8381fb6e63f2d"
+    },
+    {
+      "after": "Հետազոտություն և մշակում/Նոր պորտալային համակարգ",
+      "before": "Հետազոտություն և զարգացում/柮 Portal համակարգ",
+      "module": "hr_timesheet",
+      "source_sha256": "d433ba6fc6e2f0f8d9fbaba8dffbb517c6b11352a96fdb6e32200b61efba7f93"
+    },
+    {
+      "after": "Սա կսահմանի նախագծերում և առաջադրանքներում օգտագործվող չափման միավորը։",
+      "before": "Սա կ畹րկային միավորը, որն օգտագործվում է նախագծերում և խնդիրներում։",
+      "module": "hr_timesheet",
+      "source_sha256": "4382f36377f34fcd97c9a9713b4e907e1d3b459188a95d1de2cfc3c4a4727874"
+    },
+    {
+      "after": "Այս հնարավորությունն օգտագործեք ցանկացած ֆայլ, օրինակ՝ գծագրեր կամ տեխնիկական բնութագրեր, պահելու համար։",
+      "before": "Այս հատկանիշը օգտագործեք նկարներ կամ տեխնիկական պահանջներ նման ցանկացած ֆայլեր偕 պահելու համար:",
+      "module": "mrp",
+      "source_sha256": "74d2b22336cb45d4544ef3e2e8c56ac2dc38bf61c7f9ef43a0fea54c69ee7c30"
+    },
+    {
+      "after": "փոփոխությունը կկիրառվի միայն նոր ավելացված տողերի նկատմամբ։",
+      "before": "ապա միայն նոր ավելացված տողերն են彈 affected։",
+      "module": "sale",
+      "source_sha256": "00c6a7b6ac56bf4a27973f154000e174a1a1b748d93f030228e093e1c7464943"
+    },
+    {
+      "after": "Դինամիկ տեղապահի ընտրիչը",
+      "before": "Դիנամիկ տեղակալիչ ընտրիչը",
+      "module": "web",
+      "source_sha256": "b21d9a3c51db302ba74d3863846b3297c9a0843fccebfc086f7500ece0ef7476"
+    },
+    {
+      "after": "Կապույտ քառակուսի",
+      "before": "Կապույت քառակուսի",
+      "module": "web",
+      "source_sha256": "e059640bbef0440f111b4759863f09510a780c6e82e1bcc5502a6261e074eae0"
+    }
+  ],
+  "unexpected_script_ranges": [
+    {
+      "end": "097F",
+      "name": "devanagari",
+      "start": "0900"
+    },
+    {
+      "end": "06FF",
+      "name": "arabic",
+      "start": "0600"
+    },
+    {
+      "end": "05FF",
+      "name": "hebrew",
+      "start": "0590"
+    },
+    {
+      "end": "9FFF",
+      "name": "cjk",
+      "start": "3400"
+    },
+    {
+      "end": "0E7F",
+      "name": "thai",
+      "start": "0E00"
+    },
+    {
+      "end": "D7AF",
+      "name": "hangul",
+      "start": "AC00"
+    }
+  ]
+}

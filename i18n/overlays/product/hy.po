@@ -381,25 +381,25 @@ msgid "Activities"
 msgstr "Գործունեություն"
 
 #. module: product
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:product.field_product_pricelist__activity_exception_decoration model:ir.model.fields,field_description:product.field_product_product__activity_exception_decoration model:ir.model.fields,field_description:product.field_product_template__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr "Գործունեության պլաններ"
+msgstr "Գործունեության բացառության ձևավորում"
 
 #. module: product
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:product.field_product_pricelist__activity_state model:ir.model.fields,field_description:product.field_product_product__activity_state model:ir.model.fields,field_description:product.field_product_template__activity_state
 msgid "Activity State"
-msgstr "Գործունեության տեսակ"
+msgstr "Գործունեության կարգավիճակ"
 
 #. module: product
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:product.field_product_pricelist__activity_type_icon model:ir.model.fields,field_description:product.field_product_product__activity_type_icon model:ir.model.fields,field_description:product.field_product_template__activity_type_icon
 msgid "Activity Type Icon"
-msgstr "Գործունեության տեսակներ"
+msgstr "Գործունեության տեսակի պատկերակ"
 
 #. module: product
 #. odoo-javascript
@@ -615,11 +615,11 @@ msgid "Attached To"
 msgstr "Կցված է"
 
 #. module: product
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:product.model_ir_attachment
 msgid "Attachment"
-msgstr "Կցված"
+msgstr "Կցորդ"
 
 #. module: product
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -1540,11 +1540,11 @@ msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: product
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:product.field_product_pricelist__activity_exception_icon model:ir.model.fields,field_description:product.field_product_product__activity_exception_icon model:ir.model.fields,field_description:product.field_product_template__activity_exception_icon
 msgid "Icon"
-msgstr "Իկոն"
+msgstr "Պատկերակ"
 
 #. module: product
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -2914,11 +2914,11 @@ msgid "Resource Name"
 msgstr "Ռեսուրսի անվանում"
 
 #. module: product
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:product.field_product_pricelist__activity_user_id model:ir.model.fields,field_description:product.field_product_product__activity_user_id model:ir.model.fields,field_description:product.field_product_template__activity_user_id
 msgid "Responsible User"
-msgstr "Առաքելագիր օգտատեր"
+msgstr "Պատասխանատու օգտատեր"
 
 #. module: product
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact

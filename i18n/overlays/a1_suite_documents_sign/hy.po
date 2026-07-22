@@ -173,18 +173,18 @@ msgid "Activity Exception Decoration"
 msgstr "Գործունեության բացառության ձևավորում"
 
 #. module: a1_suite_documents_sign
-#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_state
 msgid "Activity State"
-msgstr "Գործունեության վիճակը"
+msgstr "Գործունեության կարգավիճակ"
 
 #. module: a1_suite_documents_sign
-#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_type_icon
 msgid "Activity Type Icon"
-msgstr "Գործունեության տեսակի պատկերանշան"
+msgstr "Գործունեության տեսակի պատկերակ"
 
 #. module: a1_suite_documents_sign
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
@@ -830,11 +830,11 @@ msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: a1_suite_documents_sign
-#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_exception_icon
 msgid "Icon"
-msgstr "Իլյուստրացիա"
+msgstr "Պատկերակ"
 
 #. module: a1_suite_documents_sign
 #. A1 provenance: reference-module-exact:current-a1-module-catalog

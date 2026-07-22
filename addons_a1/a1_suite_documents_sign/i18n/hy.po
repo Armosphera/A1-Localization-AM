@@ -148,12 +148,12 @@ msgstr "Գործունեության բացառության ձևավորում"
 #. module: a1_suite_documents_sign
 #: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_state
 msgid "Activity State"
-msgstr "Գործունեության վիճակը"
+msgstr "Գործունեության կարգավիճակ"
 
 #. module: a1_suite_documents_sign
 #: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_type_icon
 msgid "Activity Type Icon"
-msgstr "Գործունեության տեսակի պատկերանշան"
+msgstr "Գործունեության տեսակի պատկերակ"
 
 #. module: a1_suite_documents_sign
 #: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__actor_user_id
@@ -670,7 +670,7 @@ msgstr "Նույնացուցիչ"
 #. module: a1_suite_documents_sign
 #: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_exception_icon
 msgid "Icon"
-msgstr "Իլյուստրացիա"
+msgstr "Պատկերակ"
 
 #. module: a1_suite_documents_sign
 #: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__activity_exception_icon

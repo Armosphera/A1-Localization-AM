@@ -216,11 +216,11 @@ msgid "Add details about your to-do..."
 msgstr "Ավելացրեք մանրամասներ Ձեր խնդրի վերաբերյալ..."
 
 #. module: project_todo
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:project_todo.project_task_view_todo_form model_terms:ir.ui.view,arch_db:project_todo.project_task_view_todo_search
 msgid "Archived"
-msgstr "Պահպանված"
+msgstr "Արխիվացված"
 
 #. module: project_todo
 #. odoo-javascript

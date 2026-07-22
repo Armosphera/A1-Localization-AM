@@ -284,11 +284,11 @@ msgstr ": ժամ"
 
 #. module: mrp
 #. odoo-python
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/mrp/models/mrp_bom.py:0
 msgid "<p class=\"o_view_nocontent_smiling_face\">\n                        Upload files to your product\n                    </p><p>\n                        Use this feature to store any files, like drawings or specifications.\n                    </p>"
-msgstr "<p class=\"o_view_nocontent_smiling_face\">\n                        Վերբեռնել ֆայլեր ձեր արտադրանքի համար\n                    </p><p>\n                        Այս հատկանիշը օգտագործեք նկարներ կամ տեխնիկական պահանջներ նման ցանկացած ֆայլեր偕 պահելու համար:\n                    </p>"
+msgstr "<p class=\"o_view_nocontent_smiling_face\">\n                        Վերբեռնել ֆայլեր ձեր արտադրանքի համար\n                    </p><p>\n                        Այս հնարավորությունն օգտագործեք ցանկացած ֆայլ, օրինակ՝ գծագրեր կամ տեխնիկական բնութագրեր, պահելու համար։\n                    </p>"
 
 #. module: mrp
 #. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
@@ -754,25 +754,25 @@ msgid "Activities"
 msgstr "Գործունեություն"
 
 #. module: mrp
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:mrp.field_mrp_production__activity_exception_decoration model:ir.model.fields,field_description:mrp.field_mrp_routing_workcenter__activity_exception_decoration model:ir.model.fields,field_description:mrp.field_mrp_unbuild__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr "Գործունեության պլաններ"
+msgstr "Գործունեության բացառության ձևավորում"
 
 #. module: mrp
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:mrp.field_mrp_production__activity_state model:ir.model.fields,field_description:mrp.field_mrp_routing_workcenter__activity_state model:ir.model.fields,field_description:mrp.field_mrp_unbuild__activity_state
 msgid "Activity State"
-msgstr "Գործունեության տեսակ"
+msgstr "Գործունեության կարգավիճակ"
 
 #. module: mrp
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:mrp.field_mrp_production__activity_type_icon model:ir.model.fields,field_description:mrp.field_mrp_routing_workcenter__activity_type_icon model:ir.model.fields,field_description:mrp.field_mrp_unbuild__activity_type_icon
 msgid "Activity Type Icon"
-msgstr "Գործունեության տեսակներ"
+msgstr "Գործունեության տեսակի պատկերակ"
 
 #. module: mrp
 #. A1 provenance: reference-module-exact:a1-research-finance-glossary
@@ -999,11 +999,11 @@ msgid "Apply on Variants"
 msgstr "Կիրառել տարբերակների վրա"
 
 #. module: mrp
-#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:mrp.mrp_bom_form_view model_terms:ir.ui.view,arch_db:mrp.mrp_routing_workcenter_filter model_terms:ir.ui.view,arch_db:mrp.mrp_routing_workcenter_form_view model_terms:ir.ui.view,arch_db:mrp.mrp_workcenter_view model_terms:ir.ui.view,arch_db:mrp.view_mrp_bom_filter model_terms:ir.ui.view,arch_db:mrp.view_mrp_workcenter_search
 msgid "Archived"
-msgstr "Վերացված"
+msgstr "Արխիվացված"
 
 #. module: mrp
 #. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
@@ -6858,11 +6858,11 @@ msgid "Website Messages"
 msgstr "Վեբկայքի հաղորդագրություններ"
 
 #. module: mrp
-#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:mrp.field_mrp_bom__website_message_ids model:ir.model.fields,help:mrp.field_mrp_production__website_message_ids model:ir.model.fields,help:mrp.field_mrp_routing_workcenter__website_message_ids model:ir.model.fields,help:mrp.field_mrp_unbuild__website_message_ids model:ir.model.fields,help:mrp.field_mrp_workcenter__website_message_ids
 msgid "Website communication history"
-msgstr "Վեբկայքի կոմունիկացիաների պատմություն"
+msgstr "Կայքի հաղորդակցության պատմություն"
 
 #. module: mrp
 #. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0

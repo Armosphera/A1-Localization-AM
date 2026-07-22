@@ -101,12 +101,12 @@ msgstr "Գործունեության բացառության ձևավորում"
 #. module: a1_suite_budgeting
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_state
 msgid "Activity State"
-msgstr "Գործունեության վիճակը"
+msgstr "Գործունեության կարգավիճակ"
 
 #. module: a1_suite_budgeting
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_type_icon
 msgid "Activity Type Icon"
-msgstr "Գործունեության տեսակի պատկերանշան"
+msgstr "Գործունեության տեսակի պատկերակ"
 
 #. module: a1_suite_budgeting
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__actor_id
@@ -478,7 +478,7 @@ msgstr "Նույնացուցիչ"
 #. module: a1_suite_budgeting
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_exception_icon
 msgid "Icon"
-msgstr "Իլյուստրացիա"
+msgstr "Պատկերակ"
 
 #. module: a1_suite_budgeting
 #: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__activity_exception_icon

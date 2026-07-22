@@ -91,11 +91,11 @@ msgid "Afternoon"
 msgstr "Կեսօր"
 
 #. module: resource
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:resource.resource_calendar_form model_terms:ir.ui.view,arch_db:resource.resource_resource_form model_terms:ir.ui.view,arch_db:resource.view_resource_calendar_search model_terms:ir.ui.view,arch_db:resource.view_resource_resource_search
 msgid "Archived"
-msgstr "Վերացված"
+msgstr "Արխիվացված"
 
 #. module: resource
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact

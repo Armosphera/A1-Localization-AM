@@ -214,7 +214,7 @@ msgstr "Ալիք"
 #. module: a1_suite_copilot
 #: model_terms:ir.ui.view,arch_db:a1_suite_copilot.view_a1_voice_profile_form
 msgid "Channels"
-msgstr "Կապուղիներ"
+msgstr "Ալիքներ"
 
 #. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__citations_json

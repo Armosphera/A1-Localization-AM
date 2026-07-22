@@ -1458,11 +1458,11 @@ msgid "Website Messages"
 msgstr "Վեբ կայքի հաղորդագրություններ"
 
 #. module: portal
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:portal.field_a1_armsoft_import_batch__website_message_ids model:ir.model.fields,help:portal.field_a1_coa_mapping__website_message_ids model:ir.model.fields,help:portal.field_a1_coa_source__website_message_ids model:ir.model.fields,help:portal.field_a1_legacy_staging_batch__website_message_ids model:ir.model.fields,help:portal.field_account_analytic_account__website_message_ids model:ir.model.fields,help:portal.field_discuss_channel__website_message_ids model:ir.model.fields,help:portal.field_iap_account__website_message_ids model:ir.model.fields,help:portal.field_ir_actions_server__website_message_ids model:ir.model.fields,help:portal.field_ir_cron__website_message_ids model:ir.model.fields,help:portal.field_mail_blacklist__website_message_ids model:ir.model.fields,help:portal.field_mail_thread__website_message_ids model:ir.model.fields,help:portal.field_mail_thread_blacklist__website_message_ids model:ir.model.fields,help:portal.field_mail_thread_cc__website_message_ids model:ir.model.fields,help:portal.field_mail_thread_main_attachment__website_message_ids model:ir.model.fields,help:portal.field_mail_thread_phone__website_message_ids model:ir.model.fields,help:portal.field_mail_tracking_duration_mixin__website_message_ids model:ir.model.fields,help:portal.field_phone_blacklist__website_message_ids model:ir.model.fields,help:portal.field_product_category__website_message_ids model:ir.model.fields,help:portal.field_product_pricelist__website_message_ids model:ir.model.fields,help:portal.field_product_product__website_message_ids model:ir.model.fields,help:portal.field_product_template__website_message_ids model:ir.model.fields,help:portal.field_res_partner__website_message_ids model:ir.model.fields,help:portal.field_res_users__website_message_ids
 msgid "Website communication history"
-msgstr "Վեբ կայքի հաղորդակցման պատմություն"
+msgstr "Կայքի հաղորդակցության պատմություն"
 
 #. module: portal
 #. odoo-javascript

@@ -41,11 +41,11 @@ msgid "Add a phone number in the blacklist"
 msgstr "Ավելացնել հեռախոսահամար սև ցուցակում"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:phone_validation.phone_blacklist_view_form model_terms:ir.ui.view,arch_db:phone_validation.phone_blacklist_view_search
 msgid "Archived"
-msgstr "Վերացված"
+msgstr "Արխիվացված"
 
 #. module: phone_validation
 #. odoo-python

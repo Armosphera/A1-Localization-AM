@@ -29,6 +29,8 @@ python3 -m py_compile \
   scripts/project_journal_file_to_ledger.py \
   scripts/validate_translations.py \
   scripts/exact_translation_graph.py \
+  scripts/armenian_linguistic_qa.py \
+  scripts/apply_armenian_linguistic_repairs.py \
   scripts/translation_h2_carryforward.py \
   scripts/build_translation_h2_packet.py \
   scripts/translation_h2_review_assistant.py \
@@ -298,6 +300,7 @@ echo "[A1] v0.7 developer workbench validator OK"
 
 python3 scripts/sync_a1_hy_catalogs.py >/tmp/a1_hy_catalog_sync.log 2>&1 || { echo "A1 Armenian catalog sync failed" >&2; tail -40 /tmp/a1_hy_catalog_sync.log >&2; exit 1; }
 python3 scripts/validate_translations.py addons_a1 --strict-empty >/tmp/a1_hy_translation_qa.log 2>&1 || { echo "A1 Armenian translation QA failed" >&2; tail -40 /tmp/a1_hy_translation_qa.log >&2; exit 1; }
+python3 scripts/armenian_linguistic_qa.py check >/tmp/a1_hy_linguistic_qa.log 2>&1 || { echo "A1 Armenian linguistic QA failed" >&2; tail -40 /tmp/a1_hy_linguistic_qa.log >&2; exit 1; }
 python3 scripts/translation_h2_carryforward.py check >/tmp/a1_translation_h2_carryforward.log 2>&1 || { echo "Armenian translation H2 carry-forward drifted" >&2; tail -40 /tmp/a1_translation_h2_carryforward.log >&2; exit 1; }
 python3 scripts/build_translation_h2_packet.py check >/tmp/a1_translation_h2_packet.log 2>&1 || { echo "Armenian translation H2 packet drifted" >&2; tail -40 /tmp/a1_translation_h2_packet.log >&2; exit 1; }
 python3 scripts/translation_h2_review_assistant.py check >/tmp/a1_translation_h2_reviewer.log 2>&1 || { echo "Armenian translation H2 reviewer contract failed" >&2; tail -40 /tmp/a1_translation_h2_reviewer.log >&2; exit 1; }
@@ -384,6 +387,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_validate_armsoft_journal.py \
     tests/test_validate_translations.py \
     tests/test_exact_translation_graph.py \
+    tests/test_armenian_linguistic_qa.py \
     tests/test_translate_graph_ollama.py \
     tests/test_translate_a1_russian.py \
     tests/test_translation_layer.py \
@@ -521,6 +525,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_validate_armsoft_journal.py \
     tests/test_validate_translations.py \
     tests/test_exact_translation_graph.py \
+    tests/test_armenian_linguistic_qa.py \
     tests/test_translate_graph_ollama.py \
     tests/test_translate_a1_russian.py \
     tests/test_translation_layer.py \

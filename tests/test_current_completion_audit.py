@@ -42,6 +42,11 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["translation_h2"]["total_approved_occurrences"] == 15523
     assert state["translation_h2"]["decision_count"] == 0
     assert state["translation_h2"]["occurrence_count"] == 0
+    assert state["armenian_linguistic_qa"]["status"] == "PASS_ARMENIAN_LINGUISTIC_POLICY"
+    assert state["armenian_linguistic_qa"]["modules"] == 134
+    assert state["armenian_linguistic_qa"]["forms"] == 32_332
+    assert state["armenian_linguistic_qa"]["severity_counts"] == {"advisory": 844}
+    assert state["armenian_linguistic_delta"]["repair_count"] == 118
     assert state["oca_tiers"] == {"default": 14, "held": 10, "optional": 21}
     assert state["marketplace"]["summary"] == {
         "admitted": 4,

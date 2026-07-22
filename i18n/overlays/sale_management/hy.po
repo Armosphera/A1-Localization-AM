@@ -68,11 +68,11 @@ msgid "Allowed Uom"
 msgstr "Թույլատրվող ՉՄ-ներ"
 
 #. module: sale_management
-#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:sale_management.sale_order_template_view_form model_terms:ir.ui.view,arch_db:sale_management.sale_order_template_view_search
 msgid "Archived"
-msgstr "Վերացված"
+msgstr "Արխիվացված"
 
 #. module: sale_management
 #. A1 provenance: reference-module-exact:rc1-exact-reference

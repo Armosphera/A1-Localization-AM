@@ -136,6 +136,8 @@ def load_state(root: Path) -> dict[str, Any]:
         if translation_h2_complete
         else "data/review/translation_h2_manifest.json",
     )
+    armenian_linguistic_qa = _read_json(root, "data/evidence/armenian_linguistic_qa_v1.json")
+    armenian_linguistic_delta = _read_json(root, "data/review/armenian_linguistic_repair_delta.json")
     decision = _read_json(root, "data/release/rc1_go_no_go_decision_record.json")
     runtime = _read_json(root, "data/release/rc1_runtime_evidence_intake_20260710_190852_a1_runtime_uat.json")
     distribution = _read_json(root, "data/governance/distribution_bundle_policy.json")
@@ -529,6 +531,24 @@ def load_state(root: Path) -> dict[str, Any]:
         and isinstance(translation_h2.get("carryforward_manifest_sha256"), str)
         and len(translation_h2["carryforward_manifest_sha256"]) == 64,
         "translation H2 signed carry-forward evidence is incomplete",
+    )
+    linguistic_severity_counts = armenian_linguistic_qa.get("severity_counts", {})
+    _require(
+        armenian_linguistic_qa.get("status") == "PASS_ARMENIAN_LINGUISTIC_POLICY"
+        and armenian_linguistic_qa.get("release_effect") == "PASS"
+        and armenian_linguistic_qa.get("graph_sha256") == coverage.get("graph_sha256")
+        and armenian_linguistic_qa.get("modules") == totals["modules"] + 5
+        and armenian_linguistic_qa.get("forms") >= totals["terms"]
+        and linguistic_severity_counts.get("blocking", 0) == 0
+        and isinstance(linguistic_severity_counts.get("advisory", 0), int)
+        and armenian_linguistic_delta.get("status") == "PASS_ARMENIAN_LINGUISTIC_DELTA"
+        and armenian_linguistic_delta.get("release_effect") == "PASS"
+        and armenian_linguistic_delta.get("graph_sha256_after") == coverage.get("graph_sha256")
+        and armenian_linguistic_delta.get("linguistic_qa_report_sha256")
+        == _sha256_file(root, "data/evidence/armenian_linguistic_qa_v1.json")
+        and translation_h2.get("linguistic_delta_manifest_sha256")
+        == _sha256_file(root, "data/review/armenian_linguistic_repair_delta.json"),
+        "Armenian linguistic QA evidence is absent, stale, or blocking",
     )
 
     install_order = matrix.get("install_order")
@@ -1374,6 +1394,8 @@ def load_state(root: Path) -> dict[str, Any]:
         "source_modes": source_modes,
         "profile_admission_policy": profile_admission_policy,
         "profile_admission_policy_sha256": profile_admission_policy_sha256,
+        "armenian_linguistic_qa": armenian_linguistic_qa,
+        "armenian_linguistic_delta": armenian_linguistic_delta,
         "translation_h2": translation_h2,
         "translation_h2_complete": translation_h2_complete,
         "version": version,
@@ -1414,7 +1436,9 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         h2_delivery = "PASS"
         h2_gate = (
             f"Exact owner-authorized H2 is complete: {state['translation_h2']['total_approved_decisions']:,} decisions / "
-            f"{state['translation_h2']['total_approved_occurrences']:,} occurrences are applied; review pending is zero."
+            f"{state['translation_h2']['total_approved_occurrences']:,} occurrences are applied; review pending is zero. "
+            f"Deterministic linguistic QA has zero blockers across {state['armenian_linguistic_qa']['modules']:,} catalogs; "
+            f"{state['armenian_linguistic_qa']['severity_counts'].get('advisory', 0):,} non-blocking advisories remain visible."
         )
     else:
         h2_delivery = "STRUCTURAL PASS"
@@ -1437,7 +1461,9 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
             "Armenian UI and PDF localization",
             h2_delivery,
             h2_gate,
-            "`i18n/coverage.json`, `data/review/translation_h2_completion.json`, `data/review/translation_h2_carryforward_manifest.json`, `scripts/apply_translation_h2_receipt.py`",
+            "`i18n/coverage.json`, `data/review/translation_h2_completion.json`, "
+            "`data/evidence/armenian_linguistic_qa_v1.json`, `data/review/armenian_linguistic_repair_delta.json`, "
+            "`scripts/armenian_linguistic_qa.py`",
         ),
         (
             "Armenian, English, and Russian product-language baseline",
@@ -1610,6 +1636,9 @@ def render_completion_audit(state: dict[str, Any]) -> str:
             f"| Armenian H2 signed carry-forward decisions / occurrences | {h2['carryforward_covered_decisions']:,} / {h2['carryforward_covered_occurrences']:,} |",
             "| Armenian H2 remaining reviewer decisions / occurrences | 0 / 0 |",
             f"| Armenian H2 repeated decisions saved | {h2['deduplication_savings']:,} |",
+            f"| Armenian linguistic QA blockers / advisories | "
+            f"{state['armenian_linguistic_qa']['severity_counts'].get('blocking', 0):,} / "
+            f"{state['armenian_linguistic_qa']['severity_counts'].get('advisory', 0):,} |",
         ]
         if state["translation_h2_complete"]
         else [
