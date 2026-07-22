@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import stat
+import subprocess
 import sys
 import zipfile
 from pathlib import Path
@@ -234,7 +235,9 @@ def test_excluded_attestation_cannot_change_embedded_validation_context(
                 "production_release_approved": False,
                 "promotion_ready": False,
                 "required_holds": ["native_linux_production_site_backup_restore_certification"],
+                "source_file_count": 1,
                 "source_manifest_sha256": "a" * 64,
+                "source_revision": "b" * 40,
                 "status": "SIGNED_SUCCESSOR_CANDIDATE",
             }
         },
@@ -266,6 +269,40 @@ def test_excluded_attestation_cannot_change_embedded_validation_context(
     attestation.write_text('{"status":"detached"}\n', encoding="utf-8")
     second = tmp_path / "after-attestation.zip"
     builder.build_bundle(root, second, candidate=True, epoch=1700000000)
+
+    assert hashlib.sha256(first.read_bytes()).hexdigest() == hashlib.sha256(second.read_bytes()).hexdigest()
+
+
+def test_excluded_attestation_commit_cannot_change_bundle_bytes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = _fixture_root(tmp_path)
+    subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+    subprocess.run(["git", "config", "user.email", "release-test@example.invalid"], cwd=root, check=True)
+    subprocess.run(["git", "config", "user.name", "A1 Release Test"], cwd=root, check=True)
+    subprocess.run(["git", "add", "."], cwd=root, check=True)
+    subprocess.run(["git", "commit", "-qm", "fixture source"], cwd=root, check=True)
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+    monkeypatch.delenv("SOURCE_DATE_EPOCH", raising=False)
+    monkeypatch.setattr(
+        builder,
+        "_production_holds",
+        lambda _root, _policy: (
+            [{"code": "open_gate", "detail": "candidate"}],
+            {"signed_release_tuple": {"source_revision": revision, "valid": True}},
+        ),
+    )
+    monkeypatch.setattr(builder, "_generate_sbom", lambda _root, _version, _temp: _sbom())
+
+    first = tmp_path / "before-attestation-commit.zip"
+    builder.build_bundle(root, first, candidate=True)
+    attestation = root / "release/a1-suite-promotion-attestation.json"
+    attestation.parent.mkdir(parents=True)
+    attestation.write_text('{"status":"detached"}\n', encoding="utf-8")
+    subprocess.run(["git", "add", str(attestation.relative_to(root))], cwd=root, check=True)
+    subprocess.run(["git", "commit", "-qm", "detached attestation"], cwd=root, check=True)
+    second = tmp_path / "after-attestation-commit.zip"
+    builder.build_bundle(root, second, candidate=True)
 
     assert hashlib.sha256(first.read_bytes()).hexdigest() == hashlib.sha256(second.read_bytes()).hexdigest()
 
@@ -388,7 +425,9 @@ def test_production_holds_verify_tuple_and_preserve_candidate_boundary(
                 "production_release_approved": False,
                 "promotion_ready": False,
                 "required_holds": ["full_arlis_coa_h3_review_and_hash_bound_promotion"],
+                "source_file_count": 1,
                 "source_manifest_sha256": "a" * 64,
+                "source_revision": "b" * 40,
                 "status": "SIGNED_SUCCESSOR_CANDIDATE",
             }
         },

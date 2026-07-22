@@ -20,7 +20,7 @@ from typing import Any
 
 from a1_release_tuple import A1ReleaseTupleError, source_status_lines, validate_tuple
 from release_files import UnsafeReleasePath, iter_release_files, portable_source_mode, sha256_bytes, should_exclude
-from release_time import release_datetime, release_epoch
+from release_time import release_epoch
 
 PRODUCT = "A1 Suite, built on Odoo Community 19"
 POLICY_PATH = Path("data/governance/distribution_bundle_policy.json")
@@ -194,7 +194,9 @@ def _production_holds(root: Path, policy: dict[str, Any]) -> tuple[list[dict[str
                     "production_release_approved": body["production_release_approved"],
                     "promotion_ready": body["promotion_ready"],
                     "required_holds": body["required_holds"],
+                    "source_file_count": body["source_file_count"],
                     "source_manifest_sha256": body["source_manifest_sha256"],
+                    "source_revision": body["source_revision"],
                     "status": body["status"],
                     "valid": True,
                 }
@@ -330,6 +332,26 @@ def _compression_for(path: PurePosixPath) -> int:
     return zipfile.ZIP_STORED if any(name.endswith(suffix) for suffix in ALREADY_COMPRESSED_SUFFIXES) else zipfile.ZIP_DEFLATED
 
 
+def _artifact_revision(root: Path, gate_context: dict[str, Any]) -> str:
+    """Bind generated metadata to the validated signed-source revision."""
+    tuple_context = gate_context.get("signed_release_tuple", {})
+    if isinstance(tuple_context, dict) and tuple_context.get("valid") is True:
+        revision = str(tuple_context.get("source_revision", ""))
+        if re.fullmatch(r"[0-9a-f]{40}", revision):
+            return revision
+    return _git_value(root, "rev-parse", "HEAD")
+
+
+def _artifact_epoch(root: Path, revision: str, explicit: int | None) -> int:
+    if explicit is not None or os.environ.get("SOURCE_DATE_EPOCH") is not None:
+        return explicit if explicit is not None else release_epoch(root)
+    if re.fullmatch(r"[0-9a-f]{40}", revision):
+        raw_epoch = _git_value(root, "show", "-s", "--format=%ct", revision)
+        if raw_epoch.isdigit():
+            return int(raw_epoch)
+    return release_epoch(root)
+
+
 def build_bundle(
     root: Path,
     output: Path,
@@ -350,6 +372,9 @@ def build_bundle(
     selected_version = _version(root, version)
     top = policy["archive_top_format"].format(version=selected_version)
     holds, gate_context = _production_holds(root, policy)
+    artifact_revision = _artifact_revision(root, gate_context)
+    build_epoch = _artifact_epoch(root, artifact_revision, epoch)
+    generated_at = datetime.fromtimestamp(max(build_epoch, 315532800), tz=timezone.utc).replace(microsecond=0)
 
     payloads: dict[PurePosixPath, tuple[bytes, int]] = {}
     for source, relative in iter_release_files(root):
@@ -357,6 +382,9 @@ def build_bundle(
 
     with tempfile.TemporaryDirectory(prefix="a1-distribution-") as temp:
         sbom = _generate_sbom(root, selected_version, Path(temp))
+    metadata = sbom.get("metadata")
+    if isinstance(metadata, dict):
+        metadata["timestamp"] = generated_at.isoformat().replace("+00:00", "Z")
     inventory = _license_inventory(root, sbom, policy)
     noassertion_count = sum(item["license"] == "NOASSERTION" for item in inventory["components"])
     gate_context["license_noassertion_count"] = noassertion_count
@@ -394,8 +422,8 @@ def build_bundle(
         "archive_top": top,
         "bundle_complete": True,
         "candidate_build": candidate,
-        "generated_at": release_datetime(root).isoformat().replace("+00:00", "Z"),
-        "git_commit": _git_value(root, "rev-parse", "HEAD"),
+        "generated_at": generated_at.isoformat().replace("+00:00", "Z"),
+        "git_commit": artifact_revision,
         "holds": holds,
         "payload_count": len(payload_records),
         "payloads": payload_records,
@@ -419,7 +447,6 @@ def build_bundle(
     temporary = output.with_name(f".{output.name}.tmp")
     if temporary.exists():
         temporary.unlink()
-    build_epoch = release_epoch(root) if epoch is None else epoch
     try:
         with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
             archive.writestr(
