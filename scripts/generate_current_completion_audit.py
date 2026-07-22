@@ -37,6 +37,11 @@ SIGNED_HOLD_DESCRIPTIONS = {
     ),
 }
 PROMOTION_ATTESTATION_PATH = "release/a1-suite-promotion-attestation.json"
+RELEASE_TUPLE_READ_TIME = "assessed at read time — run `python3 scripts/a1_release_tuple.py validate`"
+PROMOTION_ATTESTATION_READ_TIME = (
+    "assessed at read time — run `python3 scripts/a1_promotion_attestation.py validate`"
+)
+EXPANDED_RELEASE_READ_TIME = "READ-TIME ASSESSMENT / PRODUCTION GATED"
 
 
 def _require(condition: bool, message: str) -> None:
@@ -1211,38 +1216,20 @@ def load_state(root: Path) -> dict[str, Any]:
 def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
     modes = state["source_modes"]["modes"]
     voice_successor_gate = (
-        "The exact graph has a valid signed successor candidate."
-        if state["signed_tuple_valid"]
-        else "A fresh exact-graph signed successor tuple also remains required."
+        "Successor tuple state is assessed at read time; run "
+        "`python3 scripts/a1_release_tuple.py validate`."
     )
-    if state["signed_tuple_valid"]:
-        if state["promotion_attestation_valid"]:
-            platform_gate = (
-                "The signed successor candidate and exact-candidate install, clone-upgrade, and restore engineering "
-                "gates are bound by the detached Ed25519 promotion attestation. A one-input fail-closed certifier is "
-                "ready; an actual-backup restore receipt from the deployed native Linux site remains required."
-            )
-            distribution_gate = (
-                "The v1.0.0 pilot artifact is immutable and the expanded graph has a valid restore-tested successor "
-                "candidate with detached promotion attestation; production still requires the native-Linux site "
-                "receipt and the other signed holds."
-            )
-        else:
-            platform_gate = (
-                "The signed successor candidate is present and valid; a detached exact-candidate install, "
-                "clone-upgrade, bundle, and restore attestation remains a promotion-time gate."
-            )
-            distribution_gate = (
-                "The v1.0.0 pilot artifact is immutable; the expanded current graph has a valid signed successor "
-                "candidate, while its detached clean-promotion attestation remains required."
-            )
-    else:
-        platform_gate = "A clean install, clone-upgrade, and signed successor tuple are promotion-time gates."
-        distribution_gate = (
-            "The v1.0.0 pilot artifact is immutable; the expanded current graph needs its own clean promotion run "
-            "and signed tuple."
-        )
-    platform_gate = "The hardened digest-pinned on-prem profile passes its fail-closed lock. " + platform_gate
+    platform_gate = (
+        "The hardened digest-pinned on-prem profile passes its fail-closed lock. Exact-candidate install, "
+        "clone-upgrade, bundle, restore, tuple, and detached-attestation evidence remain promotion-time gates; "
+        "assess the signed bindings with `python3 scripts/a1_release_tuple.py validate` and "
+        "`python3 scripts/a1_promotion_attestation.py validate`."
+    )
+    distribution_gate = (
+        "The v1.0.0 pilot artifact is immutable. Assess the expanded graph's signed tuple and detached clean-promotion "
+        "attestation at read time with `python3 scripts/a1_release_tuple.py validate` and "
+        "`python3 scripts/a1_promotion_attestation.py validate`; production remains independently gated."
+    )
     if state["translation_h2_complete"]:
         h2_delivery = "PASS"
         h2_gate = (
@@ -1402,7 +1389,7 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         ),
         (
             "Signed on-premise distribution and update channel",
-            state["current_status"],
+            EXPANDED_RELEASE_READ_TIME,
             distribution_gate,
             "`data/governance/distribution_bundle_policy.json`, `docs/production_cutover_runbook_v1.0.md`",
         ),
@@ -1413,7 +1400,6 @@ def render_completion_audit(state: dict[str, Any]) -> str:
     totals = state["coverage"]["totals"]
     tiers = state["oca_tiers"]
     archive_sha = state["runtime"]["inputs"]["zip_sha256"]
-    hold_text = "; ".join(state["current_holds"]) or "no measured release hold remains"
     h2 = state["translation_h2"]
     h2_rows = (
         [
@@ -1444,31 +1430,14 @@ def render_completion_audit(state: dict[str, Any]) -> str:
             f"{h2['occurrence_count']:,} uncovered installed-graph occurrences; preserve the exact "
             f"{h2['carryforward_covered_decisions']:,}-decision signed carry-forward binding."
         )
-    if not state["signed_tuple_valid"]:
-        tuple_action = "Replace the stale tuple and validate" if state["signed_tuple_present"] else "Produce and validate"
-        blockers.append(
-            f"{tuple_action} `{state['signed_tuple_path']}` against the exact successor source manifest and runtime tuple."
-        )
-    elif not state["promotion_attestation_valid"]:
-        attestation_action = "Replace the stale" if state["promotion_attestation_present"] else "Issue and validate a"
-        blockers.append(
-            f"{attestation_action} detached `{state['promotion_attestation_path']}` after the exact clean install, "
-            "clone-upgrade, deterministic bundle, and destructive restore/rollback gates pass."
-        )
-    if "native_linux_production_site_backup_restore_certification" in state["signed_tuple_required_holds"]:
-        release_blocker = (
-            "The one-input fail-closed certifier is ready. Run "
-            "`make a1-linux-production-certify A1_LINUX_BACKUP_DIR=/secure/path/to/actual-backup` on the deployed "
-            "native Linux target and bind the owner-only receipt hash into H4."
-        )
-    else:
-        release_blocker = (
-            "Build a clean successor source bundle and re-run the clean Odoo install, clone-upgrade, "
-            "accounting/valuation invariants, security, secrets, and restore/rollback gates for that exact bundle."
-        )
     blockers.extend(
         [
-            release_blocker,
+            "Assess the signed successor tuple at read time with `python3 scripts/a1_release_tuple.py validate`.",
+            "Assess the detached exact-candidate engineering evidence at read time with "
+            "`python3 scripts/a1_promotion_attestation.py validate`.",
+            "The one-input fail-closed certifier is ready. Run "
+            "`make a1-linux-production-certify A1_LINUX_BACKUP_DIR=/secure/path/to/actual-backup` on the deployed "
+            "native Linux target and bind the owner-only receipt hash into H4.",
             "Certify optional Armsoft, banking, channel, copilot, and voice profiles separately per customer before activation.",
         ]
     )
@@ -1481,13 +1450,12 @@ def render_completion_audit(state: dict[str, Any]) -> str:
         "## Executive conclusion",
         "",
         f"- **Immutable v{state['baseline_version']} pilot baseline:** GO, with runtime intake PASS and archive SHA-256 `{archive_sha}`.",
-        f"- **Current expanded development graph:** **{state['current_status']}** because {hold_text}.",
-        (
-            "- **Owner promotion review:** COMPLETE under the exact signed owner-authorized successor tuple; "
-            "owner approval does not waive engineering, security, privacy, licensing, provider, customer, or site evidence."
-            if state["signed_tuple_owner_review_complete"]
-            else "- **Owner promotion review:** not proven by the current exact signed tuple."
-        ),
+        "- **Current expanded development graph:** promotion state is assessed at read time; run "
+        "`python3 scripts/a1_release_tuple.py validate` and `python3 scripts/a1_promotion_attestation.py validate`. "
+        "Production remains independently gated.",
+        "- **Owner promotion review:** assessed through the signed tuple at read time; run "
+        "`python3 scripts/a1_release_tuple.py validate`. Owner approval never waives engineering, security, privacy, "
+        "licensing, provider, customer, or site evidence.",
         "- The historical pilot GO does not approve later modules, translations, connectors, providers, or customer profiles.",
         "- Customer pilot evidence remains outside Git and is not transferable as another customer's certification.",
         "",
@@ -1509,10 +1477,8 @@ def render_completion_audit(state: dict[str, Any]) -> str:
         f"| Armenian structural candidates | {totals['translated']:,} / {totals['terms']:,} ({totals['coverage_percent']:.1f}%) |",
         f"| Armenian missing candidates | {totals['missing']:,} |",
         *h2_rows,
-        f"| Current signed release tuple | "
-        f"{'VALID' if state['signed_tuple_valid'] else 'STALE' if state['signed_tuple_present'] else 'ABSENT'} |",
-        f"| Detached promotion attestation | "
-        f"{'VALID' if state['promotion_attestation_valid'] else 'STALE' if state['promotion_attestation_present'] else 'ABSENT'} |",
+        f"| Current signed release tuple | {RELEASE_TUPLE_READ_TIME} |",
+        f"| Detached promotion attestation | {PROMOTION_ATTESTATION_READ_TIME} |",
         f"| Full ARLIS COA candidate / unique codes / review items | {state['coa_candidate']['candidate_row_count']:,} / {state['coa_candidate']['unique_account_code_count']:,} / {state['coa_candidate']['review_item_count']:,} |",
         f"| ARLIS H3 promoted rows / pending decisions | {state['coa_h3_completion']['approved_row_count']:,} / {state['coa_h3_completion']['pending_row_count']:,} |",
         f"| ARLIS H3 workbook P0 / P1 / P2 / P3 | {state['coa_h3_pre_review']['review_tier_counts']['P0']:,} / {state['coa_h3_pre_review']['review_tier_counts']['P1']:,} / {state['coa_h3_pre_review']['review_tier_counts']['P2']:,} / {state['coa_h3_pre_review']['review_tier_counts']['P3']:,} |",
@@ -1573,7 +1539,9 @@ def render_parity(state: dict[str, Any]) -> str:
                 "| Armsoft connectivity | Selectable file, database, online API, or hybrid profile; online has signed acquisition scheduling plus a durable exact-request handoff to a network-disabled, secret-free, append-only application stager with complete dataset/table dispositions and bounded owner diagnostics. Full customer-wide reconciliation, production projection/cursor, and per-customer activation/certification remain pending. |",
             "| Bank cash-flow connectivity | Signed append-only projection, fail-closed customer/provider activation certifier, and provider-off Linux amd64/arm64 packaging pass; no production receipt exists and every live bank/customer tuple remains contract, sandbox, launcher, secret-store, reconciliation, and activation gated. |",
             "",
-            f"The current expanded profile is **{state['current_status']}** for promotion. See `docs/CURRENT_COMPLETION_AUDIT.md` and `GATES.md`.",
+            "The current expanded profile's promotion state is assessed at read time — run "
+            "`python3 scripts/a1_release_tuple.py validate` and "
+            "`python3 scripts/a1_promotion_attestation.py validate`. See `docs/CURRENT_COMPLETION_AUDIT.md` and `GATES.md`.",
         ]
     ) + "\n"
 
@@ -1589,37 +1557,14 @@ def render_gates(state: dict[str, Any]) -> str:
     )
     voice_gate = (
         "Exact Pipecat 1.5.0 plus self-hosted LiveKit 1.13.1 model-off `linux/amd64` and `linux/arm64` "
-        "certification passes. "
-        + (
-            "The exact signed successor tuple is valid. "
-            if state["signed_tuple_valid"]
-            else "A fresh exact-graph signed successor tuple remains required. "
-        )
-        + "One Armenian-quality route, privacy/disclosure, telephony, four-language latency, and provider "
-        "certification remain required before activation."
+        "certification passes. Successor tuple state is assessed at read time; run "
+        "`python3 scripts/a1_release_tuple.py validate`. One Armenian-quality route, privacy/disclosure, telephony, "
+        "four-language latency, and provider certification remain required before activation."
     )
-    if state["promotion_attestation_valid"]:
-        attestation = state["promotion_attestation"]
-        verification = attestation["verification"]
-        promotion_gate = (
-            "| Current clean install, clone-upgrade, bundle, and restore | **PASS / EXACT CANDIDATE ATTESTED** | "
-            f"Detached Ed25519 evidence binds tuple `{attestation['tuple_sha256'][:12]}...`, archive "
-            f"`{attestation['bundle_sha256'][:12]}...`, {verification['full_pytest_passed']:,} host tests, "
-            f"{verification['default_install']['post_tests']}/{verification['optional_install']['post_tests']} "
-            "default/optional install tests, "
-            f"{verification['default_upgrade']['post_tests']}/{verification['optional_upgrade']['post_tests']} "
-            f"upgrade tests, and {verification['restore']['post_tests']} restore tests. Production approval remains false. |"
-        )
-    elif state["promotion_attestation_present"]:
-        promotion_gate = (
-            "| Current clean install, clone-upgrade, bundle, and restore | **HOLD / STALE ATTESTATION** | "
-            f"Replace and validate `{state['promotion_attestation_path']}` for the exact current tuple. |"
-        )
-    else:
-        promotion_gate = (
-            "| Current clean install, clone-upgrade, bundle, and restore | **PROMOTION GATE** | "
-            f"Issue and validate detached `{state['promotion_attestation_path']}` after the exact candidate gates pass. |"
-        )
+    promotion_gate = (
+        "| Current clean install, clone-upgrade, bundle, and restore | **ASSESSED AT READ TIME** | "
+        f"{PROMOTION_ATTESTATION_READ_TIME}. Production approval remains independent. |"
+    )
     return "\n".join(
         [
             "# A1 Suite Gates",
@@ -1632,9 +1577,7 @@ def render_gates(state: dict[str, Any]) -> str:
             "| Current product identity | **CONTROLLED** | Run `python3 scripts/validate_product_identity.py --root .` on every promotion candidate. |",
             f"| Exact Armenian structural graph | **PASS** | {state['coverage']['totals']['translated']:,}/{state['coverage']['totals']['terms']:,}; graph `{state['coverage']['graph_sha256']}`. |",
             h2_gate,
-            f"| Current signed release tuple | **{'VALID' if state['signed_tuple_valid'] else 'HOLD / STALE' if state['signed_tuple_present'] else 'HOLD / ABSENT'}** | "
-            f"`{state['signed_tuple_path']}` "
-            f"{'passes exact-source validation' if state['signed_tuple_valid'] else 'exists but does not match the current exact source graph' if state['signed_tuple_present'] else 'is absent'}. |",
+            f"| Current signed release tuple | **ASSESSED AT READ TIME** | {RELEASE_TUPLE_READ_TIME}. |",
             promotion_gate,
             "| Accounting and valuation lockdown | **REQUIRED INVARIANT** | Zero unauthorized native accounting, payment, reconciliation, analytic, and valuation writes. |",
             f"| ARLIS COA review | **PASS / H3 COMPLETE** | {state['coa_h3_completion']['approved_row_count']:,} reviewed rows / "
@@ -1650,9 +1593,9 @@ def render_gates(state: dict[str, Any]) -> str:
             "| Armenian voice TTS | **DUAL-ARCH LINUX RUNTIME CANDIDATE / QUALITY HOLD** | The exact Armenian-only Piper v3 runtime passes model-load synthesis on Linux amd64 and arm64 under hardened controls; managed synthetic comparators and a 12-case native-listening packet are implemented. Training-data/commercial rights, completed native listening, finance pronunciation, real streaming first-audio latency, provider/customer activation, and a signed successor tuple remain required. |",
             f"| Voice assistant / receptionist | **OPTIONAL HOLD** | {voice_gate} |",
             f"| Odoo Apps marketplace admission | **PASS** | Offline registry binds {state['marketplace']['summary']['admitted']} admitted free apps to exact OCA pins and records {state['marketplace']['summary']['rejected']} explicit rejections; no popularity-based auto-admission. |",
-            f"| Expanded successor release | **{state['current_status']}** | "
-            f"{'Owner review is complete under the exact signed tuple; ' if state['signed_tuple_owner_review_complete'] else 'Owner review is not yet proven; '}"
-            "production activation remains fail-closed until every signed non-owner hold passes. |",
+            f"| Expanded successor release | **{EXPANDED_RELEASE_READ_TIME}** | "
+            "Run `python3 scripts/a1_release_tuple.py validate` and "
+            "`python3 scripts/a1_promotion_attestation.py validate`; production activation remains fail-closed and independent. |",
         ]
     ) + "\n"
 
@@ -1684,10 +1627,8 @@ def render_handoff(state: dict[str, Any]) -> str:
         )
     release_holds.extend(
         [
-            f"- Current signed release tuple: "
-            f"{'valid for the exact graph' if state['signed_tuple_valid'] else 'present but stale' if state['signed_tuple_present'] else 'absent'}.",
-            f"- Detached exact-candidate promotion attestation: "
-            f"{'valid' if state['promotion_attestation_valid'] else 'present but stale' if state['promotion_attestation_present'] else 'absent'}.",
+            f"- Current signed release tuple: {RELEASE_TUPLE_READ_TIME}.",
+            f"- Detached exact-candidate promotion attestation: {PROMOTION_ATTESTATION_READ_TIME}.",
             "- Customer-bound native Linux/ODBC evidence and a signed tuple for the Armsoft mirror; the generic value-free Armsoft matrix already passes both supported architectures.",
             "- Voice STT consented Armenian business-language quality certification and a signed deployment tuple; both supported Linux architectures currently pass only the non-promoting model-load candidate gate.",
             "- Natural Eastern Armenian TTS now has an exact no-fallback runtime candidate that passes model-load synthesis on Linux amd64 and arm64 plus a 12-case business listening packet, but no production default; training-data/commercial rights, completed native listening, finance-number pronunciation, real streaming first-audio latency, provider/customer activation, and a signed successor tuple remain mandatory.",
@@ -1706,19 +1647,12 @@ def render_handoff(state: dict[str, Any]) -> str:
             "",
             f"- Canonical product identity: **{state['product']}**.",
             f"- Immutable v{state['baseline_version']} pilot baseline: GO and unchanged.",
-            f"- Expanded development graph: **{state['current_status']}**; it is not covered by the historical GO.",
-            (
-                "- Owner promotion review: COMPLETE under the exact signed owner-authorized successor tuple; "
-                "all non-owner production gates remain independent."
-                if state["signed_tuple_owner_review_complete"]
-                else "- Owner promotion review: not proven by the current exact signed tuple."
-            ),
-            (
-                "- Detached promotion attestation: VALID for the exact clean install, clone-upgrade, deterministic "
-                "bundle, and destructive restore/rollback candidate gates; production approval remains false."
-                if state["promotion_attestation_valid"]
-                else "- Detached promotion attestation: absent or stale; exact-candidate engineering promotion is not attested."
-            ),
+            "- Expanded development graph: promotion state is assessed at read time; it is not covered by the "
+            "historical GO. Run `python3 scripts/a1_release_tuple.py validate` and "
+            "`python3 scripts/a1_promotion_attestation.py validate`.",
+            "- Owner promotion review: assessed through the signed tuple at read time; all non-owner production gates "
+            "remain independent.",
+            "- Detached promotion attestation: assessed at read time; production approval remains independent.",
             "- Native Linux production-site certification: the one-input fail-closed certifier is ready; run "
             "`make a1-linux-production-certify A1_LINUX_BACKUP_DIR=/secure/path/to/actual-backup` on the deployed "
             "native Linux target. The actual-site receipt remains mandatory.",
