@@ -1360,6 +1360,37 @@ class HybridTraceProjectionRepository:
             "production_cursor_present": False,
         }
 
+    def candidate(self, profile_id: str, candidate_id: str) -> dict[str, Any] | None:
+        """Return one integrity-checked candidate and its bounded trace documents."""
+
+        normalized_profile = _safe_id(profile_id, field="hybrid trace profile_id")
+        normalized_candidate = _safe_id(candidate_id, field="hybrid trace candidate_id")
+        with self._lock, self._connect() as connection:
+            row = self._verified_candidate(connection, normalized_candidate)
+            if row is None or row["profile_id"] != normalized_profile:
+                return None
+            latest_for_window = connection.execute(
+                """
+                SELECT candidate_id FROM hybrid_trace_candidates
+                WHERE profile_id=? AND window_end=?
+                ORDER BY created_at DESC, rowid DESC LIMIT 1
+                """,
+                (normalized_profile, row["window_end"]),
+            ).fetchone()
+            documents = connection.execute(
+                """
+                SELECT payload_json, payload_sha256 FROM hybrid_trace_documents
+                WHERE candidate_id=? ORDER BY document_isn, document_type
+                """,
+                (normalized_candidate,),
+            ).fetchall()
+        return {
+            **dict(row),
+            "current_for_window": latest_for_window["candidate_id"] == normalized_candidate,
+            "documents": [json.loads(item["payload_json"]) for item in documents],
+            "document_payload_sha256s": [item["payload_sha256"] for item in documents],
+        }
+
     def trace_document(
         self,
         profile_id: str,

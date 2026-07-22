@@ -374,6 +374,8 @@ armsoft-mirror-test:
 		tests/test_armsoft_online_sync.py \
 		tests/test_armsoft_online_scheduler.py \
 		tests/test_armsoft_online_activation.py \
+		tests/test_armsoft_online_hybrid_reconciliation.py \
+		tests/test_armsoft_hybrid_trace_publication.py \
 		tests/test_armsoft_mirror.py \
 		tests/test_armsoft_activation.py \
 		tests/test_armsoft_source.py \

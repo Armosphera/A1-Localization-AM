@@ -97,9 +97,22 @@ SQLite file under an owner-only directory. It uses DELETE journaling and stores
 only trace identities, hashes, disposition evidence, and audit events. Set
 `A1_ARMSOFT_HYBRID_TRACE_DB` only to expose bounded owner diagnostics through
 `sync_status`, `trace_document`, and `unmapped_records`. This is a candidate
-cursor, not report freshness. Do not create a production cursor, copy journal
-amounts into this store, or connect it to P&L. A signed production activation
-layer is still required and is not shipped by connector 0.10.0.
+cursor, not report freshness. Do not copy journal amounts into this store or
+connect it to P&L.
+
+Connector 0.11.0 also provides a signed production trace handoff. It creates
+publication and cursor tables in the same SQLite file only after an exact
+customer activation has been validated. Configure
+`A1_ARMSOFT_HYBRID_PUBLICATION_DB` to the exact same absolute path as
+`A1_ARMSOFT_HYBRID_TRACE_DB`; any other path is rejected. Publication requires
+four distinct current gate receipts: customer trace policy, dual-source
+reconciliation, recovery/rollback, and candidate-specific owner activation.
+The signed activation additionally binds the already validated SQL mirror and
+online acquisition/staging activation receipts plus the exact A1 release and
+connector identities. A backdated publication appends a cursor event but keeps
+the prior maximum date. No customer activation receipt is included in the
+distribution, and the owner blanket approval does not substitute for these
+customer, provider, Linux, rights, H5, or reconciliation facts.
 
 The developer candidate also has `OnlineSyncStateRepository`,
 `OnlineSyncRunner`, `OnlineApplicationPipelineRunner`, and disabled-by-default
@@ -110,9 +123,10 @@ the API fetch leaves it unchanged. Do not interpret this as reconciliation or
 report freshness. Online mode is still not production-reporting operational: a
 signed non-publishing acquisition-and-staging receipt can authorize
 customer-specific source receipt and append-only normalized application
-staging, but no production cursor, production mirror projection, or
-customer-wide reconciliation publication exists yet. The hybrid trace ledger
-does not change that boundary.
+staging, but no production financial cursor, normalized financial mirror
+projection, or customer-wide reporting publication exists yet. The separately
+activated hybrid cursor measures trace freshness only and does not change that
+financial boundary.
 
 ### Online acquisition runtime
 

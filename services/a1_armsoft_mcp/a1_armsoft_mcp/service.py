@@ -8,6 +8,7 @@ from typing import Any
 
 from a1_armsoft_mirror import (
     HybridTraceProjectionRepository,
+    HybridTracePublicationRepository,
     MirrorRepository,
     OnlineApplicationQueueRepository,
     OnlineApplicationRepository,
@@ -37,6 +38,7 @@ class ArmsoftMirrorService:
         online_application_repository: OnlineApplicationRepository | None = None,
         online_application_queue_repository: OnlineApplicationQueueRepository | None = None,
         hybrid_trace_repository: HybridTraceProjectionRepository | None = None,
+        hybrid_publication_repository: HybridTracePublicationRepository | None = None,
         labels: DisplayLabelCatalog | None = None,
     ) -> None:
         self.policy = policy
@@ -65,6 +67,15 @@ class ArmsoftMirrorService:
             else (
                 HybridTraceProjectionRepository(policy.hybrid_trace_database, create=False)
                 if policy.hybrid_trace_database is not None
+                else None
+            )
+        )
+        self.hybrid_publication_repository = (
+            hybrid_publication_repository
+            if hybrid_publication_repository is not None
+            else (
+                HybridTracePublicationRepository(policy.hybrid_publication_database, create=False)
+                if policy.hybrid_publication_database is not None
                 else None
             )
         )
@@ -118,6 +129,11 @@ class ArmsoftMirrorService:
             result["hybrid_trace_projection"] = (
                 self.hybrid_trace_repository.status(self.policy.profile_id)
                 if self.hybrid_trace_repository is not None
+                else None
+            )
+            result["hybrid_trace_publication"] = (
+                self.hybrid_publication_repository.status(self.policy.profile_id)
+                if self.hybrid_publication_repository is not None
                 else None
             )
             return result
@@ -315,6 +331,14 @@ class ArmsoftMirrorService:
                 if self.hybrid_trace_repository is not None and selected_isn is not None
                 else None
             )
+            result["hybrid_trace_publication"] = (
+                self.hybrid_publication_repository.trace_document(
+                    self.policy.profile_id,
+                    document_isn=selected_isn,
+                )
+                if self.hybrid_publication_repository is not None and selected_isn is not None
+                else None
+            )
             return self.labels.enrich(result, locale=locale)
 
         return self._call(
@@ -449,4 +473,12 @@ class ArmsoftMirrorService:
                 candidate_id = latest_candidate.get("candidate_id")
             if isinstance(candidate_id, str):
                 values.append(candidate_id)
+        hybrid_publication = result.get("hybrid_trace_publication")
+        if isinstance(hybrid_publication, dict):
+            publication_id = hybrid_publication.get("publication_id")
+            latest_publication = hybrid_publication.get("latest_publication")
+            if not isinstance(publication_id, str) and isinstance(latest_publication, dict):
+                publication_id = latest_publication.get("publication_id")
+            if isinstance(publication_id, str):
+                values.append(publication_id)
         return tuple(values[:20])

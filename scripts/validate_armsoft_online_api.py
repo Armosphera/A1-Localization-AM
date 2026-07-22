@@ -329,6 +329,19 @@ def validate() -> list[str]:
         or inbox.get("hybrid_route_authority_publication_eligible") is not False
         or inbox.get("exact_hybrid_document_linkage_candidate_present") is not True
         or inbox.get("exact_hybrid_transaction_multiset_control_present") is not True
+        or inbox.get("hybrid_trace_projection_runtime") != "a1_armsoft_mirror.build_hybrid_trace_projection"
+        or inbox.get("hybrid_trace_repository_runtime")
+        != "a1_armsoft_mirror.HybridTraceProjectionRepository"
+        or inbox.get("hybrid_trace_publication_contract")
+        != "connectors/a1_armsoft_mirror/hybrid_trace_publication_lock.json"
+        or inbox.get("hybrid_trace_publication_runtime")
+        != "a1_armsoft_mirror.HybridTracePublicationRepository"
+        or inbox.get("hybrid_trace_publication_activation_runtime")
+        != "a1_armsoft_mirror.load_hybrid_publication_activation"
+        or inbox.get("hybrid_trace_signed_activation_supported") is not True
+        or inbox.get("hybrid_trace_customer_activation_receipt_present") is not False
+        or inbox.get("hybrid_trace_production_cursor_repository_present") is not True
+        or inbox.get("hybrid_trace_production_cursor_present") is not False
         or inbox.get("financial_reconciliation_present") is not False
         or inbox.get("orchestration_runtime") != "a1_armsoft_mirror.OnlineSyncRunner"
         or inbox.get("acquisition_state_repository_present") is not True
@@ -350,11 +363,11 @@ def validate() -> list[str]:
         or inbox.get("scheduler_acquisition_and_nonpublishing_staging_only") is not True
         or inbox.get("scheduler_secret_free_enqueue") is not True
         or inbox.get("scheduler_worker_secret_isolated") is not True
-        or inbox.get("production_cursor_repository_present") is not False
-        or inbox.get("cursor_repository_present") is not False
+        or inbox.get("production_cursor_repository_present") is not True
+        or inbox.get("cursor_repository_present") is not True
         or inbox.get("mirror_projection_present") is not False
         or inbox.get("production_readiness_report_present") is not True
-        or inbox.get("production_activation_supported") is not False
+        or inbox.get("production_activation_supported") is not True
         or inbox.get("publication_eligible") is not False
     ):
         problems.append("Armsoft online inbox release boundary drifted")

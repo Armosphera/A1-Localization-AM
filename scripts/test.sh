@@ -469,6 +469,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_acquire_legal_source_metadata.py \
     tests/test_armsoft_connection_mode_onboarding.py \
     tests/test_armsoft_online_hybrid_reconciliation.py \
+    tests/test_armsoft_hybrid_trace_publication.py \
     tests/test_assemble_default_addons.py \
     tests/test_backup_restore.py \
     tests/test_bank_linux_certification.py \
@@ -604,6 +605,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_acquire_legal_source_metadata.py \
     tests/test_armsoft_connection_mode_onboarding.py \
     tests/test_armsoft_online_hybrid_reconciliation.py \
+    tests/test_armsoft_hybrid_trace_publication.py \
     tests/test_assemble_default_addons.py \
     tests/test_backup_restore.py \
     tests/test_bank_linux_certification.py \

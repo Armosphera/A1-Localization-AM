@@ -152,7 +152,7 @@ The machine-readable contract is
 | `file_import` | Import an approved Armsoft XLSX/XML/other certified export manually or through a watched private inbox. | Any version with a certified export contract; disconnected sites. | Implemented. |
 | `database_mirror` | A1 regularly reads the customer-private Armsoft database with a dedicated read-only SQL principal. | Accountant 7/on-premise and exact certified schemas. | Implemented development candidate; customer certification required. |
 | `online_api` | A1 regularly pulls approved reports/directories through a vendor-supported API using a dedicated Armsoft user/key. | Accountant 9 cloud REST and future certified APIs. | Signed non-publishing acquisition candidate; customer entitlement and runtime evidence are required, while production mapping and reconciliation remain blocked. |
-| `hybrid` | Frequent online API pulls are checked against a separately certified SQL mirror or export control snapshot. | Customers needing low latency plus a stronger periodic tie-out. | Exact-key non-publishing candidate with an append-only trace ledger. All observed document types must be explicitly exact-trace or customer-evidenced SQL-journal-only. Customer dual-source certification, a signed production activation layer, production cursor, and reporting activation remain blocked. |
+| `hybrid` | Frequent online API pulls are checked against a separately certified SQL mirror or export control snapshot. | Customers needing low latency plus a stronger periodic tie-out. | Exact-key candidate plus a signed, append-only trace publication/cursor layer. All observed document types must be explicitly exact-trace or customer-evidenced SQL-journal-only. No customer activation receipt is shipped, so dual-source certification, customer Linux/rights/H5/recovery evidence, and scoped activation remain blocked. |
 
 The table describes adapter capability, not automatic version compatibility.
 Each customer and exact build must pass profile admission and the downstream
@@ -379,6 +379,16 @@ candidate linked to the prior same-window candidate. The overall candidate
 cursor is the greatest certified window end, while per-document lookup returns
 the latest certified correction even when it is backdated. The repository has
 no production cursor, balance table, journal amount table, or P&L table.
+
+`HybridTracePublicationRepository` is the only production trace path. It adds
+tables to that same SQLite file after a customer-bound Ed25519 activation has
+revalidated the current candidate, exact release/connector identities, SQL and
+online activation receipts, customer policy, dual-source reconciliation,
+recovery, and scoped owner approval. Publication and the monotonic trace cursor
+event commit in one transaction. A backdated correction can replace the active
+document trace while preserving the prior maximum cursor date. This remains a
+trace-freshness cursor; financial freshness and every amount continue to come
+only from the authoritative SQL mirror.
 
 `a1_armsoft_mirror.OnlineSyncRunner` now supplies the next receipt-only layer.
 Its owner-local mode-`0600` SQLite ledger persists idempotent dataset requests,

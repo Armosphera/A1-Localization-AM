@@ -44,6 +44,7 @@ class RuntimePolicy:
     online_application_database: Path | None = None
     online_application_queue_database: Path | None = None
     hybrid_trace_database: Path | None = None
+    hybrid_publication_database: Path | None = None
 
     @classmethod
     def from_env(cls, environment: Mapping[str, str] | None = None) -> RuntimePolicy:
@@ -68,6 +69,7 @@ class RuntimePolicy:
         online_application_value = values.get("A1_ARMSOFT_ONLINE_APPLICATION_DB", "").strip()
         online_queue_value = values.get("A1_ARMSOFT_ONLINE_APPLICATION_QUEUE_DB", "").strip()
         hybrid_trace_value = values.get("A1_ARMSOFT_HYBRID_TRACE_DB", "").strip()
+        hybrid_publication_value = values.get("A1_ARMSOFT_HYBRID_PUBLICATION_DB", "").strip()
         if not SAFE_ID.fullmatch(actor) or not SAFE_ID.fullmatch(profile_id):
             raise ContractError("Armsoft MCP actor and profile must be explicit safe identifiers")
         if role != "armsoft_owner":
@@ -126,11 +128,17 @@ class RuntimePolicy:
         online_application = Path(online_application_value).expanduser() if online_application_value else None
         online_queue = Path(online_queue_value).expanduser() if online_queue_value else None
         hybrid_trace = Path(hybrid_trace_value).expanduser() if hybrid_trace_value else None
+        hybrid_publication = Path(hybrid_publication_value).expanduser() if hybrid_publication_value else None
         if any(
             path is not None and (not path.is_absolute() or path.is_symlink())
-            for path in (online_application, online_queue, hybrid_trace)
+            for path in (online_application, online_queue, hybrid_trace, hybrid_publication)
         ):
             raise ContractError("Armsoft optional status paths must be absolute non-symlink paths")
+        if hybrid_publication is not None and (
+            hybrid_trace is None
+            or hybrid_publication.resolve(strict=False) != hybrid_trace.resolve(strict=False)
+        ):
+            raise ContractError("Armsoft hybrid publication must share the exact candidate database")
         return cls(
             actor=actor,
             role=role,
@@ -148,6 +156,9 @@ class RuntimePolicy:
                 online_queue.resolve(strict=False) if online_queue is not None else None
             ),
             hybrid_trace_database=(hybrid_trace.resolve(strict=False) if hybrid_trace is not None else None),
+            hybrid_publication_database=(
+                hybrid_publication.resolve(strict=False) if hybrid_publication is not None else None
+            ),
         )
 
     def authorize(self, tool: str) -> None:
