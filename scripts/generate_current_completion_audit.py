@@ -662,6 +662,7 @@ def load_state(root: Path) -> dict[str, Any]:
     copilot_semantic = copilot.get("semantic_retrieval", {})
     copilot_semantic_domain = copilot.get("semantic_domain_evaluation", {})
     copilot_semantic_linux = copilot.get("semantic_linux_certification", {})
+    copilot_activation = copilot.get("activation_certifier", {})
     _require(
         copilot.get("release_boundary", {}).get("production_approved") is False
         and copilot_linux.get("status") == "pass_model_off_native_linux_matrix"
@@ -739,6 +740,31 @@ def load_state(root: Path) -> dict[str, Any]:
         and copilot_semantic_linux.get("full_armenian_accounting_tax_production_evaluation_passed") is False
         and copilot_semantic_linux.get("production_approval_effect") == "none"
         and copilot_semantic_linux.get("production_enabled") is False
+        and copilot_activation.get("schema_version") == 1
+        and copilot_activation.get("status") == "implemented_fail_closed_no_production_receipt"
+        and copilot_activation.get("script") == "scripts/copilot_activation.py"
+        and copilot_activation.get("signature_algorithm") == "Ed25519"
+        and copilot_activation.get("receipt_max_validity_days") == 31
+        and copilot_activation.get("evidence_max_validity_days") == 366
+        and copilot_activation.get("required_evidence_gates")
+        == [
+            "armenian_h2",
+            "commercial_corpus_rights",
+            "customer_policy",
+            "expert_review",
+            "legal_answer_evaluation",
+            "native_linux_site",
+            "owner_activation",
+            "production_corpus_review",
+            "provider_tuple",
+        ]
+        and copilot_activation.get("customer_identity_exact") is True
+        and copilot_activation.get("release_tuple_exact") is True
+        and copilot_activation.get("production_corpus_exact") is True
+        and copilot_activation.get("provider_runtime_exact") is True
+        and copilot_activation.get("direct_boolean_approval_allowed") is False
+        and copilot_activation.get("signed_production_receipt_present") is False
+        and copilot_activation.get("production_enabled") is False
         and copilot.get("activation_gates", {}).get("all_currently_satisfied") is False,
         "Copilot Linux development evidence is incomplete or over-claimed",
     )
@@ -1365,9 +1391,9 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         ),
         (
             "Community AI copilot and Armenian accounting/tax legal RAG",
-            "EXACT ATE-2 ARM64-NATIVE / AMD64-EMULATED CANDIDATE / OPTIONAL HOLD",
-            "The hardened local launcher and value-free model-off native `linux/amd64` and `linux/arm64` matrix pass. The exact 2.26 GB ATE-2-large snapshot is materialized outside Git. Its frozen 51-case accounting/tax development benchmark passes under the locked `0.6` runtime floor, including Armenian recall@5 0.9286 and transliterated recall@5/MRR 1.0 with the deterministic Eastern Armenian normalizer. ATE-2 remains candidate ranking only; downstream authority, temporal, conflict, citation, and refusal controls stay mandatory. Commercial corpus rights, a reproducible reviewed production corpus, native amd64 evidence, expert label/corpus review, customer policy, and signed provider tuple remain HOLD.",
-            "`addons_a1/a1_suite_copilot`, `services/a1_copilot_gateway`, `release/copilot_gateway_development.yml`, `docs/legal_rag_governance.md`",
+            "SIGNED ACTIVATION CERTIFIER IMPLEMENTED / EXACT ATE-2 CANDIDATE / OPTIONAL HOLD",
+            "The gateway now rejects direct production booleans and systemd revalidates a short-lived Ed25519 receipt against the exact customer identities, signed release, production corpus, indexes, provider route, evaluation, and nine distinct evidence gates before startup. No production receipt is present. The model-off Linux amd64/arm64 matrix and frozen 51-case ATE-2 development benchmark pass; ATE-2 remains ranking-only. Commercial corpus rights, reviewed production corpus, native customer-site evidence, expert review, production evaluation, customer policy, provider tuple, and scoped owner activation remain HOLD.",
+            "`addons_a1/a1_suite_copilot`, `services/a1_copilot_gateway`, `scripts/copilot_activation.py`, `release/copilot_gateway_development.yml`, `docs/runbooks/copilot_production_activation.md`",
         ),
         (
             "Local multilingual A1 operational agent",
@@ -1630,7 +1656,7 @@ def render_gates(state: dict[str, Any]) -> str:
             "| Ameriabank live feed | **SIGNED PROJECTION + ACTIVATION CERTIFIER + PROVIDER-OFF LINUX PASS / ACTIVATION HOLD** | Generic GET-only acquisition, signed raw evidence, immutable normalized versions, cursor safety, reconciliation, append-only Odoo cash-flow projection, a fail-closed signed customer/provider certifier, and provider-off Linux amd64/arm64 packaging pass. No production receipt exists; exact bank agreement/API/sandbox tie-out, network-enabled signed launchers, IP allowlist, customer tie-out, secret store, and provider tuple remain required. |",
             "| Telegram | **CUSTOMER ACTIVATION HOLD** | Bot registration, private token custody, sender registry, privacy/retention, sidecar certification, and owner approval per customer. |",
             "| WhatsApp | **PROVIDER DISABLED / CUSTOMER ACTIVATION HOLD** | Generic value-free Linux amd64/arm64 passes; exact WABA/phone registration, reviewed sender registry, privacy/retention, customer-site Linux/TLS/Unix-peer/egress proof, release tuple, secrets, and customer-bound Ed25519 production receipt remain required. |",
-            "| Community Copilot / legal RAG | **EXACT ATE-2 ARM64-NATIVE + AMD64-EMULATED CANDIDATE / DEVELOPMENT BENCHMARK PASS / PRODUCTION HOLD** | The model-off Linux amd64/arm64 launcher matrix and lexical mode pass. The exact 2.26 GB snapshot is materialized outside Git; the frozen 51-case Armenian accounting/tax benchmark passes with unchanged labels and thresholds. Real-model indexing, deterministic Eastern Armenian transliteration, tax retrieval, and authority refusal pass natively on arm64 and functionally under amd64 emulation. ATE-2 remains ranking-only and its weights are not bundled. Commercial corpus rights, a reviewed production corpus, native amd64 evidence, expert review, customer policy, and signed provider tuple remain required. |",
+            "| Community Copilot / legal RAG | **SIGNED ACTIVATION CERTIFIER IMPLEMENTED / EXACT ATE-2 CANDIDATE / PRODUCTION HOLD** | Direct production booleans are rejected. A systemd preflight now requires a short-lived Ed25519 receipt bound to the customer identities, exact signed release, reviewed production corpus and indexes, provider route, production evaluation, and nine distinct evidence gates. No production receipt is present. The model-off Linux amd64/arm64 matrix and 51-case ATE-2 development benchmark pass; ATE-2 remains ranking-only. Commercial rights, reviewed production sources, native customer-site evidence, expert review, production evaluation, customer policy, provider tuple, and scoped owner activation remain required. |",
             f"| Armenian voice STT | **QUALITY HOLD** | Exact model-load candidates PASS on `linux/amd64` and `linux/arm64`. The production lock still promotes zero architectures. `{state['voice']['release_status']}`; public FLEURS comparison cannot satisfy the missing consented business corpus or business-language quality gate. |",
             "| Armenian voice TTS | **DUAL-ARCH LINUX RUNTIME CANDIDATE / QUALITY HOLD** | The exact Armenian-only Piper v3 runtime passes model-load synthesis on Linux amd64 and arm64 under hardened controls; managed synthetic comparators and a 12-case native-listening packet are implemented. Training-data/commercial rights, completed native listening, finance pronunciation, real streaming first-audio latency, provider/customer activation, and a signed successor tuple remain required. |",
             f"| Voice assistant / receptionist | **OPTIONAL HOLD** | {voice_gate} |",
@@ -1678,7 +1704,7 @@ def render_handoff(state: dict[str, Any]) -> str:
             "- Ameriabank agreement/sandbox, network-enabled launcher, secret-store, customer reconciliation, and provider-tuple controls; the generic provider-off Linux matrix already passes both architectures.",
             "- Telegram bot registration, private token custody, sender registry, privacy/retention review, sidecar certification, and per-customer activation evidence.",
             "- WhatsApp Business registration, sender/privacy review, customer-site Linux and egress evidence, exact component release tuple, private credentials, and customer-bound Ed25519 production activation; the generic model-off Linux matrix already passes both architectures.",
-            "- Community copilot commercial corpus rights, reviewed production corpus, native amd64 model-load/latency evidence, expert benchmark/corpus review, customer policy, and signed provider tuple; the exact ATE-2 snapshot, native arm64 and emulated amd64 candidate runs, retrieval-only implementation, frozen 51-case Armenian accounting/tax development benchmark, dated terms/robots evidence, protected acquisition contract, immutable corpus contract, and generic model-off Linux matrix already pass.",
+            "- Community copilot commercial corpus rights, reviewed production corpus, native customer-site evidence, expert review, a >=100-case production evaluation, exact customer policy, provider tuple, and scoped owner activation. The fail-closed Ed25519 certifier and systemd preflight are implemented but no production receipt exists; the exact ATE-2 snapshot, candidate Linux runs, retrieval-only implementation, 51-case development benchmark, protected acquisition contract, immutable corpus contract, and generic model-off Linux matrix already pass.",
         ]
     )
     return "\n".join(

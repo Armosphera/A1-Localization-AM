@@ -280,7 +280,7 @@ def validate(root: Path = ROOT) -> list[str]:
         or hashlib.sha256(semantic_linux_lock.read_bytes()).hexdigest() != EXPECTED_SEMANTIC_LINUX["lock_sha256"]
     ):
         problems.append("ATE-2 semantic Linux certification lock differs")
-    if (root / "services/a1_copilot_gateway/VERSION").read_text(encoding="utf-8").strip() != "0.3.0":
+    if (root / "services/a1_copilot_gateway/VERSION").read_text(encoding="utf-8").strip() != "0.4.0":
         problems.append("Copilot gateway version does not identify the semantic candidate")
     if lock["release_controls"]["model_can_generate_answers"] is not False:
         problems.append("ATE-2 is not limited to candidate retrieval")

@@ -10,6 +10,15 @@
   older profiles require an explicit legacy exception and remain file/SQL
   only. Owner-only, value-free receipts never enable production, scheduling,
   publication, source writes, or native Odoo accounting.
+- Hardened the Community Copilot gateway 0.4.0 with fail-closed, customer-bound
+  production activation. Direct approval booleans are rejected; a short-lived
+  Ed25519 receipt now binds the exact customer identities and retention policy,
+  signed A1 release, reviewed production corpus and indexes, lexical or ATE-2
+  provider artifacts, production evaluation, and nine distinct evidence gates.
+  The systemd unit revalidates the full binding before startup, adversarial
+  tests cover tampering, expiry, cross-customer reuse, drift, weak evaluations,
+  and pending evidence, and a fresh value-free Linux amd64/arm64 matrix passes.
+  No production receipt or production corpus is shipped or enabled.
 - Sealed the complete Armsoft file-import evidence boundary. Source attachments,
   normalized raw rows, deterministic validation issues, source identity, and
   lifecycle fields are now ORM-immutable even under `sudo`; an unforgeable

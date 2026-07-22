@@ -34,7 +34,7 @@ from scripts.validate_ate2_semantic_retrieval import (  # noqa: E402
 )
 
 HEX64_RE = re.compile(r"[0-9a-f]{64}\Z")
-EXPECTED_MATRIX_RECEIPT_SHA256 = "442350942d45222af6d9478b8b78ce27d492230d068704601c182c6a0c30593b"
+EXPECTED_MATRIX_RECEIPT_SHA256 = "a037f273afe28fe4519f8d439baf100a5c97f208350fd93a109dacbe067886ba"
 
 
 def _read_yaml(path: Path) -> dict[str, Any]:
@@ -98,7 +98,7 @@ def validate(root: Path = ROOT) -> list[str]:
         },
         "gateway": {
             "name": "a1_copilot_gateway",
-            "version": "0.3.0",
+            "version": "0.4.0",
             "transport": "unix_domain_socket_only",
             "network_listener_present": False,
             "model_required": False,
@@ -212,13 +212,43 @@ def validate(root: Path = ROOT) -> list[str]:
             "ip_networking": "denied",
             "unix_socket_only": True,
         },
+        "activation_certifier": {
+            "schema_version": 1,
+            "status": "implemented_fail_closed_no_production_receipt",
+            "script": "scripts/copilot_activation.py",
+            "signature_algorithm": "Ed25519",
+            "receipt_max_validity_days": 31,
+            "evidence_max_validity_days": 366,
+            "required_evidence_gates": [
+                "armenian_h2",
+                "commercial_corpus_rights",
+                "customer_policy",
+                "expert_review",
+                "legal_answer_evaluation",
+                "native_linux_site",
+                "owner_activation",
+                "production_corpus_review",
+                "provider_tuple",
+            ],
+            "customer_identity_exact": True,
+            "release_tuple_exact": True,
+            "production_corpus_exact": True,
+            "provider_runtime_exact": True,
+            "direct_boolean_approval_allowed": False,
+            "signed_production_receipt_present": False,
+            "production_enabled": False,
+        },
         "activation_gates": {
             "armenian_h2": "required",
+            "commercial_corpus_rights": "required",
             "production_corpus_review": "required",
             "legal_answer_evaluation": "required",
+            "expert_accounting_tax_review": "required",
+            "native_linux_customer_site": "required",
+            "owner_activation": "required",
             "exact_ate2_model_snapshot_and_semantic_index": "required_for_semantic_mode",
             "ate2_native_linux_runtime_certification": "required_for_semantic_mode",
-            "full_armenian_accounting_tax_production_evaluation": "required_for_semantic_mode",
+            "full_armenian_accounting_tax_production_evaluation": "required",
             "provider_tuple_signature": "required",
             "customer_identity_and_retention_policy": "required",
             "telegram_registration": "optional_separate_gate",

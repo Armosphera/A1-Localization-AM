@@ -222,6 +222,13 @@ supplier-balance, and source-trace tools. The sole write-like capability is an
 owner-confirmed, idempotent request that enqueues the existing read-only Armsoft
 synchronization; it never fetches inline or approves a publication.
 
+Production legal RAG cannot be enabled by an environment boolean. It requires
+a short-lived Ed25519 receipt bound to the exact customer identities, signed
+A1 release tuple, reviewed corpus and source policy, deployed indexes, provider
+route, production evaluation, and nine distinct evidence gates. The Linux unit
+revalidates the complete binding before every start. See
+`docs/runbooks/copilot_production_activation.md`.
+
 Odoo conversations and messages are company/user scoped and immutable after
 creation. Audit records contain request/result hashes, not prompt or result
 values. `services/a1_telegram_bridge` provides the implemented DM-only,

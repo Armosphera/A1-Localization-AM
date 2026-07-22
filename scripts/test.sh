@@ -96,6 +96,8 @@ python3 -m py_compile \
   scripts/armsoft_sql_principal.py \
   scripts/run_armsoft_linux_certification.py \
   scripts/run_copilot_linux_certification.py \
+  scripts/build_copilot_linux_certification_lock.py \
+  scripts/copilot_activation.py \
   scripts/ate2_linux_runtime_probe.py \
   scripts/build_ate2_linux_certification_lock.py \
   scripts/fetch_ate2_model_snapshot.py \
@@ -172,6 +174,7 @@ echo "[A1] Exact Armenian TTS dual-architecture development lock OK"
 python3 scripts/validate_voice_receptionist_selection.py >/tmp/a1_voice_receptionist_validate.log
 echo "[A1] Four-language voice receptionist provider and transport selection OK"
 
+python3 scripts/build_copilot_linux_certification_lock.py --check >/tmp/a1_copilot_linux_lock.log
 python3 scripts/validate_copilot_linux.py >/tmp/a1_copilot_linux_validate.log
 echo "[A1] Copilot model-off native-Linux launcher and matrix lock OK"
 
@@ -419,6 +422,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_armsoft_activation.py \
     tests/test_armsoft_source.py \
     tests/test_armsoft_mcp.py \
+    tests/test_copilot_activation.py \
     tests/test_copilot_gateway.py \
     tests/test_bridge_stack_health.py \
     tests/test_a1_agent.py \
@@ -549,6 +553,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_armsoft_activation.py \
     tests/test_armsoft_source.py \
     tests/test_armsoft_mcp.py \
+    tests/test_copilot_activation.py \
     tests/test_copilot_gateway.py \
     tests/test_bridge_stack_health.py \
     tests/test_a1_agent.py \
