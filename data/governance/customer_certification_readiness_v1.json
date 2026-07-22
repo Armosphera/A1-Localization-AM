@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "product": "A1 Suite, built on Odoo Community 19",
+  "policy": {
+    "default_mode": "production",
+    "engineering_pass_is_production_approval": false,
+    "private_evidence_may_be_read": false,
+    "network_access_permitted": false,
+    "activation_receipts_must_use_component_certifier": true
+  },
+  "components": [
+    {
+      "id": "distribution",
+      "engineering_checks": ["successor_tuple", "promotion_attestation", "completion_audit", "linux_release_lock"],
+      "external_gates": ["native_linux_production_site_backup_restore_certification", "owner_h4_go_live_approval"],
+      "next_action": "Run make a1-linux-production-certify on the deployed native Linux target with its actual approved backup."
+    },
+    {
+      "id": "armsoft",
+      "engineering_checks": ["armsoft_mirror", "armsoft_source_modes", "armsoft_linux"],
+      "external_gates": ["exact_customer_profile", "source_rights", "production_h5", "least_privilege_source_principal", "full_source_to_a1_reconciliation", "signed_customer_activation"],
+      "next_action": "Complete the exact customer profile and validate its signed Armsoft activation receipt with the selected source-mode certifier."
+    },
+    {
+      "id": "bank",
+      "engineering_checks": ["bank_linux", "bank_onboarding"],
+      "external_gates": ["exact_bank_product_and_entitlement", "private_api_contract", "sandbox_tie_out", "customer_native_linux_network_receipt", "secret_store", "ip_allowlist", "signed_provider_activation"],
+      "next_action": "Obtain the exact Ameriabank private API agreement and sandbox metadata, then complete the customer/provider activation packet."
+    },
+    {
+      "id": "telegram",
+      "engineering_checks": ["telegram_bridge"],
+      "external_gates": ["bot_registration", "identity_registry", "privacy_review", "customer_native_linux", "bounded_egress", "secret_store", "signed_customer_activation"],
+      "next_action": "Register the customer bot and validate the signed Telegram activation receipt on the customer Linux site."
+    },
+    {
+      "id": "whatsapp",
+      "engineering_checks": ["whatsapp_bridge", "whatsapp_linux"],
+      "external_gates": ["meta_business_registration", "phone_scope", "identity_registry", "privacy_review", "customer_native_linux", "secret_store", "signed_component_release", "signed_customer_activation"],
+      "next_action": "Complete Meta registration and the registration-scope receipt before issuing a production-scope WhatsApp activation."
+    },
+    {
+      "id": "copilot",
+      "engineering_checks": ["copilot_linux", "copilot_sources", "copilot_domain"],
+      "external_gates": ["production_corpus_rights", "production_corpus_review", "expert_review", "production_evaluation", "customer_policy", "customer_native_linux", "signed_provider_tuple", "signed_customer_activation"],
+      "next_action": "Build the reviewed production corpus and customer policy, pass the production evaluation, and issue the short-lived signed activation receipt."
+    },
+    {
+      "id": "voice_stt",
+      "engineering_checks": ["voice_stt_lock", "voice_stt_benchmark"],
+      "external_gates": ["consented_business_audio_corpus", "eastern_armenian_quality_thresholds", "numeric_accuracy", "customer_native_linux_runtime", "owner_activation"],
+      "next_action": "Run the consented Eastern Armenian business-audio benchmark and exact native Linux runtime certification."
+    },
+    {
+      "id": "voice_tts",
+      "engineering_checks": ["voice_tts_selection", "voice_tts_runtime", "voice_tts_linux"],
+      "external_gates": ["commercial_training_data_rights", "native_listener_mos", "finance_pronunciation", "critical_number_accuracy", "customer_native_linux_runtime", "owner_activation"],
+      "next_action": "Certify a commercially eligible Eastern Armenian voice against the native-listener and finance-pronunciation thresholds."
+    },
+    {
+      "id": "voice_receptionist",
+      "engineering_checks": ["voice_receptionist_selection", "voice_receptionist_linux"],
+      "external_gates": ["four_language_quality", "first_audio_latency", "barge_in_latency", "telephony_contract", "customer_native_linux", "signed_provider_tuple", "owner_activation"],
+      "next_action": "Certify Armenian, Russian, English, and Arabic quality plus latency on the exact customer media/provider tuple."
+    }
+  ]
+}

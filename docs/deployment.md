@@ -26,6 +26,12 @@ Compose file is development-only.
 - Separate admin/import/reporting roles.
 - Monitor logs and disk usage.
 - Run the actual-backup native-Linux site certifier before H4 production GO.
+- Run `make customer-readiness` to verify every bounded engineering candidate
+  and obtain the exact remaining external gate and next action for each
+  customer connector, channel, Copilot, and voice component. An engineering
+  pass remains a production HOLD until the existing component certifier
+  validates its signed customer/provider receipt; see
+  `docs/runbooks/customer_certification_readiness.md`.
 
 The frontend bridge exists only so host Nginx can reach Odoo. Its
 `DOCKER-USER` rules accept established replies and reject every new outbound

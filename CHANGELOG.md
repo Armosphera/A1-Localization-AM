@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Added a fail-closed customer certification readiness doctor. One bounded,
+  offline command now reuses the signed distribution, Armsoft, bank, Telegram,
+  WhatsApp, Copilot, and voice engineering validators and reports each exact
+  external gate and next action. The tracked contract can select only
+  hardcoded check identifiers, inherited credentials are removed, output and
+  runtime are bounded, and an engineering pass always remains a production
+  HOLD until the existing component certifier validates signed customer and
+  provider evidence.
 - Added bank connector 0.5.0 explicit sandbox certification runs. Exact
   OAuth bearer and optional mTLS material now load only from owner-only files
   or systemd credentials, mTLS certificates are profile-hash-bound, each run
