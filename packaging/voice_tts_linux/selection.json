@@ -127,6 +127,14 @@
       "reason": "Noncommercial weights are incompatible with the sellable A1 Suite distribution.",
       "repository": "facebook/mms-tts",
       "snapshot_sha": "44cc7fb408064ef9ea6e7c59130d88cac1274671"
+    },
+    {
+      "commercial_default_allowed": false,
+      "license": "CC-BY-NC-4.0",
+      "model_id": "k2fsa-omnivoice-public-weights",
+      "reason": "Evaluated 2026-07-22 in a sibling project (A1 AI): won a native-speaker listen test and an ASR round-trip intelligibility gate against Piper (14.3/0.0/28.6% WER vs 42.9/18.8/28.6% on matched sentences), zero-shot voice cloning from a short reference. Pre-trained weights are CC-BY-NC per the model card; the training/inference code is Apache-2.0 but the published weights cannot serve commercial customer traffic without a separate license from k2-fsa. Noncommercial weights are incompatible with the sellable A1 Suite distribution, same as boson-higgs-tts-3-public-weights and meta-mms-tts above.",
+      "repository": "k2-fsa/OmniVoice",
+      "snapshot_sha": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4"
     }
   ],
   "customer_production_enabled": false,
@@ -221,7 +229,7 @@
     "robotic_fallback_allowed": false,
     "weekly_watch_may_activate": false
   },
-  "research_checked_at": "2026-07-21",
+  "research_checked_at": "2026-07-22",
   "runtime_controls": {
     "allow_cross_language_fallback": false,
     "audit_payload": "digest_only",

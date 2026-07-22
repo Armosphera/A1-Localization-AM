@@ -118,6 +118,11 @@ EXPECTED_BLOCKED = {
         "repository": "facebook/mms-tts",
         "snapshot_sha": "44cc7fb408064ef9ea6e7c59130d88cac1274671",
     },
+    "k2fsa-omnivoice-public-weights": {
+        "license": "CC-BY-NC-4.0",
+        "repository": "k2-fsa/OmniVoice",
+        "snapshot_sha": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4",
+    },
 }
 
 
@@ -234,7 +239,7 @@ def validate_selection(selection: dict[str, Any]) -> None:
         ],
     }:
         raise VoiceTTSError("evaluation_priority_invalid")
-    if selection.get("research_checked_at") != "2026-07-21":
+    if selection.get("research_checked_at") != "2026-07-22":
         raise VoiceTTSError("research_evidence_invalid")
 
     candidates = selection.get("candidates")

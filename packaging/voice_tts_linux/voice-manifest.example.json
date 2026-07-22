@@ -13,6 +13,6 @@
   ],
   "schema_version": 1,
   "scope": "local_evaluation",
-  "selection_sha256": "9c22b329ebb3d2b885dff2766d2d611f23cc6e86cdb09bfc53b38231bc1fe790",
+  "selection_sha256": "f3f53a598c4600a3a3b48bf1485027ca202b570af4eda3c561af1055c9bd9344",
   "service": "a1_voice_tts_runtime"
 }
