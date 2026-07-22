@@ -1,5 +1,5 @@
 {
-  "deployment_profile_version": "1.1",
+  "deployment_profile_version": "1.2",
   "expected_host_os": "linux",
   "images": {
     "odoo": "odoo:19@sha256:f54272f31d5f77e4146b887efb3761c98480317daf687e4b4b5e76ed8bcc08c5",
@@ -8,6 +8,7 @@
   "product": "A1 Suite, built on Odoo Community 19",
   "schema_version": 1,
   "security_boundary": {
+    "backup_requires_native_linux": true,
     "container_roots_read_only": true,
     "credential_config_tmpfs_mode": "0600",
     "database_host_port_published": false,
@@ -15,21 +16,24 @@
     "docker_secret_reader_group_required": true,
     "external_integrations_enabled": false,
     "host_tls_proxy_required": true,
+    "named_volume_backup_supported": true,
     "odoo_bind_default": "127.0.0.1:8069",
     "odoo_outbound_egress_firewall_required": true,
     "private_backend_network": true
   },
   "support_files": {
+    "backup_acquisition_sha256": "7c2aa6bf14dbc32b0ca598d27b05e840f8d0cab7471f9274b63a7579ac8a354c",
+    "backup_core_sha256": "b5e10cc143b75f2c2c251e1ab164537d1f4b73143ce9757d2fbc3164858f79f1",
     "compose_sha256": "788f603791f58f8f38f89b905ca622a7c5c61cd865066f0deff46b6933b364b7",
     "config_renderer_sha256": "9e656d5293cf604c66ab0d96ef75f82527dc43a4315081c6f78ba0a99c5f26ce",
     "egress_firewall_sha256": "6f3b6e6da6639a597c3c0ce746984d7ba3182feaa14b23a495443c953126106f",
     "environment_example_sha256": "f26ff9efad5d1dcefa3b569d38a8359104e2358df0aad9f760b635feefa646a9",
     "install_script_sha256": "9006a9511e8cda2a4a100066b02f8a6634a30b3b6a08d3e7f73272430cf35613",
     "nginx_site_sha256": "080f42cf2493db20795480ea6edcf1daf1664e984d0314cf24b937bee8a7d9d5",
-    "readme_sha256": "cef8da81022bf6c3d78c25e31eeeca5f261857fe5b6ca0b2df81a95d71a85f52",
+    "readme_sha256": "4b40d9779816a5d63e2d2cfb159713a8a4d5ef426f25d9c01205cc5170454142",
     "runtime_mount_preflight_sha256": "a3eb15b9d990216b81a1d54645e0aee8214e9684475ee644e041a11b2a273122",
     "startup_sha256": "9f6f53bc09f5c9c5b358fabaf67dab11775f34d28e6d72e60351d0560d71cc3a",
-    "validator_sha256": "59067500735f2afec3d64311f5c42eba98aeeab361b9a815beb9fb5f9eec43e8"
+    "validator_sha256": "9f83abe1aed972617ee3683a18a9d964d21c7158cd203471c64f75aa50477d7d"
   },
   "supported_platforms": [
     "linux/amd64",

@@ -61,6 +61,9 @@ def test_compose_is_digest_pinned_private_and_secret_file_only() -> None:
     assert "./preflight_runtime_mounts.py:/opt/a1/preflight-runtime-mounts.py:ro" in document["services"]["odoo-init"]["volumes"]
     assert build_lock(ROOT)["security_boundary"]["docker_secret_reader_group_required"] is True
     assert build_lock(ROOT)["security_boundary"]["odoo_outbound_egress_firewall_required"] is True
+    assert build_lock(ROOT)["security_boundary"]["backup_requires_native_linux"] is True
+    assert build_lock(ROOT)["security_boundary"]["named_volume_backup_supported"] is True
+    assert "backup_acquisition_sha256" in build_lock(ROOT)["support_files"]
 
 
 def test_compose_validator_rejects_public_database_port(tmp_path) -> None:

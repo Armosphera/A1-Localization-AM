@@ -9,7 +9,7 @@ certification:
   status: implemented_fail_closed_native_linux_site_gate
   runner: scripts/run_a1_linux_release_certification.py
   lock: packaging/a1_linux_release_cert/lock.json
-  lock_sha256: 0c9cf344bc3d81a3349a308ab4429f557e13aa5a662ff51dbc2e25b8d7a0129e
+  lock_sha256: 68ddbeb75f6591e56869d1820a1fb69610ec403e8df295f765903c2735b884dc
   platforms: [linux/amd64, linux/arm64]
   actual_backup_required: true
   containerized_runner_permitted: false
@@ -25,13 +25,15 @@ certification:
   production_operator_required_inputs: [backup_dir]
   value_free_paths_derived_from_manifest_hash: true
   production_site_evidence_present: false
+  named_volume_backup_runner: scripts/backup_onprem_compose.py
+  named_volume_backup_status: implemented_fail_closed_native_linux
 
 deployment_profile:
   status: pass_digest_pinned_hardened_onprem_profile
-  profile_version: "1.1"
+  profile_version: "1.2"
   compose: packaging/onprem/docker-compose.onprem.yml
   lock: packaging/onprem/lock.json
-  lock_sha256: 97371a55758320229dd7d82e80726cdfcfe1d116c978798b20418783e4a68fe5
+  lock_sha256: ef45f7c087895b8123bab70594132372fb6c5cdcc4b7f4039135163f50d6fb61
   database_host_port_published: false
   odoo_loopback_only: true
   host_tls_proxy_required: true
@@ -40,6 +42,7 @@ deployment_profile:
   docker_secret_reader_group_required: true
   container_roots_read_only: true
   external_integrations_enabled: false
+  named_volume_backup_supported: true
 
 activation_gates:
   native_linux_production_site_backup_restore: required

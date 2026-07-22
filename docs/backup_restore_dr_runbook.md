@@ -24,6 +24,38 @@ The backup set must include:
 
 ## Backup procedure
 
+For the hardened on-prem Compose profile, use the native-Linux acquisition
+command. It resolves the exact `db` and `odoo` containers by Compose labels,
+requires PostgreSQL to be healthy, stops Odoo when it was running, verifies the
+stopped state, streams `pg_dump` inside the private database container, copies
+the database-specific filestore from the named volume through the stopped Odoo
+container, seals the canonical backup, and returns Odoo to its prior state.
+Database payloads never cross a published PostgreSQL port or enter command
+output.
+
+```bash
+A1_ONPREM_ENV_FILE=/etc/a1-suite/onprem.env \
+A1_ONPREM_PROJECT=a1-suite-onprem \
+A1_BACKUP_DIR=/var/backups/a1-suite \
+A1_BACKUP_STORAGE_ENCRYPTED=true \
+A1_RELEASE_ARTIFACT=/opt/a1-suite/releases/a1-suite-release.zip \
+A1_CONFIGURATION_SNAPSHOT=/var/lib/a1-suite-backup-input/site-configuration.tar \
+A1_SITE=customer-site-id \
+A1_OPERATOR=operator-id \
+make a1-onprem-compose-backup
+```
+
+The environment and configuration snapshot must be owner-only mode `0600`;
+the backup root must be owner-only mode `0700`. The command rejects unknown
+release holds, non-native hosts, containers used as the runner, an unhealthy
+database, an ambiguous Compose identity, unsafe environment expansion,
+filestore links, partial acquisition, and failure to restore the prior Odoo
+service state. `A1_BACKUP_STORAGE_ENCRYPTED=true` is an operator assertion and
+must be set only after checking the real host storage.
+
+For a non-Compose deployment with a host-visible PostgreSQL endpoint and
+filestore, the lower-level procedure remains available:
+
 1. Enter a maintenance window and stop writes to Odoo and its import workers.
 2. Prepare a secret-free deployed-configuration archive. Export Legal RAG and MCP audit stores when those services are enabled.
 3. Put PostgreSQL credentials in an owner-only `PGPASSFILE` with mode `0600`.

@@ -24,6 +24,8 @@ HEX64_RE = re.compile(r"[0-9a-f]{64}\Z")
 IMAGE_RE = re.compile(r"[^:@\s]+(?::[^@\s]+)?@sha256:[0-9a-f]{64}\Z")
 LOOPBACK_PORT = "${A1_ODOO_BIND_ADDRESS:-127.0.0.1}:${A1_ODOO_BIND_PORT:-8069}:8069"
 SUPPORT_FILES = {
+    "backup_acquisition_sha256": Path("scripts/backup_onprem_compose.py"),
+    "backup_core_sha256": Path("scripts/backup_restore.py"),
     "egress_firewall_sha256": Path("packaging/onprem/apply-egress-firewall.sh"),
     "compose_sha256": COMPOSE,
     "config_renderer_sha256": Path("packaging/onprem/render_odoo_config.py"),
@@ -114,12 +116,13 @@ def _images(root: Path) -> dict[str, str]:
 def build_lock(root: Path = ROOT) -> dict[str, Any]:
     root = root.resolve()
     return {
-        "deployment_profile_version": "1.1",
+        "deployment_profile_version": "1.2",
         "expected_host_os": "linux",
         "images": _images(root),
         "product": PRODUCT,
         "schema_version": 1,
         "security_boundary": {
+            "backup_requires_native_linux": True,
             "container_roots_read_only": True,
             "credential_config_tmpfs_mode": "0600",
             "database_host_port_published": False,
@@ -127,6 +130,7 @@ def build_lock(root: Path = ROOT) -> dict[str, Any]:
             "docker_secret_files_required": True,
             "external_integrations_enabled": False,
             "host_tls_proxy_required": True,
+            "named_volume_backup_supported": True,
             "odoo_bind_default": "127.0.0.1:8069",
             "odoo_outbound_egress_firewall_required": True,
             "private_backend_network": True,
