@@ -166,18 +166,18 @@ msgid "Activity Exception Decoration"
 msgstr "Գործունեության բացառության ձևավորում"
 
 #. module: helpdesk_mgmt
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:helpdesk_mgmt.field_helpdesk_ticket__activity_state
 msgid "Activity State"
-msgstr "Գործունեության վիճակ"
+msgstr "Գործունեության կարգավիճակ"
 
 #. module: helpdesk_mgmt
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:helpdesk_mgmt.field_helpdesk_ticket__activity_type_icon
 msgid "Activity Type Icon"
-msgstr "Գործունեության տեսակի պատկերանշան"
+msgstr "Գործունեության տեսակի պատկերակ"
 
 #. module: helpdesk_mgmt
 #. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
@@ -265,11 +265,11 @@ msgid "Allow to select this team when creating a new ticket in the portal."
 msgstr "Թույլատրել այս թիմը ընտրել նոր խնդիր ստեղծելիս պորտալում:"
 
 #. module: helpdesk_mgmt
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.helpdesk_ticket_view_search model_terms:ir.ui.view,arch_db:helpdesk_mgmt.ticket_view_form model_terms:ir.ui.view,arch_db:helpdesk_mgmt.view_helpdesk_category_form model_terms:ir.ui.view,arch_db:helpdesk_mgmt.view_helpdesk_channel_form model_terms:ir.ui.view,arch_db:helpdesk_mgmt.view_helpdesk_team_form model_terms:ir.ui.view,arch_db:helpdesk_mgmt.view_helpdesk_ticket_category_search model_terms:ir.ui.view,arch_db:helpdesk_mgmt.view_helpdesk_ticket_channel_search model_terms:ir.ui.view,arch_db:helpdesk_mgmt.view_helpdesk_ticket_stage_form model_terms:ir.ui.view,arch_db:helpdesk_mgmt.view_helpdesk_ticket_stage_search model_terms:ir.ui.view,arch_db:helpdesk_mgmt.view_helpdesk_ticket_tag_form model_terms:ir.ui.view,arch_db:helpdesk_mgmt.view_helpdesk_ticket_tag_search model_terms:ir.ui.view,arch_db:helpdesk_mgmt.view_helpdesk_ticket_team_search
 msgid "Archived"
-msgstr "Պահպանված"
+msgstr "Արխիվացված"
 
 #. module: helpdesk_mgmt
 #. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
@@ -959,11 +959,11 @@ msgid "ID of the parent record holding the alias (example: project holding the t
 msgstr "Հայցի հասցեատիրոջ (օրինակ՝ նախագծի, որը պահում է խնդիր ստեղծման հասցեն) գլխավոր գրառման ID-ն"
 
 #. module: helpdesk_mgmt
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:helpdesk_mgmt.field_helpdesk_ticket__activity_exception_icon
 msgid "Icon"
-msgstr "Իկոն"
+msgstr "Պատկերակ"
 
 #. module: helpdesk_mgmt
 #. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
@@ -1958,11 +1958,11 @@ msgid "Website Messages"
 msgstr "Կայքի հաղորդագրություններ"
 
 #. module: helpdesk_mgmt
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:helpdesk_mgmt.field_helpdesk_ticket__website_message_ids model:ir.model.fields,help:helpdesk_mgmt.field_helpdesk_ticket_team__website_message_ids
 msgid "Website communication history"
-msgstr "Վեբկայքի հաղորդակցման պատմություն"
+msgstr "Կայքի հաղորդակցության պատմություն"
 
 #. module: helpdesk_mgmt
 #. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft

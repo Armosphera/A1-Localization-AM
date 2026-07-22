@@ -326,7 +326,7 @@ def test_runtime_policy_requires_hash_bound_legal_activation():
                 "A1_LEGAL_RAG_EXPECTED_CORPUS_SHA256": "a" * 64,
             }
         )
-    with pytest.raises(ContractError, match="release approval"):
+    with pytest.raises(ContractError, match="activation metadata is incomplete"):
         RuntimePolicy.from_env(
             {
                 **env,
@@ -372,7 +372,7 @@ def test_runtime_policy_requires_complete_exact_semantic_activation():
     policy = RuntimePolicy.from_env(complete)
     assert policy.legal_semantic_mode == "evaluation"
     assert policy.legal_semantic_model_dir == Path("/opt/a1/models/ate2-large")
-    with pytest.raises(ContractError, match="cannot carry production approval"):
+    with pytest.raises(ContractError, match="direct Copilot production approval flags are forbidden"):
         RuntimePolicy.from_env({**complete, "A1_LEGAL_RAG_SEMANTIC_PRODUCTION_APPROVED": "true"})
     with pytest.raises(ContractError, match="paths must be absolute"):
         RuntimePolicy.from_env({**complete, "A1_LEGAL_RAG_ATE2_MODEL_DIR": "relative/model"})

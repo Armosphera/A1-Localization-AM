@@ -41,25 +41,25 @@ msgid "Activities"
 msgstr "Գործողություններ"
 
 #. module: queue_job
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:queue_job.field_queue_job__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr "Գործողության բացառության ձևավորում"
+msgstr "Գործունեության բացառության ձևավորում"
 
 #. module: queue_job
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:queue_job.field_queue_job__activity_state
 msgid "Activity State"
-msgstr "Գործողության կարգավիճակ"
+msgstr "Գործունեության կարգավիճակ"
 
 #. module: queue_job
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:queue_job.field_queue_job__activity_type_icon
 msgid "Activity Type Icon"
-msgstr "Գործողության տեսակի պատկերանշան"
+msgstr "Գործունեության տեսակի պատկերակ"
 
 #. module: queue_job
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -872,11 +872,11 @@ msgid "Requeue Jobs"
 msgstr "Վերականգնել աշխատանքները"
 
 #. module: queue_job
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:queue_job.field_queue_job__activity_user_id
 msgid "Responsible User"
-msgstr "Առաքելագիր օգտատեր"
+msgstr "Պատասխանատու օգտատեր"
 
 #. module: queue_job
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -1106,11 +1106,11 @@ msgid "Website Messages"
 msgstr "Կայքի հաղորդագրություններ"
 
 #. module: queue_job
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:queue_job.field_queue_job__website_message_ids
 msgid "Website communication history"
-msgstr "Վեբկայքի հաղորդակցության պատմություն"
+msgstr "Կայքի հաղորդակցության պատմություն"
 
 #. module: queue_job
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact

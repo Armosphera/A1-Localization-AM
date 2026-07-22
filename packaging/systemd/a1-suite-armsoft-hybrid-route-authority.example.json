@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "authority_id": "customer-accountant9-route-authority-generation-1",
+  "authority_generation": 1,
+  "profile_id": "customer-accountant9-generation-1",
+  "profile_generation": 1,
+  "source_company_code": "EXACT-ARMSOFT-COMPANY-CODE-REQUIRED",
+  "source_product": "EXACT-ARMSOFT-PRODUCT-REQUIRED",
+  "source_edition": "EXACT-ARMSOFT-EDITION-REQUIRED",
+  "source_version": "EXACT-ARMSOFT-VERSION-REQUIRED",
+  "source_build": "EXACT-ARMSOFT-BUILD-REQUIRED",
+  "base_profile_sha256": "EXACT-BASE-PROFILE-SHA256-REQUIRED",
+  "document_profile_sha256": "EXACT-DOCUMENT-PROFILE-SHA256-REQUIRED",
+  "hybrid_contract_sha256": "EXACT-HYBRID-CONTRACT-SHA256-REQUIRED",
+  "sql_mirror_contract_sha256": "EXACT-SQL-MIRROR-CONTRACT-SHA256-REQUIRED",
+  "profile_admission_receipt_sha256": "EXACT-PROFILE-ADMISSION-RECEIPT-SHA256-REQUIRED",
+  "route_bindings": {
+    "retail_sale": {
+      "document_types": [
+        "EXACT-NUMERIC-DOCUMENT-TYPE-REQUIRED"
+      ],
+      "target_entity_type": "outbound_invoice_line",
+      "source_table": "MTINVOICELIST",
+      "evidence_sha256": "EXACT-VERSION-BOUND-ROUTE-TO-TABLE-EVIDENCE-SHA256-REQUIRED"
+    }
+  },
+  "amount_only_links_permitted": false,
+  "approved_read_only": true,
+  "native_odoo_accounting_writes": false,
+  "production_publication_permitted": false,
+  "source_writes": false
+}

@@ -3,14 +3,14 @@
   "base_image_index_sha256": "519591d6871b7bc437060736b9f7456b8731f1499a57e22e6c285135ae657bf7",
   "certification_version": "0.1.0",
   "deployment": {
-    "environment_sha256": "02064b89eddb083b227fec754c8c5370a23b62f4830af74d4c0bb6267336345f",
-    "systemd_unit_sha256": "37b0d0bec5a169a70b04b9820e440cca2819c9a4a5e2c24cef788ceba3dd1154"
+    "environment_sha256": "93c310643b788cbc6124be8140c5e60e67bf24e57c8190590253c3c4e0f32a35",
+    "systemd_unit_sha256": "39911f6b6afa37c4872a7e0161395e4d4a9f3a54c46cee770d4b5ae6b5e46895"
   },
   "expected_platforms": [
     "linux/amd64",
     "linux/arm64"
   ],
-  "gateway_version": "0.3.0",
+  "gateway_version": "0.4.0",
   "harness": {
     "dockerfile_sha256": "59f4224e3912b48c49ce7398809e6c9117dff02d1a1397e8e909e1b1b5e87af3",
     "dockerignore_sha256": "48cdfe80c165c46ae01d47796bab9e15c3ca3c609c5778f5159615505a9da446",
@@ -40,5 +40,5 @@
     "user": "10001:10001"
   },
   "schema_version": 1,
-  "service_tree_sha256": "922859a86df46a3e362361615031d09c986e3f5b0c2993a7ec1d90cb67b4356f"
+  "service_tree_sha256": "e9ba23656d80a9d530c24bf765d2632e54e38f4f52937d62d046bda78cb7d310"
 }

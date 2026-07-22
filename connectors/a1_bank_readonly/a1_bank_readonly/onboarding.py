@@ -478,6 +478,8 @@ class RuntimeOnboardingProfile:
     secret_backend: str
     secret_reference: str
     tls_minimum: str
+    approved_egress_ips: tuple[str, ...]
+    mtls_client_certificate_sha256: str | None
     production_enabled: bool = False
 
     def permits(self, *, path: str, query_keys: set[str]) -> bool:
@@ -552,4 +554,6 @@ def load_runtime_profile(
         secret_backend=secret_store["backend"],
         secret_reference=_reference(secret_store["reference"], field="secret_store.reference"),
         tls_minimum=payload["network"]["tls_minimum"],
+        approved_egress_ips=tuple(str(value) for value in payload["network"]["approved_egress_ips"]),
+        mtls_client_certificate_sha256=payload["network"]["mtls_client_certificate_sha256"],
     )

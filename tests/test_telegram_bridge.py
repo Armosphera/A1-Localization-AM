@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import datetime as dt
+import hashlib
 import json
 import sys
+import urllib.error
 from pathlib import Path
 
 import pytest
@@ -17,10 +20,15 @@ from a1_telegram_bridge import (  # noqa: E402
     Bridge,
     BridgePaths,
     Incoming,
+    Pseudonymizer,
     RegistryError,
+    SecureStateError,
+    TelegramTransport,
+    TransportError,
     accept_update,
     load_registry,
 )
+from a1_telegram_bridge.secure_state import migrate_and_prune_audit  # noqa: E402
 
 
 class StubGateway:
@@ -64,17 +72,32 @@ class StubTransport:
 
 
 def _registry_file(tmp_path, entries):
+    tmp_path.chmod(0o700)
     path = tmp_path / "identities.json"
     path.write_text(json.dumps(entries), encoding="utf-8")
+    path.chmod(0o600)
     return path
 
 
-def _bridge(tmp_path, transport, registry, gateway=None):
+def _audit_key(tmp_path, value=b"k" * 32):
+    tmp_path.chmod(0o700)
+    path = tmp_path / "audit.key"
+    path.write_bytes(value)
+    path.chmod(0o600)
+    return path
+
+
+def _bridge(tmp_path, transport, registry, gateway=None, *, voice_enabled=True):
     return Bridge(
         transport,
         A1Agent(gateway or StubGateway()),
         registry,
-        BridgePaths(offset_path=tmp_path / "offset", audit_path=tmp_path / "audit.jsonl"),
+        BridgePaths(
+            offset_path=tmp_path / "offset",
+            audit_path=tmp_path / "audit.jsonl",
+            audit_key_path=_audit_key(tmp_path),
+        ),
+        voice_enabled=voice_enabled,
     )
 
 
@@ -109,6 +132,131 @@ def test_non_text_and_malformed_updates_are_ignored():
         assert accept_update(update) is None
 
 
+def test_oversized_or_malformed_private_payloads_are_ignored():
+    assert accept_update({
+        "update_id": 1,
+        "message": {"chat": {"id": 1, "type": "private"}, "text": "x" * 32_001},
+    }) is None
+    assert accept_update({
+        "update_id": 2,
+        "message": {
+            "chat": {"id": 1, "type": "private"},
+            "voice": {"file_id": "F1", "file_size": 20 * 1024 * 1024 + 1},
+        },
+    }) is None
+    assert accept_update({
+        "update_id": 3,
+        "message": {"chat": {"id": True, "type": "private"}, "text": "status"},
+    }) is None
+
+
+def test_transport_requires_exact_token_shape_and_bounded_timeout():
+    valid = "123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZabcd"
+    TelegramTransport(valid)
+    for token in ("", "token", "123456:short", "123456:bad/value", valid + "\n"):
+        with pytest.raises(TransportError):
+            TelegramTransport(token)
+    with pytest.raises(TransportError):
+        TelegramTransport(valid, timeout=True)
+
+
+def test_transport_rejects_unsafe_voice_replies_before_networking():
+    transport = TelegramTransport("123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZabcd")
+    for arguments in (
+        (42, b"audio", "sendDocument", "audio/ogg"),
+        (42, b"audio", "sendVoice", "audio/wav"),
+        (0, b"audio", "sendVoice", "audio/ogg"),
+        (42, b"", "sendVoice", "audio/ogg"),
+    ):
+        with pytest.raises(TransportError, match="voice reply"):
+            transport.send_voice(*arguments)
+
+
+def test_transport_rejects_duplicate_json_and_suppresses_token_bearing_network_error():
+    token = "123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZabcd"
+    transport = TelegramTransport(token)
+
+    class _Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self, limit):
+            return b'{"ok":true,"ok":false,"result":[]}'
+
+    class _DuplicateOpener:
+        def open(self, request, timeout=None):
+            return _Response()
+
+    transport._opener = _DuplicateOpener()
+    with pytest.raises(TransportError, match="getUpdates failed"):
+        transport.get_updates(0)
+
+    class _FailingOpener:
+        def open(self, request, timeout=None):
+            raise urllib.error.URLError(f"request failed at https://api.telegram.org/bot{token}")
+
+    transport._opener = _FailingOpener()
+    with pytest.raises(TransportError, match="getUpdates failed") as captured:
+        transport.get_updates(0)
+    assert token not in str(captured.value)
+    assert captured.value.__suppress_context__ is True
+
+
+def test_token_file_is_owner_only_and_environment_fallback_is_development_only(tmp_path, monkeypatch):
+    from a1_telegram_bridge.__main__ import _token
+
+    valid = "123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZabcd"
+    token_file = tmp_path / "telegram-token"
+    token_file.write_text(valid + "\n", encoding="utf-8")
+    token_file.chmod(0o600)
+    monkeypatch.setenv("A1_TELEGRAM_BOT_TOKEN_FILE", str(token_file))
+    monkeypatch.delenv("A1_TELEGRAM_BOT_TOKEN", raising=False)
+    assert _token() == valid
+    token_file.chmod(0o644)
+    with pytest.raises(SecureStateError):
+        _token()
+
+    monkeypatch.delenv("A1_TELEGRAM_BOT_TOKEN_FILE", raising=False)
+    monkeypatch.setenv("A1_TELEGRAM_BOT_TOKEN", valid)
+    monkeypatch.delenv("A1_TELEGRAM_ALLOW_ENV_SECRETS_FOR_DEVELOPMENT", raising=False)
+    with pytest.raises(SecureStateError):
+        _token()
+    monkeypatch.setenv("A1_TELEGRAM_ALLOW_ENV_SECRETS_FOR_DEVELOPMENT", "true")
+    assert _token() == valid
+
+
+def test_disabled_runtime_fails_before_reading_registry_or_secrets(monkeypatch):
+    from a1_telegram_bridge import __main__ as launcher
+
+    monkeypatch.setattr(launcher, "load_registry", lambda _path: pytest.fail("registry was read"))
+    with pytest.raises(SystemExit) as captured:
+        launcher.main([])
+    assert captured.value.code == 2
+
+
+def test_odoo_api_key_file_is_owner_only_and_environment_fallback_is_development_only(tmp_path, monkeypatch):
+    api_key = tmp_path / "odoo-api-key"
+    api_key.write_text("odoo-key-value\n", encoding="utf-8")
+    api_key.chmod(0o600)
+    monkeypatch.setenv("A1_BRIDGE_ODOO_APIKEY_FILE", str(api_key))
+    monkeypatch.delenv("A1_BRIDGE_ODOO_APIKEY", raising=False)
+    assert _engine.Odoo().key == "odoo-key-value"
+    api_key.chmod(0o644)
+    with pytest.raises(SecureStateError):
+        _engine.Odoo()
+
+    monkeypatch.delenv("A1_BRIDGE_ODOO_APIKEY_FILE", raising=False)
+    monkeypatch.setenv("A1_BRIDGE_ODOO_APIKEY", "odoo-key-value")
+    monkeypatch.delenv("A1_TELEGRAM_ALLOW_ENV_SECRETS_FOR_DEVELOPMENT", raising=False)
+    with pytest.raises(SecureStateError):
+        _engine.Odoo()
+    monkeypatch.setenv("A1_TELEGRAM_ALLOW_ENV_SECRETS_FOR_DEVELOPMENT", "true")
+    assert _engine.Odoo().key == "odoo-key-value"
+
+
 # --- identity ---------------------------------------------------------------
 
 def test_registry_rejects_unsafe_entries(tmp_path):
@@ -137,6 +285,38 @@ def test_registry_ignores_other_channels(tmp_path):
         {"channel": "telegram", "chat_id": 5, "actor_id": 2, "company_id": 1},
     ]
     assert list(load_registry(_registry_file(tmp_path, entries))) == [5]
+
+
+def test_registry_requires_owner_only_regular_file(tmp_path):
+    path = _registry_file(tmp_path, [
+        {"channel": "telegram", "chat_id": 5, "actor_id": 2, "company_id": 1},
+    ])
+    path.chmod(0o644)
+    with pytest.raises(RegistryError):
+        load_registry(path)
+    path.chmod(0o600)
+    link = tmp_path / "registry-link.json"
+    link.symlink_to(path)
+    with pytest.raises(RegistryError):
+        load_registry(link)
+
+
+def test_registry_rejects_duplicate_keys_unknown_fields_and_invalid_roles(tmp_path):
+    duplicate = tmp_path / "duplicate.json"
+    duplicate.write_text(
+        '[{"channel":"telegram","chat_id":5,"chat_id":6,"actor_id":2,"company_id":1}]',
+        encoding="utf-8",
+    )
+    duplicate.chmod(0o600)
+    with pytest.raises(RegistryError):
+        load_registry(duplicate)
+    for entry in (
+        {"channel": "telegram", "chat_id": 5, "actor_id": 2, "company_id": 1, "extra": True},
+        {"channel": "telegram", "chat_id": 5, "actor_id": 2, "company_id": 1, "roles": ["admin"]},
+        {"channel": "telegram", "chat_id": 5, "actor_id": 2, "company_id": 1, "locale": "de"},
+    ):
+        with pytest.raises(RegistryError):
+            load_registry(_registry_file(tmp_path, [entry]))
 
 
 def test_unregistered_chat_is_refused_without_reaching_the_agent(tmp_path):
@@ -184,9 +364,98 @@ def test_audit_records_digest_not_message_body(tmp_path):
     secret = "Spayka owes us 682000 AMD"
     bridge.handle(Incoming(update_id=1, chat_id=42, text=secret))
     audit = (tmp_path / "audit.jsonl").read_text(encoding="utf-8")
-    assert secret not in audit and "682000" not in audit
+    assert secret not in audit and "682000" not in audit and '"chat_id":42' not in audit
     record = json.loads(audit.splitlines()[0])
-    assert record["chat_id"] == 42 and len(record["message_sha256"]) == 64
+    assert set(record) == {"chat_id_hmac", "message_hmac", "outcome", "ts", "version"}
+    assert record["version"] == 2
+    assert len(record["chat_id_hmac"]) == 64 and len(record["message_hmac"]) == 64
+    assert record["message_hmac"] != hashlib.sha256(secret.encode()).hexdigest()
+    assert (tmp_path / "audit.jsonl").stat().st_mode & 0o777 == 0o600
+
+
+def test_audit_pseudonyms_are_keyed_and_legacy_rows_are_migrated_and_pruned(tmp_path):
+    key = _audit_key(tmp_path)
+    first = Pseudonymizer.from_file(key)
+    second_key = tmp_path / "second.key"
+    second_key.write_bytes(b"z" * 32)
+    second_key.chmod(0o600)
+    second = Pseudonymizer.from_file(second_key)
+    assert first.chat(42) != second.chat(42)
+    assert first.message("status") != hashlib.sha256(b"status").hexdigest()
+
+    now = dt.datetime(2026, 7, 22, 8, 0, tzinfo=dt.timezone.utc)
+    old = now - dt.timedelta(days=31)
+    current = now - dt.timedelta(days=1)
+    legacy = tmp_path / "legacy-audit.jsonl"
+    rows = [
+        {
+            "chat_id": 42,
+            "message_sha256": hashlib.sha256(b"old").hexdigest(),
+            "outcome": "old",
+            "ts": old.isoformat().replace("+00:00", "Z"),
+            "version": 1,
+        },
+        {
+            "chat_id": 42,
+            "message_sha256": hashlib.sha256(b"current").hexdigest(),
+            "outcome": "current",
+            "ts": current.isoformat().replace("+00:00", "Z"),
+            "version": 1,
+        },
+    ]
+    legacy.write_text("".join(json.dumps(row, sort_keys=True) + "\n" for row in rows), encoding="utf-8")
+    legacy.chmod(0o600)
+    assert migrate_and_prune_audit(
+        legacy,
+        pseudonymizer=first,
+        retention_days=30,
+        now=now,
+    ) == 1
+    retained = json.loads(legacy.read_text(encoding="utf-8"))
+    assert retained["version"] == 2 and retained["outcome"] == "current"
+    assert "chat_id" not in retained and "message_sha256" not in retained
+
+
+def test_audit_migration_rejects_malformed_hashes_and_legacy_outcomes(tmp_path):
+    key = Pseudonymizer.from_file(_audit_key(tmp_path))
+    now = dt.datetime(2026, 7, 22, 8, 0, tzinfo=dt.timezone.utc)
+    audit = tmp_path / "malformed-audit.jsonl"
+    malformed = {
+        "chat_id_hmac": "z" * 64,
+        "message_hmac": "a" * 64,
+        "outcome": "ok",
+        "ts": now.isoformat().replace("+00:00", "Z"),
+        "version": 2,
+    }
+    audit.write_text(json.dumps(malformed) + "\n", encoding="utf-8")
+    audit.chmod(0o600)
+    with pytest.raises(SecureStateError, match="shape is invalid"):
+        migrate_and_prune_audit(audit, pseudonymizer=key, retention_days=30, now=now)
+
+    malformed = {
+        "chat_id": 42,
+        "message_sha256": hashlib.sha256(b"message").hexdigest(),
+        "outcome": ["not", "bounded", "text"],
+        "ts": now.isoformat().replace("+00:00", "Z"),
+        "version": 1,
+    }
+    audit.write_text(json.dumps(malformed) + "\n", encoding="utf-8")
+    with pytest.raises(SecureStateError, match="legacy audit outcome"):
+        migrate_and_prune_audit(audit, pseudonymizer=key, retention_days=30, now=now)
+
+
+def test_bridge_rejects_unsafe_audit_and_corrupt_cursor(tmp_path):
+    audit = tmp_path / "audit.jsonl"
+    audit.write_text("", encoding="utf-8")
+    audit.chmod(0o644)
+    with pytest.raises(SecureStateError):
+        _bridge(tmp_path, StubTransport([]), {})
+    audit.chmod(0o600)
+    offset = tmp_path / "offset"
+    offset.write_text("not-a-cursor\n", encoding="ascii")
+    offset.chmod(0o600)
+    with pytest.raises(SecureStateError):
+        _bridge(tmp_path, StubTransport([]), {})
 
 
 # --- poll cursor ------------------------------------------------------------
@@ -203,6 +472,7 @@ def test_offset_is_monotonic_and_survives_restart(tmp_path):
     bridge = _bridge(tmp_path, transport, registry)
     assert bridge.poll_once() == 2
     assert (tmp_path / "offset").read_text(encoding="ascii").strip() == "12"
+    assert (tmp_path / "offset").stat().st_mode & 0o777 == 0o600
 
     restarted = _bridge(tmp_path, StubTransport([[]]), registry)
     restarted.poll_once()
@@ -231,6 +501,39 @@ def test_failed_send_does_not_advance_the_cursor(tmp_path):
     assert not (tmp_path / "offset").exists(), "an unsent reply must be retried"
 
 
+def test_failed_send_stops_batch_before_a_later_update_can_skip_it(tmp_path):
+    registry = load_registry(_registry_file(tmp_path, [
+        {"channel": "telegram", "chat_id": 42, "actor_id": 7, "company_id": 3},
+    ]))
+
+    class _FailFirstTransport(StubTransport):
+        def __init__(self):
+            super().__init__([[
+                {"update_id": 30, "message": {"chat": {"id": 42, "type": "private"}, "text": "/help"}},
+                {"update_id": 31, "message": {"chat": {"id": 42, "type": "private"}, "text": "/help"}},
+            ]])
+            self.attempted = []
+
+        def send_message(self, chat_id, text):
+            self.attempted.append((chat_id, text))
+            raise TransportError("first delivery failed")
+
+    transport = _FailFirstTransport()
+    bridge = _bridge(tmp_path, transport, registry)
+    assert bridge.poll_once() == 0
+    assert len(transport.attempted) == 1
+    assert not (tmp_path / "offset").exists()
+
+
+def test_malformed_boolean_update_id_never_creates_a_cursor(tmp_path):
+    transport = StubTransport([[
+        {"update_id": True, "message": {"chat": {"id": -1, "type": "group"}, "text": "ignored"}},
+    ]])
+    bridge = _bridge(tmp_path, transport, {})
+    assert bridge.poll_once() == 0
+    assert not (tmp_path / "offset").exists()
+
+
 # --- unified agent: layers, commands, voice ----------------------------------
 
 from a1_telegram_bridge import engine as _engine  # noqa: E402
@@ -253,6 +556,26 @@ def test_voice_updates_are_accepted_dm_only():
         "chat": {"id": -1, "type": "group"},
         "voice": {"file_id": "F1"}}}
     assert accept_update(group_voice) is None
+
+
+def test_unsigned_voice_feature_is_refused_before_audio_download(tmp_path):
+    registry = load_registry(_registry_file(tmp_path, [
+        {
+            "channel": "telegram",
+            "chat_id": 42,
+            "actor_id": 2,
+            "company_id": 1,
+            "role": "viewer",
+            "locale": "hy_AM",
+            "roles": [],
+        }
+    ]))
+    transport = StubTransport([])
+    bridge = _bridge(tmp_path, transport, registry, voice_enabled=False)
+    response = bridge.handle(Incoming(update_id=9, chat_id=42, text="", voice_file_id="F1"))
+    assert response == ""
+    assert transport.sent == [(42, "Ձայնը միացված չէ։ Ուղարկեք տեքստային հաղորդագրություն։")]
+    assert "/stt" not in bridge.handle(Incoming(update_id=10, chat_id=42, text="/help"))
 
 
 def test_lang_command_persists_and_validates(tmp_path, monkeypatch):
@@ -666,12 +989,29 @@ def test_stt_engine_maps_to_sidecar_backend():
 
 
 def test_stt_engine_default_and_invalid_fall_back(tmp_path):
-    store = _engine.PrefStore(tmp_path / "prefs.json")
+    store = _engine.PrefStore(
+        tmp_path / "prefs.json",
+        Pseudonymizer.from_file(_audit_key(tmp_path)),
+    )
     assert store.stt_engine(999) == _engine.STT_ENGINE_DEFAULT
     store.set_stt_engine(999, "nonsense")
     assert store.stt_engine(999) == _engine.STT_ENGINE_DEFAULT  # invalid ignored
     store.set_stt_engine(999, "chirp")
     assert store.stt_engine(999) == "chirp"
+    raw = (tmp_path / "prefs.json").read_text(encoding="utf-8")
+    assert '"999"' not in raw
+    assert (tmp_path / "prefs.json").stat().st_mode & 0o777 == 0o600
+
+
+def test_legacy_numeric_preference_identity_is_pseudonymized(tmp_path):
+    path = tmp_path / "prefs.json"
+    path.write_text('{"999":{"stt_engine":"local","voice_lang":"hy"}}\n', encoding="utf-8")
+    path.chmod(0o600)
+    store = _engine.PrefStore(path, Pseudonymizer.from_file(_audit_key(tmp_path)))
+    assert store.stt_engine(999) == "local"
+    assert store.voice_lang(999) == "hy"
+    raw = path.read_text(encoding="utf-8")
+    assert '"999"' not in raw and len(next(iter(json.loads(raw)))) == 64
 
 
 def test_transcribe_sends_backend_and_returns_it(monkeypatch):

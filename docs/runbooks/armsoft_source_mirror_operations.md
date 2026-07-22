@@ -42,14 +42,77 @@ line ID. Publish the resulting `source_bundle` through `ImmutableApiInbox`,
 then use `VerifiedDocumentDetailStager` to rebuild it from signed raw evidence.
 This hydration is trace evidence only. In a certified hybrid profile,
 `reconcile_hybrid_document` may compare it with the already reconciled SQL
-mirror. It permits only the checksummed outbound-invoice, storage-input, and
-material-movement route bindings, requires the exact customer profile's numeric
-type-to-route mapping plus SQL document and `(fBASE, fTRANS, fDBCR)` journal
-evidence, validates raw lineage and full line cardinality, and treats amounts as
-controls rather than keys. Its passing output is still a non-publishing
-candidate certificate. Do not connect it to supplier balances, P&L, reports,
-or a production cursor until the complete customer reconciliation and remaining
-activation gates pass.
+mirror. It globally permits only the checksummed outbound-invoice,
+storage-input, and material-movement route bindings. Retail-sale and
+transfer-invoice may use the same normalized `MTINVOICELIST` trace entity only
+after a separate owner-only route authority binds an independently reviewed
+mapping decision and its evidence hashes to the exact customer product,
+edition, version, build, numeric document type, admitted profiles, contracts,
+and SQL schema. Copy
+`packaging/systemd/a1-suite-armsoft-hybrid-route-authority.example.json` into
+the private configuration directory, fill only evidence-backed values, and
+keep it mode `0600`. Validate it before use:
+
+```sh
+python3 scripts/armsoft_hybrid_route_authority.py \
+  --profile /etc/a1-suite/private/armsoft-online/profile.json \
+  --document-profile /etc/a1-suite/private/armsoft-online/document-profile.json \
+  --authority /etc/a1-suite/private/armsoft-online/hybrid-route-authority.json
+```
+
+The authority cannot enable memorial or payment routes, cannot infer a table
+from values, and cannot be reused across a different customer or Armsoft
+version/build. Reconciliation still requires the exact SQL document and
+`(fBASE, fTRANS, fDBCR)` journal evidence, validates raw lineage and full line
+cardinality, and treats amounts as controls rather than keys. Its passing
+output is still a non-publishing candidate certificate. Do not connect it to
+supplier balances, P&L, reports, or a production cursor until the complete
+customer reconciliation and remaining activation gates pass.
+
+For complete-window trace certification, copy
+`packaging/systemd/a1-suite-armsoft-hybrid-trace-policy.example.json` into the
+private configuration directory. Replace every placeholder with the exact
+customer profile, SQL source labels, database identity, numeric document
+types, route decisions, and independent evidence hashes. The REST and SQL
+product/version labels are separate bindings; never make them equal merely to
+pass validation. Canonicalize the final JSON, keep it mode `0600`, and validate
+it before constructing a candidate:
+
+```sh
+python3 scripts/armsoft_hybrid_trace_policy.py \
+  --profile /etc/a1-suite/private/armsoft-online/profile.json \
+  --policy /etc/a1-suite/private/armsoft-online/hybrid-trace-policy.json
+```
+
+Every document type observed in the unfiltered transaction window must be
+listed. Use `exact-trace-required` only when the exact route and every item
+line reconcile. Use `sql-journal-only` only with customer evidence that no
+certifiable REST line route exists; these documents remain visible through
+`unmapped_records`. Missing types, extra unresolved datasets, a stale SQL
+publication, a failed SQL gate, a mismatched transaction multiset, or a
+changed document/line hash rejects the entire candidate.
+
+The resulting `HybridTraceProjectionRepository` path is a separate mode-`0600`
+SQLite file under an owner-only directory. It uses DELETE journaling and stores
+only trace identities, hashes, disposition evidence, and audit events. Set
+`A1_ARMSOFT_HYBRID_TRACE_DB` only to expose bounded owner diagnostics through
+`sync_status`, `trace_document`, and `unmapped_records`. This is a candidate
+cursor, not report freshness. Do not copy journal amounts into this store or
+connect it to P&L.
+
+Connector 0.11.0 also provides a signed production trace handoff. It creates
+publication and cursor tables in the same SQLite file only after an exact
+customer activation has been validated. Configure
+`A1_ARMSOFT_HYBRID_PUBLICATION_DB` to the exact same absolute path as
+`A1_ARMSOFT_HYBRID_TRACE_DB`; any other path is rejected. Publication requires
+four distinct current gate receipts: customer trace policy, dual-source
+reconciliation, recovery/rollback, and candidate-specific owner activation.
+The signed activation additionally binds the already validated SQL mirror and
+online acquisition/staging activation receipts plus the exact A1 release and
+connector identities. A backdated publication appends a cursor event but keeps
+the prior maximum date. No customer activation receipt is included in the
+distribution, and the owner blanket approval does not substitute for these
+customer, provider, Linux, rights, H5, or reconciliation facts.
 
 The developer candidate also has `OnlineSyncStateRepository`,
 `OnlineSyncRunner`, `OnlineApplicationPipelineRunner`, and disabled-by-default
@@ -60,10 +123,10 @@ the API fetch leaves it unchanged. Do not interpret this as reconciliation or
 report freshness. Online mode is still not production-reporting operational: a
 signed non-publishing acquisition-and-staging receipt can authorize
 customer-specific source receipt and append-only normalized application
-staging, but no production
-cursor, production mirror projection, or customer-wide reconciliation
-publication exists yet. The document-level hybrid
-candidate does not change that boundary.
+staging, but no production financial cursor, normalized financial mirror
+projection, or customer-wide reporting publication exists yet. The separately
+activated hybrid cursor measures trace freshness only and does not change that
+financial boundary.
 
 ### Online acquisition runtime
 
@@ -111,6 +174,12 @@ python3 scripts/armsoft_online_activation.py init-evidence \
   --output-dir /etc/a1-suite/private/armsoft-online/activation-evidence \
   --issued-at "$A1_ISSUED_AT" --expires-at "$A1_EXPIRES_AT"
 ```
+
+The command creates gate templates only. Copy the exact canonical
+`profile-admission-request.json` and `profile-admission-receipt.json` already
+bound by the schema-v2 source selection into that evidence directory, preserving
+mode `0600`. Issuance revalidates them and refuses a substituted, expired, or
+identity-mismatched pair.
 
 Replace every distinct source-evidence digest, verify each attestation, and set
 a gate to `APPROVED` only when its exact contract is satisfied. Online mode
@@ -178,9 +247,11 @@ For every new profile, copy
 owner-only configuration directory, set mode `0600`, assign a unique selection
 and profile identity, and bind `source_profile_sha256` to the exact adapter
 profile. Set `A1_ARMSOFT_SOURCE_SELECTION_FILE` to that path. Never put a
-password or API key in the selection file. Existing SQL installations without
-this variable continue in explicit legacy-compatible `database_mirror` mode;
-that compatibility path must not be used for a mode change.
+password or API key in the selection file. Schema v2 must bind the exact
+profile-admission policy, request, receipt, and source-identity hashes. Existing
+SQL installations without this variable continue in legacy-compatible
+`database_mirror` mode for migration/lab use only; inferred and schema-v1
+selections cannot pass reconciliation or signed activation.
 
 Do not use a normal Armsoft administrator account as a runtime identity. For
 Accountant 9, an administrator creates the API key and binds it to a dedicated
@@ -499,14 +570,16 @@ After every listed production gate is independently signed, issue the receipt
 with the exact evidence files. The command refuses a restore-lab profile, a
 stale or failed latest run, an incomplete full baseline, failed reconciliation,
 duplicate evidence, another source/profile/contract tuple, or a validity window
-longer than 366 days. `--approve-scheduled-sync` is the explicit owner action.
+longer than the bound profile-admission receipt (currently at most 31 days).
+`--approve-scheduled-sync` is the explicit owner action.
 
 ```sh
 A1_ISSUED_AT=REPLACE_WITH_CURRENT_UTC_TIMESTAMP
-A1_EXPIRES_AT=REPLACE_WITH_UTC_EXPIRY_WITHIN_366_DAYS
+A1_EXPIRES_AT=REPLACE_WITH_UTC_EXPIRY_WITHIN_ADMISSION_RECEIPT
 PYTHONPATH=connectors/a1_armsoft_mirror \
   python3 scripts/armsoft_sync_activation.py issue \
   --profile /etc/a1-suite/private/armsoft/source-profile.json \
+  --selection /etc/a1-suite/private/armsoft/source-selection.json \
   --mirror /var/lib/a1-suite-armsoft/mirror.sqlite3 \
   --principal-receipt /etc/a1-suite/private/armsoft/principal-receipt.json \
   --source-rights /etc/a1-suite/private/armsoft/source-rights-evidence.json \
@@ -515,6 +588,8 @@ PYTHONPATH=connectors/a1_armsoft_mirror \
   --signed-tuple /etc/a1-suite/private/armsoft/signed-connector-tuple.json \
   --release-public-key /etc/a1-suite/private/armsoft/connector-release-public.pem \
   --h2 /etc/a1-suite/private/armsoft/armenian-russian-h2-evidence.json \
+  --profile-admission-request /etc/a1-suite/private/armsoft/profile-admission-request.json \
+  --profile-admission-receipt /etc/a1-suite/private/armsoft/profile-admission-receipt.json \
   --distribution-root /opt/a1-suite/current \
   --private-key /secure/offline/armsoft-activation-private.pem \
   --output /etc/a1-suite/private/armsoft/activation-receipt.json \
@@ -524,14 +599,15 @@ PYTHONPATH=connectors/a1_armsoft_mirror \
   --approve-scheduled-sync
 ```
 
-Validate the installed receipt with the same profile, mirror, public key, and
-seven evidence paths before creating the enable marker. The receipt and every
+Validate the installed receipt with the same profile, selection, mirror, public
+key, and nine evidence paths before creating the enable marker. The receipt and every
 evidence file must be a regular, non-symlink, owner-owned mode-0600 file.
 
 ```sh
 PYTHONPATH=connectors/a1_armsoft_mirror \
   python3 scripts/armsoft_sync_activation.py validate \
   --profile /etc/a1-suite/private/armsoft/source-profile.json \
+  --selection /etc/a1-suite/private/armsoft/source-selection.json \
   --mirror /var/lib/a1-suite-armsoft/mirror.sqlite3 \
   --principal-receipt /etc/a1-suite/private/armsoft/principal-receipt.json \
   --source-rights /etc/a1-suite/private/armsoft/source-rights-evidence.json \
@@ -540,6 +616,8 @@ PYTHONPATH=connectors/a1_armsoft_mirror \
   --signed-tuple /etc/a1-suite/private/armsoft/signed-connector-tuple.json \
   --release-public-key /etc/a1-suite/private/armsoft/connector-release-public.pem \
   --h2 /etc/a1-suite/private/armsoft/armenian-russian-h2-evidence.json \
+  --profile-admission-request /etc/a1-suite/private/armsoft/profile-admission-request.json \
+  --profile-admission-receipt /etc/a1-suite/private/armsoft/profile-admission-receipt.json \
   --distribution-root /opt/a1-suite/current \
   --receipt /etc/a1-suite/private/armsoft/activation-receipt.json \
   --public-key /etc/a1-suite/private/armsoft/activation-public.pem

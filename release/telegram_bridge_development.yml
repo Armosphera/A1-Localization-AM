@@ -1,0 +1,85 @@
+schema_version: 1
+component: a1_telegram_bridge
+component_version: 0.3.0
+product: A1 Suite, built on Odoo Community 19
+status: signed_activation_certifier_implemented_provider_disabled
+
+contract:
+  path: data/governance/telegram_bridge_contract_v1.json
+  sha256: f7b8e4c0ac426eef1a50094fdc25d0779c6cf9c2e671b65a4e0e36bbc75da68a
+  provider: Telegram Bot API
+  transport: outbound_long_polling
+  inbound_listener: false
+
+implemented_controls:
+  - exact_private_chat_identity_registry
+  - owner_only_file_secrets_and_state
+  - keyed_value_free_audit_and_preferences
+  - bounded_logical_retention
+  - immutable_monotonic_update_cursor
+  - bounded_provider_methods_payloads_and_responses
+  - local_unix_copilot_gateway
+  - deterministic_finance_and_task_authorization
+  - explicit_optional_voice_feature
+  - ed25519_customer_activation_receipt
+  - exact_contract_registry_bot_release_and_feature_binding
+  - short_lived_distinct_evidence_gates
+  - production_systemd_preflight
+
+runtime:
+  default_mode: disabled
+  development_requires_explicit_override: true
+  inbound_listener_present: false
+  public_database_exposure: false
+  production_provider_enabled: false
+  production_receipt_present: false
+  customer_registry_present: false
+  credentials_present: false
+  direct_boolean_approval_allowed: false
+
+activation_certifier:
+  script: scripts/telegram_activation.py
+  signature_algorithm: Ed25519
+  maximum_validity_days: 31
+  exact_customer_profile: true
+  exact_bot_id: true
+  exact_identity_registry: true
+  exact_contract: true
+  exact_release_tuple: true
+  exact_feature_set: true
+  exact_audit_retention: true
+  exact_gateway_socket: true
+  distinct_source_artifact_per_gate: true
+  signed_production_receipt_present: false
+
+activation_gates:
+  common:
+    - bot_registration
+    - sender_allowlist_review
+    - privacy_retention_review
+    - native_linux_runtime
+    - egress_policy
+    - sidecar_certification
+    - secret_store
+    - rollback_test
+    - owner_activation
+  voice_when_enabled:
+    - model_voice_tuple
+    - voice_consent_review
+  all_currently_satisfied: false
+
+deployment:
+  service: packaging/systemd/a1-suite-telegram-bridge.service
+  environment_contract: packaging/systemd/a1-suite-telegram-bridge.env.example
+  service_user: a1-telegram
+  state_directory_mode: "0700"
+  state_file_mode: "0600"
+  release_preflight_required: true
+
+release_boundary:
+  included_in_default_odoo_graph: false
+  independently_updatable_optional_component: true
+  production_approved: false
+  provider_enabled: false
+  signed_activation_present: false
+  real_messages_processed: false

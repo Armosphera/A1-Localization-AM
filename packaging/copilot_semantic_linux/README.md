@@ -48,6 +48,28 @@ The 2026-07-20 candidate evidence passed natively on Linux arm64 and under
 amd64 emulation. Emulation proves functional compatibility, not native amd64
 performance or production-site readiness.
 
+The manual GitHub Actions workflow
+`.github/workflows/ate2-native-amd64-certification.yml` is the reproducible
+native-x86 lane. It first proves both `uname -m=x86_64` and Docker server
+architecture `amd64`, materializes the exact public snapshot outside the Git
+checkout, runs the offline/non-root harness, then independently revalidates the
+receipt with `scripts/validate_ate2_linux_evidence.py`. Only the value-free
+receipt, source-bound summary, and checksums are uploaded; model weights are
+removed from the ephemeral runner and are never uploaded as evidence.
+
+Revalidate a downloaded owner-controlled receipt with:
+
+```bash
+ATE2_LINUX_EVIDENCE=/absolute/path/native-amd64.json \
+ATE2_LINUX_PLATFORM=linux/amd64 \
+make copilot-semantic-linux-evidence-validate
+```
+
+Running the workflow does not itself remove a release hold. The validated
+receipt must still be reviewed and bound into a newly signed successor tuple;
+production corpus rights, exact corpus review, current-law review, expert
+labels, customer policy, and provider activation remain independent gates.
+
 The locked `0.60` cosine floor and deterministic
 `a1-eastern-armenian-latin-v2` normalizer pass the frozen 51-case protected
 accounting/tax development benchmark. Armenian held-out recall@5 is 0.9286;

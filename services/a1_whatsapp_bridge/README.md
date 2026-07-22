@@ -26,6 +26,12 @@ The bridge has three separate planes:
 - Linux `SO_PEERCRED` must match the reverse-proxy UID in the signed activation.
 - The registry, activation receipt, app secret, verify token, access token, and
   local database are untracked customer files with strict permissions.
+- Every activation is valid for at most 31 days. Both scopes bind the exact
+  signed A1 release; production additionally binds the exact signed optional
+  component archive, the customer retention period, the Nginx peer UID, the
+  local copilot socket, and an exact owner-only evidence directory. Owner
+  approval is one receipt and cannot substitute for provider or engineering
+  evidence.
 - Webhook payload and message identities are idempotent. A duplicate ID with
   different content or identity fails the whole transaction.
 - Raw webhook bodies are never retained. Rejected, unsupported, and
@@ -55,7 +61,7 @@ The bridge has three separate planes:
 
 ```bash
 PYTHONPATH=services/a1_agent:services/a1_whatsapp_bridge \
-  python3 -m pytest -q tests/test_whatsapp_bridge.py
+  python3 -m pytest -q tests/test_whatsapp_activation.py tests/test_whatsapp_bridge.py
 python3 scripts/validate_whatsapp_bridge.py
 ```
 
@@ -84,7 +90,9 @@ Ed25519 tuple; the builder never treats a candidate as a signed release.
 
 Bundle validation and restore do not activate WhatsApp. Customer registration,
 credentials, sender identity, Linux/TLS/peer/egress proof, privacy review, and
-the separate customer activation receipt remain mandatory.
+the separate customer activation receipt remain mandatory. Production receipt
+issuance semantically validates the signed archive and its component tuple; a
+file hash supplied without that validation is not activation evidence.
 
 `scripts/component_install.py` provides signed-release-only production install,
 versioned slots, atomic `current` switching, deterministic crash recovery,

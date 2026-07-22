@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "contract_version": "0.1.0",
+  "source_family": "armsoft-accountant9-rest-over-authoritative-sql-mirror",
+  "target_family": "a1-armsoft-hybrid-trace-projection",
+  "online_contract_sha256": "5dd3fe14fe5e2e106c575127adfff8d6eb96e079ba1ed7f338f69fa4d7e6ff6d",
+  "online_mapping_contract_sha256": "e5180a0b5b6ac9b13cd7eadcfb3795ef057dc6dd1c5e5c38f788a01c4144ccb1",
+  "hybrid_reconciliation_contract_sha256": "a052267e6736c4d7b87d5329b44d0f76edb28920d6490d8e0521c18b99cc86c3",
+  "sql_mirror_contract_sha256": "4c265f3d326af91ef327ef7821a86d49cb6c1053c35a2dd3de4aa9f54e9aebe6",
+  "controls": {
+    "amount_only_links_permitted": false,
+    "application_cycle_integrity_required": true,
+    "complete_transaction_window_required": true,
+    "duplicate_financial_projection_permitted": false,
+    "every_document_type_disposition_required": true,
+    "financial_source": "authoritative_sql_mirror",
+    "journal_only_types_require_customer_evidence": true,
+    "native_odoo_accounting_writes": false,
+    "online_projection": "trace_only",
+    "production_cursor_permitted": false,
+    "production_publication_permitted": false,
+    "sql_publication_must_be_latest": true,
+    "sql_reconciliation_must_pass": true,
+    "unsupported_document_types_silently_omitted": false
+  }
+}

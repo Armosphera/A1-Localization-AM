@@ -1,44 +1,60 @@
 #!/usr/bin/env python3
-"""Issue or verify exact customer-bound WhatsApp activation receipts."""
+"""Issue and validate exact customer-bound WhatsApp activation receipts."""
 
 from __future__ import annotations
 
 import argparse
-import base64
 import datetime as dt
 import hashlib
 import json
 import os
-import stat
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
-SERVICE_ROOT = Path(__file__).resolve().parents[1] / "services/a1_whatsapp_bridge"
-if str(SERVICE_ROOT) not in sys.path:
-    sys.path.insert(0, str(SERVICE_ROOT))
+ROOT = Path(__file__).resolve().parents[1]
+SERVICE_ROOT = ROOT / "services/a1_whatsapp_bridge"
+for candidate in (ROOT, SERVICE_ROOT):
+    if str(candidate) not in sys.path:
+        sys.path.insert(0, str(candidate))
 
 from a1_whatsapp_bridge import __version__  # noqa: E402
 from a1_whatsapp_bridge.activation import (  # noqa: E402
+    MAX_COMPONENT_BUNDLE_BYTES,
     MAX_VALIDITY,
-    PRODUCTION_EVIDENCE,
-    REGISTRATION_EVIDENCE,
-    SAFE_PROFILE,
+    Activation,
     ActivationError,
-    canonical_json,
+    ComponentReleaseBinding,
+    ReleaseBinding,
+    generate_keypair,
+    issue_activation,
     load_activation,
     read_trusted_file,
+    release_binding_from_tuple,
     trusted_file_sha256,
 )
-from a1_whatsapp_bridge.registry import RegistryError, load_registry, read_private_file  # noqa: E402
-from cryptography.hazmat.primitives import serialization  # noqa: E402
-from cryptography.hazmat.primitives.asymmetric.ed25519 import (  # noqa: E402
-    Ed25519PrivateKey,
-    Ed25519PublicKey,
-)
+from a1_whatsapp_bridge.registry import IdentityRegistry, RegistryError, load_registry, read_private_file  # noqa: E402
+from a1_whatsapp_bridge.strict import StrictJSONError, strict_json_loads  # noqa: E402
+
+from scripts.a1_release_tuple import A1ReleaseTupleError, validate_tuple  # noqa: E402
+from scripts.component_release import ComponentReleaseError, validate_bundle  # noqa: E402
+
+DEFAULT_CONTRACT = ROOT / "data/governance/whatsapp_cloud_api_contract_v1.json"
+DEFAULT_RELEASE_TUPLE = ROOT / "release/a1-suite-release-tuple.json"
+DEFAULT_RELEASE_PUBLIC_KEY = ROOT / "release/a1-suite-successor-ed25519-public.pem"
+DEFAULT_COMPONENT_POLICY = Path("data/governance/whatsapp_component_bundle_policy_v1.json")
 
 
 class IssueError(ValueError):
-    """The requested activation receipt cannot be safely issued."""
+    """The requested activation receipt cannot be safely issued or checked."""
+
+
+@dataclass(frozen=True)
+class RuntimeBinding:
+    registry: IdentityRegistry
+    contract_sha256: str
+    release: ReleaseBinding
+    component_release: ComponentReleaseBinding | None
 
 
 def _path(value: str) -> Path:
@@ -48,203 +64,362 @@ def _path(value: str) -> Path:
     return candidate
 
 
-def _utc(value: str, *, label: str) -> dt.datetime:
+def _utc(value: str) -> dt.datetime:
     try:
         parsed = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError as exc:
-        raise IssueError(f"{label} is invalid") from exc
+        raise argparse.ArgumentTypeError("timestamp must be ISO-8601 with a timezone") from exc
     if parsed.tzinfo is None or parsed.utcoffset() is None:
-        raise IssueError(f"{label} must include a timezone")
+        raise argparse.ArgumentTypeError("timestamp must include a timezone")
     normalized = parsed.astimezone(dt.timezone.utc).replace(microsecond=0)
     if value != normalized.isoformat().replace("+00:00", "Z"):
-        raise IssueError(f"{label} must be canonical UTC")
+        raise argparse.ArgumentTypeError("timestamp must be canonical UTC")
     return normalized
 
 
-def _parse_evidence(values: list[str], expected: set[str]) -> dict[str, str]:
-    paths: dict[str, Path] = {}
-    for value in values:
-        key, separator, path_text = value.partition("=")
-        if not separator or key in paths or key not in expected:
-            raise IssueError("activation evidence must be unique KEY=/absolute/path entries from the exact scope")
-        paths[key] = _path(path_text)
-    if set(paths) != expected:
-        raise IssueError(f"activation evidence is incomplete; expected {sorted(expected)}")
-    return {key: trusted_file_sha256(path, label=f"WhatsApp activation evidence {key}") for key, path in paths.items()}
+def _bool(value: str, *, label: str) -> bool:
+    normalized = value.strip().lower()
+    if normalized not in {"true", "false"}:
+        raise IssueError(f"{label} must be true or false")
+    return normalized == "true"
 
 
-def _private_key(path: Path) -> Ed25519PrivateKey:
+def _require_contract(path: Path, *, bridge_version: str) -> str:
+    payload = read_trusted_file(path, label="WhatsApp API contract")
     try:
-        payload = read_private_file(path, label="WhatsApp activation private key", maximum_bytes=128 * 1024)
-        key = serialization.load_pem_private_key(payload, password=None)
-    except (RegistryError, TypeError, ValueError) as exc:
-        raise IssueError("WhatsApp activation private key is invalid or unavailable") from exc
-    if not isinstance(key, Ed25519PrivateKey):
-        raise IssueError("WhatsApp activation private key is not Ed25519")
-    return key
-
-
-def _write_new_owner_file(path: Path, payload: bytes) -> None:
-    candidate = Path(path).expanduser()
-    if not candidate.is_absolute() or candidate.exists() or candidate.is_symlink():
-        raise IssueError("activation output must be a new absolute path")
-    try:
-        parent = os.lstat(candidate.parent)
-    except OSError as exc:
-        raise IssueError("activation output parent is unavailable") from exc
+        value = strict_json_loads(payload)
+    except StrictJSONError as exc:
+        raise IssueError("WhatsApp API contract is invalid") from exc
     if (
-        not stat.S_ISDIR(parent.st_mode)
-        or stat.S_ISLNK(parent.st_mode)
-        or parent.st_uid != os.geteuid()
-        or stat.S_IMODE(parent.st_mode) & 0o077
+        not isinstance(value, dict)
+        or value.get("schema_version") != 1
+        or value.get("product") != "A1 Suite, built on Odoo Community 19"
+        or value.get("component") != "a1_whatsapp_bridge"
+        or value.get("component_version") != bridge_version
+        or value.get("status") != "development_candidate_provider_disabled"
     ):
-        raise IssueError("activation output parent must be owner-only")
-    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_CLOEXEC", 0)
-    if hasattr(os, "O_NOFOLLOW"):
-        flags |= os.O_NOFOLLOW
-    try:
-        descriptor = os.open(candidate, flags, 0o600)
-        with os.fdopen(descriptor, "wb") as stream:
-            stream.write(payload)
-            stream.flush()
-            os.fsync(stream.fileno())
-        os.chmod(candidate, 0o600)
-    except OSError as exc:
-        raise IssueError("activation receipt could not be written") from exc
+        raise IssueError("WhatsApp API contract identity differs from the installed bridge")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def _release_binding(args: argparse.Namespace, *, now: dt.datetime | None = None) -> ReleaseBinding:
+    value = validate_tuple(
+        root=args.distribution_root,
+        tuple_path=args.release_tuple,
+        public_key_path=args.release_public_key,
+        extracted_source=args.extracted_source,
+        now=now,
+    )
+    body = value["body"]
+    binding = release_binding_from_tuple(args.release_tuple)
+    expected = ReleaseBinding(
+        tuple_sha256=hashlib.sha256(args.release_tuple.read_bytes()).hexdigest(),
+        version=body["version"],
+        source_revision=body["source_revision"],
+        source_manifest_sha256=body["source_manifest_sha256"],
+    )
+    if binding != expected:
+        raise IssueError("validated WhatsApp A1 release binding differs from the installed tuple")
+    return binding
+
+
+def _component_binding(args: argparse.Namespace) -> ComponentReleaseBinding | None:
+    if args.scope == "registration":
+        if args.component_bundle is not None:
+            raise IssueError("WhatsApp registration must not bind a production component bundle")
+        return None
+    if args.component_bundle is None:
+        raise IssueError("WhatsApp production requires an exact signed component bundle")
+    result = validate_bundle(
+        args.component_bundle,
+        root=args.distribution_root,
+        policy_path=args.component_policy,
+        require_signed_release=True,
+    )
+    if (
+        result.get("status") != "PASS_COMPONENT_BUNDLE"
+        or result.get("component") != "a1_whatsapp_bridge"
+        or result.get("component_version") != args.bridge_version
+        or result.get("component_distribution_ready") is not True
+        or result.get("provider_enabled") is not False
+        or result.get("release_status") != "signed_provider_disabled_release"
+    ):
+        raise IssueError("WhatsApp component bundle is not an exact signed provider-disabled release")
+    return ComponentReleaseBinding(
+        bundle_sha256=result["bundle_sha256"],
+        component_version=result["component_version"],
+        source_revision=result["source_revision"],
+        source_manifest_sha256=result["source_manifest_sha256"],
+        signed_tuple_sha256=result["signed_tuple_sha256"],
+    )
+
+
+def _binding(args: argparse.Namespace, *, now: dt.datetime | None = None) -> RuntimeBinding:
+    if args.bridge_version != __version__:
+        raise IssueError("requested WhatsApp bridge version differs from the installed issuer")
+    registry = load_registry(args.registry)
+    contract_sha256 = _require_contract(args.contract, bridge_version=args.bridge_version)
+    release = _release_binding(args, now=now)
+    component_release = _component_binding(args)
+    return RuntimeBinding(
+        registry=registry,
+        contract_sha256=contract_sha256,
+        release=release,
+        component_release=component_release,
+    )
+
+
+def _activation(args: argparse.Namespace, *, now: dt.datetime | None = None) -> tuple[Activation, RuntimeBinding]:
+    binding = _binding(args, now=now)
+    component_sha256 = None
+    if args.component_bundle is not None:
+        component_sha256 = trusted_file_sha256(
+            args.component_bundle,
+            label="WhatsApp signed component bundle",
+            maximum=MAX_COMPONENT_BUNDLE_BYTES,
+        )
+    activation = load_activation(
+        args.receipt,
+        args.activation_public_key,
+        registry=binding.registry,
+        contract_sha256=binding.contract_sha256,
+        bridge_version=args.bridge_version,
+        required_scope=args.scope,
+        customer_profile_id=args.customer_profile_id,
+        release=binding.release,
+        evidence_dir=args.evidence_dir,
+        expected_peer_uid=args.peer_uid,
+        gateway_socket=args.gateway_socket,
+        component_bundle_sha256=component_sha256,
+        expected_component_release=binding.component_release,
+        now=now,
+    )
+    return activation, binding
 
 
 def issue(args: argparse.Namespace) -> dict[str, object]:
-    registry = load_registry(args.registry)
-    contract_sha256 = trusted_file_sha256(args.contract, label="WhatsApp API contract")
-    if args.bridge_version != __version__:
-        raise IssueError("requested bridge version does not match the installed issuer")
-    if not SAFE_PROFILE.fullmatch(args.customer_profile_id):
-        raise IssueError("customer profile ID is invalid")
-    if args.peer_uid < 1:
-        raise IssueError("reverse-proxy peer UID must be positive")
-    issued_at = _utc(args.issued_at, label="issued_at")
-    expires_at = _utc(args.expires_at, label="expires_at")
-    if expires_at <= issued_at or expires_at - issued_at > MAX_VALIDITY:
-        raise IssueError("activation validity window is invalid")
-
-    expected_evidence = PRODUCTION_EVIDENCE if args.scope == "production" else REGISTRATION_EVIDENCE
-    evidence = _parse_evidence(args.evidence, expected_evidence)
-    private_key = _private_key(args.private_key)
-    public_payload = read_trusted_file(args.public_key, label="WhatsApp activation public key")
-    try:
-        public_key = serialization.load_pem_public_key(public_payload)
-    except (TypeError, ValueError) as exc:
-        raise IssueError("WhatsApp activation public key is invalid") from exc
-    if not isinstance(public_key, Ed25519PublicKey):
-        raise IssueError("WhatsApp activation public key is not Ed25519")
-    derived_public = private_key.public_key().public_bytes(
-        serialization.Encoding.DER,
-        serialization.PublicFormat.SubjectPublicKeyInfo,
-    )
-    supplied_public = public_key.public_bytes(
-        serialization.Encoding.DER,
-        serialization.PublicFormat.SubjectPublicKeyInfo,
-    )
-    if supplied_public != derived_public:
-        raise IssueError("activation private and public keys do not match")
-
-    body = {
-        "schema_version": 1,
-        "status": "APPROVED_PRODUCTION" if args.scope == "production" else "APPROVED_REGISTRATION_ONLY",
-        "scope": args.scope,
-        "customer_profile_id": args.customer_profile_id,
-        "business_account_id": registry.business_account_id,
-        "phone_number_id": registry.phone_number_id,
-        "identity_registry_sha256": registry.sha256,
-        "contract_sha256": contract_sha256,
-        "bridge_version": args.bridge_version,
-        "peer_uid": args.peer_uid,
-        "issued_at": args.issued_at,
-        "expires_at": args.expires_at,
-        "evidence": dict(sorted(evidence.items())),
-    }
-    receipt = {
-        "body": body,
-        "public_key_sha256": hashlib.sha256(derived_public).hexdigest(),
-        "signature_algorithm": "Ed25519",
-        "signature_base64": base64.b64encode(private_key.sign(canonical_json(body))).decode("ascii"),
-    }
-    encoded = canonical_json(receipt) + b"\n"
-    _write_new_owner_file(args.output, encoded)
-    load_activation(
-        args.output,
-        args.public_key,
-        registry=registry,
-        contract_sha256=contract_sha256,
+    if args.scope == "registration" and args.approve_registration_window is not True:
+        raise IssueError("--approve-registration-window is required")
+    if args.scope == "production" and args.approve_production_activation is not True:
+        raise IssueError("--approve-production-activation is required")
+    if not args.issued_at < args.expires_at <= args.issued_at + MAX_VALIDITY:
+        raise IssueError("WhatsApp activation validity window is invalid")
+    binding = _binding(args, now=args.issued_at)
+    output = issue_activation(
+        output=args.output,
+        private_key_path=args.private_key,
+        public_key_path=args.activation_public_key,
+        scope=args.scope,
+        registry=binding.registry,
+        contract_sha256=binding.contract_sha256,
         bridge_version=args.bridge_version,
-        required_scope=args.scope,
-        expected_peer_uid=args.peer_uid,
-        now=issued_at,
+        customer_profile_id=args.customer_profile_id,
+        peer_uid=args.peer_uid,
+        gateway_socket=args.gateway_socket,
+        release=binding.release,
+        component_release=binding.component_release,
+        evidence_dir=args.evidence_dir,
+        issued_at=args.issued_at,
+        expires_at=args.expires_at,
     )
+    args.receipt = output
+    activation, _binding_again = _activation(args, now=args.issued_at)
     return {
-        "output": str(args.output),
-        "receipt_sha256": hashlib.sha256(encoded).hexdigest(),
-        "scope": args.scope,
-        "status": "ISSUED_AND_VERIFIED",
+        "status": "PASS_WHATSAPP_PRODUCTION_ACTIVATION_ISSUED"
+        if args.scope == "production"
+        else "PASS_WHATSAPP_REGISTRATION_ACTIVATION_ISSUED",
+        "scope": activation.scope,
+        "receipt_sha256": activation.receipt_sha256,
+        "production_enabled": activation.production_enabled,
+        "identifiers_emitted": False,
+        "secrets_emitted": False,
     }
 
 
 def check(args: argparse.Namespace) -> dict[str, object]:
-    registry = load_registry(args.registry)
-    contract_sha256 = trusted_file_sha256(args.contract, label="WhatsApp API contract")
-    activation = load_activation(
-        args.receipt,
-        args.public_key,
-        registry=registry,
-        contract_sha256=contract_sha256,
-        bridge_version=args.bridge_version,
-        required_scope=args.scope,
-        expected_peer_uid=args.peer_uid,
-    )
+    activation, binding = _activation(args)
     return {
-        "customer_profile_id": activation.customer_profile_id,
-        "receipt_sha256": activation.receipt_sha256,
+        "status": "PASS_WHATSAPP_PRODUCTION_ACTIVATION"
+        if args.scope == "production"
+        else "PASS_WHATSAPP_REGISTRATION_ACTIVATION",
         "scope": activation.scope,
-        "status": "PASS",
+        "identity_count": len(binding.registry.identities),
+        "receipt_sha256": activation.receipt_sha256,
+        "production_enabled": activation.production_enabled,
+        "identifiers_emitted": False,
+        "secrets_emitted": False,
     }
+
+
+def _required_env(environment: dict[str, str], name: str) -> str:
+    value = environment.get(name, "").strip()
+    if not value:
+        raise IssueError(f"{name} is required for WhatsApp activation")
+    return value
+
+
+def _secret(path: Path, *, label: str, minimum: int, maximum: int) -> bytes:
+    payload = read_private_file(path, label=label, maximum_bytes=maximum).rstrip(b"\r\n")
+    if not minimum <= len(payload) <= maximum or any(character in payload for character in (b"\x00", b"\n", b"\r")):
+        raise IssueError(f"{label} is invalid")
+    return payload
+
+
+def _env_namespace(
+    args: argparse.Namespace,
+    environment: dict[str, str],
+) -> argparse.Namespace:
+    runtime_mode = environment.get("A1_WHATSAPP_RUNTIME_MODE", "").strip()
+    if runtime_mode != args.scope:
+        raise IssueError("WhatsApp system service runtime mode differs from the requested scope")
+    if _bool(environment.get("A1_WHATSAPP_ALLOW_DEVELOPMENT_RUNTIME", "false"), label="development runtime"):
+        raise IssueError("WhatsApp development runtime override is forbidden")
+    if _bool(environment.get("A1_WHATSAPP_PRODUCTION_ENABLED", "false"), label="deprecated production boolean"):
+        raise IssueError("direct WhatsApp production booleans are not authoritative")
+    try:
+        peer_uid = int(_required_env(environment, "A1_WHATSAPP_REVERSE_PROXY_UID"))
+    except ValueError as exc:
+        raise IssueError("A1_WHATSAPP_REVERSE_PROXY_UID must be an integer") from exc
+    values = {
+        "scope": args.scope,
+        "distribution_root": args.distribution_root,
+        "extracted_source": args.extracted_source,
+        "registry": _path(_required_env(environment, "A1_WHATSAPP_REGISTRY")),
+        "contract": _path(_required_env(environment, "A1_WHATSAPP_CONTRACT")),
+        "release_tuple": _path(_required_env(environment, "A1_WHATSAPP_RELEASE_TUPLE")),
+        "release_public_key": _path(_required_env(environment, "A1_WHATSAPP_RELEASE_PUBLIC_KEY")),
+        "component_policy": DEFAULT_COMPONENT_POLICY,
+        "component_bundle": None,
+        "receipt": _path(_required_env(environment, "A1_WHATSAPP_ACTIVATION")),
+        "activation_public_key": _path(_required_env(environment, "A1_WHATSAPP_ACTIVATION_PUBLIC_KEY")),
+        "evidence_dir": _path(_required_env(environment, "A1_WHATSAPP_EVIDENCE_DIR")),
+        "customer_profile_id": _required_env(environment, "A1_WHATSAPP_CUSTOMER_PROFILE_ID"),
+        "peer_uid": peer_uid,
+        "gateway_socket": None,
+        "bridge_version": __version__,
+    }
+    if args.scope == "production":
+        values["component_bundle"] = _path(_required_env(environment, "A1_WHATSAPP_COMPONENT_BUNDLE"))
+        values["gateway_socket"] = _required_env(environment, "A1_COPILOT_GATEWAY_SOCKET")
+    return argparse.Namespace(**values)
+
+
+def validate_env(
+    args: argparse.Namespace,
+    environment: dict[str, str] | None = None,
+) -> dict[str, object]:
+    source = dict(os.environ if environment is None else environment)
+    runtime = _env_namespace(args, source)
+    activation, binding = _activation(runtime)
+    _secret(
+        _path(_required_env(source, "A1_WHATSAPP_VERIFY_TOKEN_FILE")),
+        label="WhatsApp verify token",
+        minimum=16,
+        maximum=512,
+    )
+    if args.scope == "production":
+        _secret(
+            _path(_required_env(source, "A1_WHATSAPP_APP_SECRET_FILE")),
+            label="WhatsApp app secret",
+            minimum=16,
+            maximum=16_384,
+        )
+        _secret(
+            _path(_required_env(source, "A1_WHATSAPP_ACCESS_TOKEN_FILE")),
+            label="WhatsApp access token",
+            minimum=16,
+            maximum=16_384,
+        )
+        database = _path(_required_env(source, "A1_WHATSAPP_DATABASE"))
+        if database.is_symlink() or not database.parent.is_dir():
+            raise IssueError("WhatsApp inbox database path is unsafe")
+    return {
+        "status": "PASS_WHATSAPP_PRODUCTION_PREFLIGHT"
+        if args.scope == "production"
+        else "PASS_WHATSAPP_REGISTRATION_PREFLIGHT",
+        "scope": activation.scope,
+        "identity_count": len(binding.registry.identities),
+        "receipt_sha256": activation.receipt_sha256,
+        "production_enabled": activation.production_enabled,
+        "identifiers_emitted": False,
+        "secrets_emitted": False,
+    }
+
+
+def _add_binding(parser: argparse.ArgumentParser, *, receipt: bool) -> None:
+    parser.add_argument("--scope", choices=("registration", "production"), required=True)
+    parser.add_argument("--distribution-root", type=_path, default=ROOT)
+    parser.add_argument("--release-tuple", type=_path, default=DEFAULT_RELEASE_TUPLE)
+    parser.add_argument("--release-public-key", type=_path, default=DEFAULT_RELEASE_PUBLIC_KEY)
+    parser.add_argument("--component-policy", type=Path, default=DEFAULT_COMPONENT_POLICY)
+    parser.add_argument("--component-bundle", type=_path)
+    parser.add_argument("--extracted-source", action="store_true")
+    parser.add_argument("--registry", type=_path, required=True)
+    parser.add_argument("--contract", type=_path, default=DEFAULT_CONTRACT)
+    parser.add_argument("--customer-profile-id", required=True)
+    parser.add_argument("--peer-uid", type=int, required=True)
+    parser.add_argument("--gateway-socket")
+    parser.add_argument("--evidence-dir", type=_path, required=True)
+    parser.add_argument("--activation-public-key", type=_path, required=True)
+    parser.add_argument("--bridge-version", default=__version__)
+    if receipt:
+        parser.add_argument("--receipt", type=_path, required=True)
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="whatsapp_activation.py")
     commands = parser.add_subparsers(dest="command", required=True)
-    issue_parser = commands.add_parser("issue")
-    issue_parser.add_argument("--scope", choices=("registration", "production"), required=True)
-    issue_parser.add_argument("--registry", type=_path, required=True)
-    issue_parser.add_argument("--contract", type=_path, required=True)
-    issue_parser.add_argument("--private-key", type=_path, required=True)
-    issue_parser.add_argument("--public-key", type=_path, required=True)
-    issue_parser.add_argument("--output", type=_path, required=True)
-    issue_parser.add_argument("--customer-profile-id", required=True)
-    issue_parser.add_argument("--peer-uid", type=int, required=True)
-    issue_parser.add_argument("--bridge-version", default=__version__)
-    issue_parser.add_argument("--issued-at", required=True)
-    issue_parser.add_argument("--expires-at", required=True)
-    issue_parser.add_argument("--evidence", action="append", default=[], metavar="KEY=/ABSOLUTE/PATH")
 
-    check_parser = commands.add_parser("check")
-    check_parser.add_argument("--scope", choices=("registration", "production"), required=True)
-    check_parser.add_argument("--registry", type=_path, required=True)
-    check_parser.add_argument("--contract", type=_path, required=True)
-    check_parser.add_argument("--public-key", type=_path, required=True)
-    check_parser.add_argument("--receipt", type=_path, required=True)
-    check_parser.add_argument("--peer-uid", type=int, required=True)
-    check_parser.add_argument("--bridge-version", default=__version__)
+    keygen = commands.add_parser("keygen")
+    keygen.add_argument("--private-key", type=_path, required=True)
+    keygen.add_argument("--public-key", type=_path, required=True)
+
+    issue_parser = commands.add_parser("issue")
+    _add_binding(issue_parser, receipt=False)
+    issue_parser.add_argument("--private-key", type=_path, required=True)
+    issue_parser.add_argument("--output", type=_path, required=True)
+    issue_parser.add_argument("--issued-at", type=_utc, required=True)
+    issue_parser.add_argument("--expires-at", type=_utc, required=True)
+    issue_parser.add_argument("--approve-registration-window", action="store_true")
+    issue_parser.add_argument("--approve-production-activation", action="store_true")
+
+    validate_parser = commands.add_parser("validate")
+    _add_binding(validate_parser, receipt=True)
+
+    env_parser = commands.add_parser("validate-env")
+    env_parser.add_argument("--scope", choices=("registration", "production"), required=True)
+    env_parser.add_argument("--distribution-root", type=_path, default=ROOT)
+    env_parser.add_argument("--extracted-source", action="store_true")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        result = issue(args) if args.command == "issue" else check(args)
-    except (ActivationError, IssueError, RegistryError) as exc:
-        print(f"WhatsApp activation failed: {exc}", file=sys.stderr)
+        if args.command == "keygen":
+            private, public = generate_keypair(args.private_key, args.public_key)
+            result: dict[str, object] = {
+                "status": "PASS_WHATSAPP_ACTIVATION_KEYGEN",
+                "private_key": str(private),
+                "public_key": str(public),
+            }
+        elif args.command == "issue":
+            result = issue(args)
+        elif args.command == "validate":
+            result = check(args)
+        else:
+            result = validate_env(args)
+    except (
+        A1ReleaseTupleError,
+        ActivationError,
+        ComponentReleaseError,
+        IssueError,
+        RegistryError,
+        OSError,
+    ) as exc:
+        print(json.dumps({"status": "FAIL_CLOSED", "reason": str(exc)}, sort_keys=True), file=sys.stderr)
         return 2
-    print(json.dumps(result, sort_keys=True))
+    print(json.dumps(result, ensure_ascii=True, sort_keys=True))
     return 0
 
 

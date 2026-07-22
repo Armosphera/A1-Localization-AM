@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import base64
 import datetime as dt
 import hashlib
 import hmac
@@ -19,11 +18,20 @@ from types import SimpleNamespace
 from typing import Any
 
 from a1_agent import A1Agent
-from cryptography.hazmat.primitives import serialization
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from . import __version__
-from .activation import PRODUCTION_EVIDENCE, canonical_json, load_activation
+from .activation import (
+    PRODUCT,
+    PRODUCTION_EVIDENCE,
+    ComponentReleaseBinding,
+    EvidenceContext,
+    ReleaseBinding,
+    canonical_file,
+    canonical_json,
+    generate_keypair,
+    issue_activation,
+    load_activation,
+)
 from .registry import load_registry
 from .store import InboxStore
 from .webhook import parse_webhook, verify_signature
@@ -431,45 +439,81 @@ def _self_test() -> dict[str, bool]:
             "retention_days": 1,
             "schema_version": 1,
         }
-        registry_path = _write_private(root / "registry.json", canonical_json(registry_payload))
+        registry_path = _write_private(root / "registry.json", canonical_file(registry_payload))
         registry = load_registry(registry_path)
-
-        private_key = Ed25519PrivateKey.generate()
-        public_key = private_key.public_key()
-        public_der = public_key.public_bytes(
-            serialization.Encoding.DER,
-            serialization.PublicFormat.SubjectPublicKeyInfo,
+        release = ReleaseBinding(
+            tuple_sha256="b" * 64,
+            version="1.0.0-linux-certification",
+            source_revision="c" * 40,
+            source_manifest_sha256="d" * 64,
         )
-        public_path = _write_private(
-            root / "activation.pub",
-            public_key.public_bytes(
-                serialization.Encoding.PEM,
-                serialization.PublicFormat.SubjectPublicKeyInfo,
-            ),
-            mode=0o644,
+        component = ComponentReleaseBinding(
+            bundle_sha256="e" * 64,
+            component_version=__version__,
+            source_revision="f" * 40,
+            source_manifest_sha256="1" * 64,
+            signed_tuple_sha256="2" * 64,
         )
-        activation_body = {
-            "bridge_version": __version__,
-            "business_account_id": waba_id,
-            "contract_sha256": contract_sha256,
-            "customer_profile_id": "synthetic-linux-certification",
-            "evidence": {key: hashlib.sha256(key.encode()).hexdigest() for key in sorted(PRODUCTION_EVIDENCE)},
-            "expires_at": (now + dt.timedelta(hours=1)).isoformat().replace("+00:00", "Z"),
-            "identity_registry_sha256": registry.sha256,
-            "issued_at": (now - dt.timedelta(minutes=1)).isoformat().replace("+00:00", "Z"),
-            "peer_uid": 10001,
-            "phone_number_id": phone_id,
-            "schema_version": 1,
-            "scope": "production",
-            "status": "APPROVED_PRODUCTION",
-        }
-        activation_payload = {
-            "body": activation_body,
-            "public_key_sha256": hashlib.sha256(public_der).hexdigest(),
-            "signature_algorithm": "Ed25519",
-            "signature_base64": base64.b64encode(private_key.sign(canonical_json(activation_body))).decode("ascii"),
-        }
-        activation_path = _write_private(root / "activation.json", canonical_json(activation_payload))
+        gateway_socket = "/run/a1-suite-copilot/copilot.sock"
+        evidence_dir = root / "evidence"
+        evidence_dir.mkdir(mode=0o700)
+        context = EvidenceContext(
+            scope="production",
+            customer_profile_id="synthetic-linux-certification",
+            business_account_id=waba_id,
+            phone_number_id=phone_id,
+            identity_registry_sha256=registry.sha256,
+            contract_sha256=contract_sha256,
+            release_tuple_sha256=release.tuple_sha256,
+            component_bundle_sha256=component.bundle_sha256,
+            retention_days=registry.retention_days,
+            peer_uid=10001,
+            gateway_socket=gateway_socket,
+        )
+        for gate, (filename, status) in PRODUCTION_EVIDENCE.items():
+            gate_body = {
+                "schema_version": 1,
+                "gate": gate,
+                "status": status,
+                "scope": context.scope,
+                "product": PRODUCT,
+                "customer_profile_id": context.customer_profile_id,
+                "business_account_id": context.business_account_id,
+                "phone_number_id": context.phone_number_id,
+                "identity_registry_sha256": context.identity_registry_sha256,
+                "contract_sha256": context.contract_sha256,
+                "release_tuple_sha256": context.release_tuple_sha256,
+                "component_bundle_sha256": context.component_bundle_sha256,
+                "retention_days": context.retention_days,
+                "peer_uid": context.peer_uid,
+                "gateway_socket": context.gateway_socket,
+                "source_artifact_sha256": hashlib.sha256(f"linux:{gate}".encode()).hexdigest(),
+                "issued_at": (now - dt.timedelta(minutes=2)).isoformat().replace("+00:00", "Z"),
+                "expires_at": (now + dt.timedelta(hours=1)).isoformat().replace("+00:00", "Z"),
+                "approved": True,
+                "value_free": True,
+            }
+            _write_private(evidence_dir / filename, canonical_file(gate_body))
+        private_path = root / "activation-private.pem"
+        public_path = root / "activation-public.pem"
+        generate_keypair(private_path, public_path)
+        activation_path = issue_activation(
+            output=root / "activation.json",
+            private_key_path=private_path,
+            public_key_path=public_path,
+            scope="production",
+            registry=registry,
+            contract_sha256=contract_sha256,
+            bridge_version=__version__,
+            customer_profile_id=context.customer_profile_id,
+            peer_uid=context.peer_uid,
+            gateway_socket=gateway_socket,
+            release=release,
+            component_release=component,
+            evidence_dir=evidence_dir,
+            issued_at=now,
+            expires_at=now + dt.timedelta(minutes=30),
+        )
         activation = load_activation(
             activation_path,
             public_path,
@@ -477,7 +521,13 @@ def _self_test() -> dict[str, bool]:
             contract_sha256=contract_sha256,
             bridge_version=__version__,
             required_scope="production",
+            customer_profile_id=context.customer_profile_id,
+            release=release,
+            evidence_dir=evidence_dir,
             expected_peer_uid=10001,
+            gateway_socket=gateway_socket,
+            component_bundle_sha256=component.bundle_sha256,
+            expected_component_release=component,
             now=now,
         )
 

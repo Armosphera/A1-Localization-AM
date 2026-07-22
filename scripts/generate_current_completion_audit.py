@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Render the current A1 completion, parity, gate, and handoff surfaces."""
+
 from __future__ import annotations
 
 import argparse
@@ -38,9 +39,7 @@ SIGNED_HOLD_DESCRIPTIONS = {
 }
 PROMOTION_ATTESTATION_PATH = "release/a1-suite-promotion-attestation.json"
 RELEASE_TUPLE_READ_TIME = "assessed at read time — run `python3 scripts/a1_release_tuple.py validate`"
-PROMOTION_ATTESTATION_READ_TIME = (
-    "assessed at read time — run `python3 scripts/a1_promotion_attestation.py validate`"
-)
+PROMOTION_ATTESTATION_READ_TIME = "assessed at read time — run `python3 scripts/a1_promotion_attestation.py validate`"
 EXPANDED_RELEASE_READ_TIME = "READ-TIME ASSESSMENT / PRODUCTION GATED"
 
 
@@ -110,6 +109,25 @@ def load_state(root: Path) -> dict[str, Any]:
     identity = _read_json(root, "data/governance/product_identity.json")
     matrix = _read_json(root, "data/governance/odoo_install_matrix_v0.8.json")
     coverage = _read_json(root, "i18n/coverage.json")
+    product_languages = _read_json(
+        root,
+        "data/evidence/product_languages/product_language_baseline_v1.json",
+    )
+    _require(
+        product_languages.get("status") == "PASS_PRODUCT_LANGUAGE_BASELINE"
+        and product_languages.get("holds") == []
+        and product_languages.get("exact_graph", {}).get("graph_sha256") == coverage.get("graph_sha256")
+        and product_languages.get("exact_graph", {}).get("terms") == coverage.get("totals", {}).get("terms")
+        and product_languages.get("languages", {})
+        .get("russian", {})
+        .get("origins", {})
+        .get("a1", {})
+        .get("coverage_percent")
+        == 100.0
+        and [item.get("code") for item in product_languages.get("required_language_order", [])]
+        == ["hy_AM", "en_US", "ru_RU"],
+        "product-language baseline evidence is absent, stale, or incomplete",
+    )
     completion_path = root / "data/review/translation_h2_completion.json"
     translation_h2_complete = completion_path.is_file() and not completion_path.is_symlink()
     translation_h2 = _read_json(
@@ -118,10 +136,24 @@ def load_state(root: Path) -> dict[str, Any]:
         if translation_h2_complete
         else "data/review/translation_h2_manifest.json",
     )
+    armenian_linguistic_qa = _read_json(root, "data/evidence/armenian_linguistic_qa_v1.json")
+    armenian_linguistic_delta = _read_json(root, "data/review/armenian_linguistic_repair_delta.json")
     decision = _read_json(root, "data/release/rc1_go_no_go_decision_record.json")
     runtime = _read_json(root, "data/release/rc1_runtime_evidence_intake_20260710_190852_a1_runtime_uat.json")
     distribution = _read_json(root, "data/governance/distribution_bundle_policy.json")
     source_modes = _read_json(root, "data/governance/armsoft_source_modes_v1.json")
+    profile_admission_policy_path = root / "connectors/a1_armsoft_mirror/profile_admission_policy.json"
+    profile_admission_policy = _read_json(
+        root,
+        "connectors/a1_armsoft_mirror/profile_admission_policy.json",
+    )
+    profile_admission_policy_sha256 = hashlib.sha256(profile_admission_policy_path.read_bytes()).hexdigest()
+    profile_admission_digest = (
+        (root / "connectors/a1_armsoft_mirror/profile_admission_policy.sha256")
+        .read_text(encoding="ascii")
+        .strip()
+        .split("  ", 1)
+    )
     marketplace = _read_json(root, "data/governance/odoo_apps_marketplace_admission_v1.json")
     coa_candidate = _read_json(root, "data/processed/arlis_39n_coa_candidate_manifest.json")
     coa_validation = _read_json(root, "data/processed/arlis_39n_coa_candidate_validation.json")
@@ -136,10 +168,72 @@ def load_state(root: Path) -> dict[str, Any]:
     voice_receptionist_lock = _read_json(root, "packaging/voice_receptionist_linux/lock.json")
     wav_evaluation = _read_json(root, "data/governance/wav_am_evaluation_v1.json")
     a1_agent_version = (root / "services/a1_agent/VERSION").read_text(encoding="ascii").strip()
+    telegram_version = (root / "services/a1_telegram_bridge/VERSION").read_text(encoding="ascii").strip()
+    telegram = _read_yaml(root, "release/telegram_bridge_development.yml")
     wav_adapter_version = (root / "services/a1_voice_wav_am/VERSION").read_text(encoding="ascii").strip()
     _require(
         a1_agent_version == "0.1.1",
         "A1 operational-agent version is not the reviewed release candidate",
+    )
+    _require(
+        telegram_version == "0.3.0",
+        "Telegram bridge version is not the signed-activation development candidate",
+    )
+    for telegram_path in (
+        "data/governance/telegram_bridge_contract_v1.json",
+        "packaging/systemd/a1-suite-telegram-bridge.env.example",
+        "packaging/systemd/a1-suite-telegram-bridge.service",
+        "scripts/telegram_activation.py",
+        "scripts/validate_telegram_bridge.py",
+        "services/a1_telegram_bridge/a1_telegram_bridge/activation.py",
+        "services/a1_telegram_bridge/a1_telegram_bridge/secure_state.py",
+        "docs/runbooks/telegram_bridge_onboarding.md",
+        "tests/test_telegram_activation.py",
+        "tests/test_telegram_bridge_validator.py",
+    ):
+        candidate = root / telegram_path
+        _require(
+            candidate.is_file() and not candidate.is_symlink(),
+            f"Telegram privacy boundary file is missing or linked: {telegram_path}",
+        )
+    telegram_contract = telegram.get("contract", {})
+    telegram_runtime = telegram.get("runtime", {})
+    telegram_certifier = telegram.get("activation_certifier", {})
+    telegram_gates = telegram.get("activation_gates", {})
+    telegram_boundary = telegram.get("release_boundary", {})
+    _require(
+        telegram.get("schema_version") == 1
+        and telegram.get("component") == "a1_telegram_bridge"
+        and telegram.get("component_version") == telegram_version
+        and telegram.get("status") == "signed_activation_certifier_implemented_provider_disabled"
+        and telegram_contract.get("path") == "data/governance/telegram_bridge_contract_v1.json"
+        and telegram_contract.get("sha256") == _sha256_file(root, "data/governance/telegram_bridge_contract_v1.json")
+        and telegram_runtime.get("default_mode") == "disabled"
+        and telegram_runtime.get("production_provider_enabled") is False
+        and telegram_runtime.get("production_receipt_present") is False
+        and telegram_runtime.get("direct_boolean_approval_allowed") is False
+        and telegram_certifier.get("signature_algorithm") == "Ed25519"
+        and telegram_certifier.get("maximum_validity_days") == 31
+        and telegram_certifier.get("exact_release_tuple") is True
+        and telegram_certifier.get("signed_production_receipt_present") is False
+        and telegram_gates.get("common")
+        == [
+            "bot_registration",
+            "sender_allowlist_review",
+            "privacy_retention_review",
+            "native_linux_runtime",
+            "egress_policy",
+            "sidecar_certification",
+            "secret_store",
+            "rollback_test",
+            "owner_activation",
+        ]
+        and telegram_gates.get("voice_when_enabled") == ["model_voice_tuple", "voice_consent_review"]
+        and telegram_gates.get("all_currently_satisfied") is False
+        and telegram_boundary.get("production_approved") is False
+        and telegram_boundary.get("provider_enabled") is False
+        and telegram_boundary.get("signed_activation_present") is False,
+        "Telegram signed activation boundary is incomplete or over-claimed",
     )
     _require(
         wav_adapter_version == "0.1.1"
@@ -198,9 +292,9 @@ def load_state(root: Path) -> dict[str, Any]:
     )
     _require(
         bank_connector.get("name") == "a1_bank_readonly"
-        and bank_connector.get("version") == "0.4.0"
+        and bank_connector.get("version") == "0.5.0"
         and bank_connector.get("status")
-        == "sandbox_data_plane_signed_projection_and_activation_contract_implemented"
+        == "sandbox_data_plane_signed_projection_activation_and_explicit_launcher_implemented"
         and bank_connector.get("normalized_projection_bundle") == "canonical_signed_zip"
         and bank_connector.get("normalized_projection_signature") == "Ed25519"
         and bank_connector.get("request_method_allowlist") == ["GET"]
@@ -225,6 +319,11 @@ def load_state(root: Path) -> dict[str, Any]:
                 "normalized_projection_odoo_append_only",
                 "reconciliation_before_cursor_advance",
                 "cursor_advance_atomic_with_publication",
+                "sandbox_network_runner",
+                "explicit_network_approval_required",
+                "runtime_credentials_file_only",
+                "mtls_certificate_hash_bound",
+                "network_denied_without_customer_drop_in",
             )
         )
         and all(
@@ -236,13 +335,13 @@ def load_state(root: Path) -> dict[str, Any]:
                 "native_odoo_accounting_writes",
                 "mcp_or_model_required",
                 "normalized_projection_customer_enabled",
+                "live_provider_certified",
             )
         ),
         "Ameriabank sandbox connector claims are incomplete or unsafe",
     )
     _require(
-        bank_connector.get("connector_tree_sha256")
-        == _tree_sha256(root, "connectors/a1_bank_readonly"),
+        bank_connector.get("connector_tree_sha256") == _tree_sha256(root, "connectors/a1_bank_readonly"),
         "Ameriabank connector tree hash drifted",
     )
     _require(
@@ -293,6 +392,7 @@ def load_state(root: Path) -> dict[str, Any]:
         }
         and bank_activation.get("production_scheduler") == "disabled"
         and bank_activation.get("generic_provider_off_linux_matrix") == "satisfied"
+        and bank_activation.get("sandbox_network_launcher_implementation") == "satisfied"
         and bank_activation.get("network_enabled_provider_launcher_linux_amd64") == "required"
         and bank_activation.get("network_enabled_provider_launcher_linux_arm64") == "required"
         and bank_activation.get("all_currently_satisfied") is False,
@@ -306,7 +406,7 @@ def load_state(root: Path) -> dict[str, Any]:
     whatsapp_linux_lock = _read_json(root, "packaging/whatsapp_linux_cert/lock.json")
     whatsapp_linux_lock_sha256 = hashlib.sha256(whatsapp_linux_lock_path.read_bytes()).hexdigest()
     whatsapp_version = (root / "services/a1_whatsapp_bridge/VERSION").read_text(encoding="ascii").strip()
-    _require(whatsapp_version == "0.2.0", "WhatsApp bridge version is not the reviewed development candidate")
+    _require(whatsapp_version == "0.3.0", "WhatsApp bridge version is not the reviewed development candidate")
 
     version_path = root / "VERSION"
     _require(version_path.is_file(), "VERSION is missing")
@@ -338,7 +438,9 @@ def load_state(root: Path) -> dict[str, Any]:
         "translation module counts do not reconcile",
     )
     _require(totals["terms"] == totals["translated"] + totals["missing"], "translation terms do not reconcile")
-    _require(bool(coverage.get("structurally_complete")) == (totals["missing"] == 0), "structural status is inconsistent")
+    _require(
+        bool(coverage.get("structurally_complete")) == (totals["missing"] == 0), "structural status is inconsistent"
+    )
     _require(
         bool(coverage.get("production_ready")) == (coverage.get("review_pending") == 0 and totals["missing"] == 0),
         "translation production status is inconsistent",
@@ -355,8 +457,7 @@ def load_state(root: Path) -> dict[str, Any]:
             and type(translation_h2.get("translation_content_changed")) is bool
             and (
                 translation_h2.get("schema_version") == 3
-                or translation_h2.get("translation_content_changed")
-                is (translation_h2.get("schema_version") == 2)
+                or translation_h2.get("translation_content_changed") is (translation_h2.get("schema_version") == 2)
             ),
             "translation H2 completion evidence is invalid",
         )
@@ -373,13 +474,11 @@ def load_state(root: Path) -> dict[str, Any]:
             and coverage.get("production_ready") is True,
             "translation H2 completion is not bound to the production-ready graph",
         )
-        cycle_decisions = (
-            translation_h2.get("carryforward_covered_decisions", 0)
-            + translation_h2.get("newly_approved_decisions", 0)
+        cycle_decisions = translation_h2.get("carryforward_covered_decisions", 0) + translation_h2.get(
+            "newly_approved_decisions", 0
         )
-        cycle_occurrences = (
-            translation_h2.get("carryforward_covered_occurrences", 0)
-            + translation_h2.get("newly_approved_occurrences", 0)
+        cycle_occurrences = translation_h2.get("carryforward_covered_occurrences", 0) + translation_h2.get(
+            "newly_approved_occurrences", 0
         )
         if translation_h2.get("schema_version") == 3:
             _require(
@@ -410,11 +509,12 @@ def load_state(root: Path) -> dict[str, Any]:
             and translation_h2.get("automated_qa_is_h2_approval") is False,
             "translation H2 packet over-claims its gate state",
         )
-        _require(translation_h2.get("graph_sha256") == coverage.get("graph_sha256"), "translation H2 graph identity drifted")
+        _require(
+            translation_h2.get("graph_sha256") == coverage.get("graph_sha256"), "translation H2 graph identity drifted"
+        )
         _require(
             translation_h2.get("exact_graph_review_pending_occurrences") == coverage.get("review_pending")
-            and translation_h2.get("occurrence_count", 0)
-            + translation_h2.get("carryforward_covered_occurrences", 0)
+            and translation_h2.get("occurrence_count", 0) + translation_h2.get("carryforward_covered_occurrences", 0)
             == coverage.get("review_pending"),
             "translation H2 uncovered and carried occurrences do not reconcile to coverage",
         )
@@ -432,16 +532,39 @@ def load_state(root: Path) -> dict[str, Any]:
         and len(translation_h2["carryforward_manifest_sha256"]) == 64,
         "translation H2 signed carry-forward evidence is incomplete",
     )
+    linguistic_severity_counts = armenian_linguistic_qa.get("severity_counts", {})
+    _require(
+        armenian_linguistic_qa.get("status") == "PASS_ARMENIAN_LINGUISTIC_POLICY"
+        and armenian_linguistic_qa.get("release_effect") == "PASS"
+        and armenian_linguistic_qa.get("graph_sha256") == coverage.get("graph_sha256")
+        and armenian_linguistic_qa.get("modules") == totals["modules"] + 5
+        and armenian_linguistic_qa.get("forms") >= totals["terms"]
+        and linguistic_severity_counts.get("blocking", 0) == 0
+        and isinstance(linguistic_severity_counts.get("advisory", 0), int)
+        and armenian_linguistic_delta.get("status") == "PASS_ARMENIAN_LINGUISTIC_DELTA"
+        and armenian_linguistic_delta.get("release_effect") == "PASS"
+        and armenian_linguistic_delta.get("graph_sha256_after") == coverage.get("graph_sha256")
+        and armenian_linguistic_delta.get("linguistic_qa_report_sha256")
+        == _sha256_file(root, "data/evidence/armenian_linguistic_qa_v1.json")
+        and translation_h2.get("linguistic_delta_manifest_sha256")
+        == _sha256_file(root, "data/review/armenian_linguistic_repair_delta.json"),
+        "Armenian linguistic QA evidence is absent, stale, or blocking",
+    )
 
     install_order = matrix.get("install_order")
     optional_install_order = matrix.get("optional_install_order")
-    _require(isinstance(install_order, list) and all(isinstance(item, str) for item in install_order), "invalid install order")
+    _require(
+        isinstance(install_order, list) and all(isinstance(item, str) for item in install_order),
+        "invalid install order",
+    )
     _require(
         isinstance(optional_install_order, list) and all(isinstance(item, str) for item in optional_install_order),
         "invalid optional install order",
     )
     _require(len(install_order) == len(set(install_order)), "default A1 install order contains duplicates")
-    _require(len(optional_install_order) == len(set(optional_install_order)), "optional A1 install order contains duplicates")
+    _require(
+        len(optional_install_order) == len(set(optional_install_order)), "optional A1 install order contains duplicates"
+    )
     _require(not set(install_order) & set(optional_install_order), "default and optional A1 modules overlap")
     _require(totals["a1_modules"] == len(install_order), "exact graph and default A1 module counts differ")
 
@@ -472,6 +595,31 @@ def load_state(root: Path) -> dict[str, Any]:
         "Armsoft source mode policy must forbid native accounting writes",
     )
     _require(
+        source_modes.get("selection_policy", {}).get("exact_profile_admission_required_for_new_profiles") is True
+        and source_modes.get("selection_policy", {}).get("selection_schema_version") == 2
+        and source_modes.get("selection_policy", {}).get("admission_binding_required_for_signed_activation") is True
+        and source_modes.get("selection_policy", {}).get("legacy_v1_signed_activation") is False
+        and source_modes.get("global_invariants", {}).get("profile_admission_enables_production") is False,
+        "Armsoft exact-profile admission can be bypassed or enable production",
+    )
+    governed_admission = source_modes.get("profile_admission", {})
+    _require(
+        profile_admission_digest == [profile_admission_policy_sha256, profile_admission_policy_path.name]
+        and profile_admission_policy.get("policy_id") == governed_admission.get("policy_id")
+        and profile_admission_policy.get("rolling_recent_window_years") == 2
+        and governed_admission.get("rolling_recent_window_years") == 2
+        and governed_admission.get("effect") == "candidate_for_customer_certification_only"
+        and all(
+            governed_admission.get(field) is False
+            for field in ("production_enabled", "publication_enabled", "scheduling_enabled")
+        )
+        and all(
+            profile_admission_policy.get("invariants", {}).get(field) is False
+            for field in ("production_enabled", "publication_enabled", "scheduling_enabled", "source_writes")
+        ),
+        "Armsoft exact-profile admission policy is stale or over-claims activation",
+    )
+    _require(
         coa_candidate.get("schema_version") == 2
         and coa_candidate.get("parser_version") == 2
         and coa_candidate.get("source_act_number") == "N 39-Ն"
@@ -480,8 +628,7 @@ def load_state(root: Path) -> dict[str, Any]:
         and coa_candidate.get("unique_account_code_count") == 959
         and coa_candidate.get("review_item_count") == 11
         and coa_candidate.get("class_coverage") == [str(value) for value in range(1, 10)]
-        and coa_candidate.get("promotion_status")
-        == "blocked_pending_clean_finance_review_and_hash_bound_signature",
+        and coa_candidate.get("promotion_status") == "blocked_pending_clean_finance_review_and_hash_bound_signature",
         "full ARLIS COA candidate evidence is incomplete or over-claims promotion",
     )
     _require(
@@ -499,12 +646,10 @@ def load_state(root: Path) -> dict[str, Any]:
         and coa_h3_pre_review.get("candidate_manifest_sha256")
         == _sha256_file(root, "data/processed/arlis_39n_coa_candidate_manifest.json")
         and coa_h3_pre_review.get("candidate_csv_sha256") == coa_candidate.get("candidate_csv_sha256")
-        and coa_h3_pre_review.get("packet_builder_sha256")
-        == _sha256_file(root, "scripts/build_arlis_coa_h3_packet.py")
+        and coa_h3_pre_review.get("packet_builder_sha256") == _sha256_file(root, "scripts/build_arlis_coa_h3_packet.py")
         and coa_h3_pre_review.get("review_workbook_tool_sha256")
         == _sha256_file(root, "scripts/arlis_coa_h3_review_workbook.py")
-        and coa_h3_pre_review.get("promotion_validator_sha256")
-        == _sha256_file(root, "scripts/promote_arlis_coa.py")
+        and coa_h3_pre_review.get("promotion_validator_sha256") == _sha256_file(root, "scripts/promote_arlis_coa.py")
         and coa_h3_pre_review.get("signoff_template_sha256")
         == _sha256_file(root, "data/review/arlis_39n_coa_signoff_template.json")
         and coa_h3_pre_review.get("row_count") == coa_candidate.get("candidate_row_count") == 961
@@ -561,7 +706,10 @@ def load_state(root: Path) -> dict[str, Any]:
         and coa_h3_completion.get("native_odoo_accounting_authorized") is False,
         "ARLIS COA H3 completion is incomplete, stale, or authorizes native accounting",
     )
-    _require(armsoft.get("release_boundary", {}).get("production_approved") is False, "Armsoft development lock changed unexpectedly")
+    _require(
+        armsoft.get("release_boundary", {}).get("production_approved") is False,
+        "Armsoft development lock changed unexpectedly",
+    )
     online_candidate = armsoft.get("connector", {}).get("online_api_candidate", {})
     _require(
         online_candidate.get("atomic_signed_inbox_present") is True
@@ -575,8 +723,7 @@ def load_state(root: Path) -> dict[str, Any]:
         and online_candidate.get("quarantined_dataset_count") == 4
         and online_candidate.get("online_target_table_inventory_count") == 18
         and online_candidate.get("cross_dataset_reference_controls") is True
-        and online_candidate.get("application_staging_runtime")
-        == "a1_armsoft_mirror.OnlineApplicationRepository"
+        and online_candidate.get("application_staging_runtime") == "a1_armsoft_mirror.OnlineApplicationRepository"
         and online_candidate.get("application_staging_schema_version") == 1
         and online_candidate.get("application_staging_append_only") is True
         and online_candidate.get("application_staging_idempotent") is True
@@ -597,16 +744,42 @@ def load_state(root: Path) -> dict[str, Any]:
         and online_candidate.get("application_staging_publication_eligible") is False
         and online_candidate.get("financial_reconciliation_present") is False
         and online_candidate.get("exact_hybrid_route_count") == 3
+        and online_candidate.get("profile_certifiable_hybrid_route_count") == 2
+        and online_candidate.get("hybrid_route_authority_runtime") == "a1_armsoft_mirror.HybridRouteAuthority"
+        and online_candidate.get("hybrid_route_authority_owner_only") is True
+        and online_candidate.get("hybrid_route_authority_publication_eligible") is False
+        and online_candidate.get("hybrid_trace_projection_runtime")
+        == "a1_armsoft_mirror.build_hybrid_trace_projection"
+        and online_candidate.get("hybrid_trace_repository_runtime")
+        == "a1_armsoft_mirror.HybridTraceProjectionRepository"
+        and online_candidate.get("hybrid_trace_publication_contract")
+        == "connectors/a1_armsoft_mirror/hybrid_trace_publication_lock.json"
+        and online_candidate.get("hybrid_trace_publication_runtime")
+        == "a1_armsoft_mirror.HybridTracePublicationRepository"
+        and online_candidate.get("hybrid_trace_publication_activation_runtime")
+        == "a1_armsoft_mirror.load_hybrid_publication_activation"
+        and online_candidate.get("hybrid_trace_signed_activation_supported") is True
+        and online_candidate.get("hybrid_trace_customer_activation_receipt_present") is False
+        and online_candidate.get("hybrid_trace_production_cursor_repository_present") is True
+        and online_candidate.get("hybrid_trace_candidate_cursor_present") is True
+        and online_candidate.get("hybrid_trace_production_cursor_present") is False
+        and online_candidate.get("hybrid_trace_complete_document_dispositions_required") is True
+        and online_candidate.get("hybrid_trace_customer_policy_required") is True
+        and online_candidate.get("hybrid_trace_application_cycle_integrity_required") is True
+        and online_candidate.get("hybrid_trace_latest_sql_publication_required") is True
+        and online_candidate.get("hybrid_trace_sql_reconciliation_required") is True
+        and online_candidate.get("hybrid_trace_financial_source") == "authoritative_sql_mirror"
+        and online_candidate.get("hybrid_trace_online_projection") == "trace_only"
+        and online_candidate.get("hybrid_trace_mcp_diagnostics_present") is True
+        and online_candidate.get("hybrid_trace_production_publication_eligible") is False
         and online_candidate.get("acquisition_state_repository_present") is True
         and online_candidate.get("acquisition_cursor_advances_after_signed_inbox_only") is True
         and online_candidate.get("scheduler_present") is True
-        and online_candidate.get("scheduler_runtime")
-        == "a1_armsoft_mirror.enqueue_daily_online_pipeline_from_env"
+        and online_candidate.get("scheduler_runtime") == "a1_armsoft_mirror.enqueue_daily_online_pipeline_from_env"
         and online_candidate.get("scheduler_enabled_by_default") is False
         and online_candidate.get("scheduler_activation_marker_required") is True
         and online_candidate.get("scheduler_signed_activation_required") is True
-        and online_candidate.get("scheduler_activation_runtime")
-        == "a1_armsoft_mirror.online_activation"
+        and online_candidate.get("scheduler_activation_runtime") == "a1_armsoft_mirror.online_activation"
         and online_candidate.get("scheduler_activation_receipt_scope")
         == "signed_inbox_acquisition_and_nonpublishing_application_staging"
         and online_candidate.get("scheduler_activation_binds_inbox_public_key") is True
@@ -615,10 +788,11 @@ def load_state(root: Path) -> dict[str, Any]:
         and online_candidate.get("scheduler_acquisition_and_nonpublishing_staging_only") is True
         and online_candidate.get("scheduler_secret_free_enqueue") is True
         and online_candidate.get("scheduler_worker_secret_isolated") is True
-        and online_candidate.get("production_cursor_repository_present") is False
-        and online_candidate.get("cursor_repository_present") is False
+        and online_candidate.get("production_cursor_repository_present") is True
+        and online_candidate.get("candidate_trace_repository_present") is True
+        and online_candidate.get("cursor_repository_present") is True
         and online_candidate.get("production_readiness_report_present") is True
-        and online_candidate.get("production_activation_supported") is False
+        and online_candidate.get("production_activation_supported") is True
         and online_candidate.get("publication_eligible") is False,
         "Armsoft online inbox boundary is incomplete or over-claimed",
     )
@@ -628,6 +802,7 @@ def load_state(root: Path) -> dict[str, Any]:
     copilot_semantic = copilot.get("semantic_retrieval", {})
     copilot_semantic_domain = copilot.get("semantic_domain_evaluation", {})
     copilot_semantic_linux = copilot.get("semantic_linux_certification", {})
+    copilot_activation = copilot.get("activation_certifier", {})
     _require(
         copilot.get("release_boundary", {}).get("production_approved") is False
         and copilot_linux.get("status") == "pass_model_off_native_linux_matrix"
@@ -641,8 +816,7 @@ def load_state(root: Path) -> dict[str, Any]:
         and copilot_corpus.get("evaluation_status") == "pass_synthetic_contract_evaluation"
         and copilot_corpus.get("production_approval_effect") == "none"
         and copilot_corpus.get("production_corpus_present") is False
-        and copilot_acquisition.get("status")
-        == "pass_protected_foundation_with_rights_evidence_hold"
+        and copilot_acquisition.get("status") == "pass_protected_foundation_with_rights_evidence_hold"
         and copilot_acquisition.get("protected_content_sources") == ["arlis", "src-tax-customs"]
         and copilot_acquisition.get("metadata_only_sources") == ["datalex", "accountant-am"]
         and copilot_acquisition.get("transient_retry_attempts") == 3
@@ -656,25 +830,21 @@ def load_state(root: Path) -> dict[str, Any]:
         and copilot_acquisition.get("production_enabled") is False
         and copilot_acquisition.get("authorization_sha256")
         == _sha256_file(root, copilot_acquisition.get("authorization", ""))
-        and copilot_acquisition.get("policy_sha256")
-        == _sha256_file(root, copilot_acquisition.get("policy", ""))
+        and copilot_acquisition.get("policy_sha256") == _sha256_file(root, copilot_acquisition.get("policy", ""))
         and copilot_acquisition.get("terms_registry_sha256")
         == _sha256_file(root, copilot_acquisition.get("terms_registry", ""))
         and copilot_acquisition.get("rights_capture_spec_sha256")
         == _sha256_file(root, copilot_acquisition.get("rights_capture_spec", ""))
         and copilot_acquisition.get("rights_evidence_sha256")
         == _sha256_file(root, copilot_acquisition.get("rights_evidence", ""))
-        and copilot_semantic.get("status")
-        == "implemented_exact_ate2_candidate_runtime_domain_development_pass"
+        and copilot_semantic.get("status") == "implemented_exact_ate2_candidate_runtime_domain_development_pass"
         and copilot_semantic.get("minimum_cosine_score") == 0.6
-        and copilot_semantic.get("query_normalizer")
-        == "a1-eastern-armenian-latin-v2"
+        and copilot_semantic.get("query_normalizer") == "a1-eastern-armenian-latin-v2"
         and copilot_semantic.get("full_domain_development_evaluation_passed") is True
         and copilot_semantic.get("full_armenian_accounting_tax_production_evaluation_passed") is False
         and copilot_semantic.get("production_enabled") is False
         and copilot_semantic_domain.get("status") == "pass_full_domain_development_benchmark"
-        and copilot_semantic_domain.get("summary")
-        == "data/governance/ate2_domain_benchmark_result_v1.json"
+        and copilot_semantic_domain.get("summary") == "data/governance/ate2_domain_benchmark_result_v1.json"
         and copilot_semantic_domain.get("summary_sha256")
         == _sha256_file(root, "data/governance/ate2_domain_benchmark_result_v1.json")
         and copilot_semantic_domain.get("case_count") == 51
@@ -690,8 +860,7 @@ def load_state(root: Path) -> dict[str, Any]:
         and copilot_semantic_domain.get("full_armenian_accounting_tax_production_evaluation_passed") is False
         and copilot_semantic_domain.get("production_approval_effect") == "none"
         and copilot_semantic_domain.get("production_enabled") is False
-        and copilot_semantic_linux.get("status")
-        == "pass_exact_model_arm64_native_amd64_emulated_candidate"
+        and copilot_semantic_linux.get("status") == "pass_exact_model_arm64_native_amd64_emulated_candidate"
         and copilot_semantic_linux.get("lock") == "packaging/copilot_semantic_linux/lock.json"
         and copilot_semantic_linux.get("lock_sha256")
         == _sha256_file(root, "packaging/copilot_semantic_linux/lock.json")
@@ -705,6 +874,31 @@ def load_state(root: Path) -> dict[str, Any]:
         and copilot_semantic_linux.get("full_armenian_accounting_tax_production_evaluation_passed") is False
         and copilot_semantic_linux.get("production_approval_effect") == "none"
         and copilot_semantic_linux.get("production_enabled") is False
+        and copilot_activation.get("schema_version") == 1
+        and copilot_activation.get("status") == "implemented_fail_closed_no_production_receipt"
+        and copilot_activation.get("script") == "scripts/copilot_activation.py"
+        and copilot_activation.get("signature_algorithm") == "Ed25519"
+        and copilot_activation.get("receipt_max_validity_days") == 31
+        and copilot_activation.get("evidence_max_validity_days") == 366
+        and copilot_activation.get("required_evidence_gates")
+        == [
+            "armenian_h2",
+            "commercial_corpus_rights",
+            "customer_policy",
+            "expert_review",
+            "legal_answer_evaluation",
+            "native_linux_site",
+            "owner_activation",
+            "production_corpus_review",
+            "provider_tuple",
+        ]
+        and copilot_activation.get("customer_identity_exact") is True
+        and copilot_activation.get("release_tuple_exact") is True
+        and copilot_activation.get("production_corpus_exact") is True
+        and copilot_activation.get("provider_runtime_exact") is True
+        and copilot_activation.get("direct_boolean_approval_allowed") is False
+        and copilot_activation.get("signed_production_receipt_present") is False
+        and copilot_activation.get("production_enabled") is False
         and copilot.get("activation_gates", {}).get("all_currently_satisfied") is False,
         "Copilot Linux development evidence is incomplete or over-claimed",
     )
@@ -788,8 +982,7 @@ def load_state(root: Path) -> dict[str, Any]:
         and whatsapp_runtime.get("production_enabled") is False
         and whatsapp_activation.get("all_currently_satisfied") is False
         and whatsapp_activation.get("generic_native_linux_matrix") == "satisfied"
-        and "customer_site_native_linux_runtime_certification"
-        in whatsapp_activation.get("production_scope", [])
+        and "customer_site_native_linux_runtime_certification" in whatsapp_activation.get("production_scope", [])
         and whatsapp_boundary.get("included_in_default_odoo_graph") is False
         and whatsapp_boundary.get("production_approved") is False
         and whatsapp_boundary.get("signed_activation_present") is False
@@ -827,8 +1020,14 @@ def load_state(root: Path) -> dict[str, Any]:
 
     provider_chain = voice.get("provider_chain")
     profiles = voice.get("model_profiles")
-    _require(isinstance(provider_chain, list) and len(provider_chain) == 2, "voice provider chain must contain primary and fallback")
-    _require(isinstance(profiles, list) and {item.get("role") for item in profiles} == {"primary", "fallback"}, "voice roles are incomplete")
+    _require(
+        isinstance(provider_chain, list) and len(provider_chain) == 2,
+        "voice provider chain must contain primary and fallback",
+    )
+    _require(
+        isinstance(profiles, list) and {item.get("role") for item in profiles} == {"primary", "fallback"},
+        "voice roles are incomplete",
+    )
     _require(
         voice_benchmark.get("service") == "a1_voice_stt_benchmark"
         and voice_benchmark.get("armenian_locale") == "hy-AM-eastern"
@@ -856,8 +1055,7 @@ def load_state(root: Path) -> dict[str, Any]:
         )
         and voice_tts_benchmark.get("corpus_id") == "a1-eastern-armenian-business-tts-v1"
         and voice_tts_benchmark.get("locale") == "hy-AM-eastern"
-        and voice_tts_benchmark.get("latency_measurement")
-        == "full_response_ms_not_streaming_first_audio"
+        and voice_tts_benchmark.get("latency_measurement") == "full_response_ms_not_streaming_first_audio"
         and len(voice_tts_benchmark.get("utterances", [])) == 12,
         "Armenian voice TTS selection is incomplete or over-claimed",
     )
@@ -865,8 +1063,7 @@ def load_state(root: Path) -> dict[str, Any]:
         voice_tts_development.get("status") == "pass_dual_arch_linux_runtime_candidate_quality_hold"
         and voice_tts_development.get("linux_certification", {}).get("status")
         == "pass_dual_arch_linux_runtime_candidate"
-        and voice_tts_development.get("linux_certification", {}).get("platforms")
-        == ["linux/amd64", "linux/arm64"]
+        and voice_tts_development.get("linux_certification", {}).get("platforms") == ["linux/amd64", "linux/arm64"]
         and voice_tts_development.get("linux_certification", {}).get("runtime_network") == "none"
         and voice_tts_development.get("linux_certification", {}).get("quality_certified") is False
         and voice_tts_development.get("linux_certification", {}).get("production_enabled") is False
@@ -888,10 +1085,7 @@ def load_state(root: Path) -> dict[str, Any]:
         and len(voice_receptionist.get("providers", [])) == 6
         and len(voice_receptionist.get("transports", [])) == 3
         and len(voice_receptionist.get("local_armenian_tts_candidates", [])) == 2
-        and all(
-            provider.get("production_eligible") is False
-            for provider in voice_receptionist.get("providers", [])
-        ),
+        and all(provider.get("production_eligible") is False for provider in voice_receptionist.get("providers", [])),
         "multilingual voice receptionist selection is incomplete or over-claimed",
     )
     voice_media_boundary = voice_receptionist_development.get("release_boundary", {})
@@ -918,7 +1112,9 @@ def load_state(root: Path) -> dict[str, Any]:
         and voice_media.get("selected_transport_version") == "1.13.1"
         and voice_media.get("evaluation_alternative") == "livekit_agents_1.6.6"
         and voice_media.get("selection") == "packaging/voice_receptionist_linux/selection.json"
-        and voice_media.get("selection_sha256") == voice_receptionist_sha == voice_receptionist_lock.get("selection_sha256")
+        and voice_media.get("selection_sha256")
+        == voice_receptionist_sha
+        == voice_receptionist_lock.get("selection_sha256")
         and voice_media.get("requirements") == "packaging/voice_receptionist_linux/requirements.lock"
         and voice_media.get("requirements_sha256")
         == voice_receptionist_lock.get("requirements_sha256")
@@ -1008,8 +1204,7 @@ def load_state(root: Path) -> dict[str, Any]:
         and voice_development_status.get("name") == "a1_voice_stt"
         and voice_development_status.get("status") == "pass_dual_arch_native_linux_runtime_candidates"
         and voice_development_status.get("lock") == "packaging/voice_stt_linux/lock.json"
-        and voice_development_status.get("lock_sha256")
-        == _sha256_file(root, "packaging/voice_stt_linux/lock.json")
+        and voice_development_status.get("lock_sha256") == _sha256_file(root, "packaging/voice_stt_linux/lock.json")
         and voice_development_status.get("certifier") == "scripts/voice_stt_linux.py"
         and voice_development_status.get("certifier_sha256") == _sha256_file(root, "scripts/voice_stt_linux.py")
         and voice_development_status.get("certifier_sha256") == voice["runtime_certification"]["certifier_sha256"],
@@ -1090,9 +1285,10 @@ def load_state(root: Path) -> dict[str, Any]:
             tuple_valid = True
             tuple_status = signed_tuple["body"]["status"]
             tuple_required_holds = signed_tuple["body"]["required_holds"]
-            tuple_owner_review_complete = (
-                signed_tuple["body"]["approval_scope"] == "owner_authorized_local_successor_candidate"
-                and _is_sha256(signed_tuple["body"]["owner_authorization_sha256"])
+            tuple_owner_review_complete = signed_tuple["body"][
+                "approval_scope"
+            ] == "owner_authorized_local_successor_candidate" and _is_sha256(
+                signed_tuple["body"]["owner_authorization_sha256"]
             )
 
     promotion_attestation_path = root / PROMOTION_ATTESTATION_PATH
@@ -1154,6 +1350,8 @@ def load_state(root: Path) -> dict[str, Any]:
         "addon_manifest_count": len(addon_manifests),
         "armsoft": armsoft,
         "a1_agent_version": a1_agent_version,
+        "telegram": telegram,
+        "telegram_version": telegram_version,
         "bank": bank,
         "baseline_version": baseline_version,
         "coverage": coverage,
@@ -1179,6 +1377,7 @@ def load_state(root: Path) -> dict[str, Any]:
         "onprem_profile": onprem_profile,
         "pins": pins,
         "product": product,
+        "product_languages": product_languages,
         "runtime": runtime,
         "signed_tuple_path": tuple_relative,
         "signed_tuple_present": tuple_present,
@@ -1193,6 +1392,10 @@ def load_state(root: Path) -> dict[str, Any]:
         "promotion_attestation_error": promotion_attestation_error,
         "promotion_attestation": promotion_attestation,
         "source_modes": source_modes,
+        "profile_admission_policy": profile_admission_policy,
+        "profile_admission_policy_sha256": profile_admission_policy_sha256,
+        "armenian_linguistic_qa": armenian_linguistic_qa,
+        "armenian_linguistic_delta": armenian_linguistic_delta,
         "translation_h2": translation_h2,
         "translation_h2_complete": translation_h2_complete,
         "version": version,
@@ -1216,8 +1419,7 @@ def load_state(root: Path) -> dict[str, Any]:
 def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
     modes = state["source_modes"]["modes"]
     voice_successor_gate = (
-        "Successor tuple state is assessed at read time; run "
-        "`python3 scripts/a1_release_tuple.py validate`."
+        "Successor tuple state is assessed at read time; run `python3 scripts/a1_release_tuple.py validate`."
     )
     platform_gate = (
         "The hardened digest-pinned on-prem profile passes its fail-closed lock. Exact-candidate install, "
@@ -1234,7 +1436,9 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         h2_delivery = "PASS"
         h2_gate = (
             f"Exact owner-authorized H2 is complete: {state['translation_h2']['total_approved_decisions']:,} decisions / "
-            f"{state['translation_h2']['total_approved_occurrences']:,} occurrences are applied; review pending is zero."
+            f"{state['translation_h2']['total_approved_occurrences']:,} occurrences are applied; review pending is zero. "
+            f"Deterministic linguistic QA has zero blockers across {state['armenian_linguistic_qa']['modules']:,} catalogs; "
+            f"{state['armenian_linguistic_qa']['severity_counts'].get('advisory', 0):,} non-blocking advisories remain visible."
         )
     else:
         h2_delivery = "STRUCTURAL PASS"
@@ -1257,7 +1461,19 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
             "Armenian UI and PDF localization",
             h2_delivery,
             h2_gate,
-            "`i18n/coverage.json`, `data/review/translation_h2_completion.json`, `data/review/translation_h2_carryforward_manifest.json`, `scripts/apply_translation_h2_receipt.py`",
+            "`i18n/coverage.json`, `data/review/translation_h2_completion.json`, "
+            "`data/evidence/armenian_linguistic_qa_v1.json`, `data/review/armenian_linguistic_repair_delta.json`, "
+            "`scripts/armenian_linguistic_qa.py`",
+        ),
+        (
+            "Armenian, English, and Russian product-language baseline",
+            "PASS",
+            f"Armenian remains the exact H2-controlled default; English is the source/fallback; Russian is active "
+            f"and selectable with 100% valid A1-owned coverage and "
+            f"{state['product_languages']['languages']['russian']['coverage_percent']:.1f}% valid coverage across "
+            "the exact Odoo/OCA/A1 graph. Every upstream fallback is measured and disclosed rather than presented "
+            "as a Russian translation.",
+            "`data/governance/product_language_baseline_v1.json`, `data/evidence/product_languages/product_language_baseline_v1.json`, `scripts/product_language_baseline.py`",
         ),
         (
             "Armenian statutory COA reference and source mapping",
@@ -1288,26 +1504,32 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         (
             "Dynamic cash flow and familiar workbook intake",
             "FILE AND SIGNED PROJECTION INTAKE IMPLEMENTED / LIVE API HOLD",
-            "The contract-locked GET-only connector preserves signed raw pages, immutable normalized versions, an overlap cursor, idempotency, retries, and reconciliation before cursor advance. Its canonical signed normalized bundle enters an append-only Odoo cash-flow projection with deterministic quarantine and no native accounting writes. A provider-off native Linux amd64/arm64 matrix passes for the exact runtime tree. The signed customer/provider activation certifier now binds the exact release, connector, ten external gates, and latest reconciled projection, but no production receipt exists. Live activation remains HOLD for the exact bank contract, sandbox source-to-A1 tie-out, network-enabled signed launchers, IP allowlist, secret-store evidence, customer reconciliation, and signed provider tuple.",
+            "The contract-locked GET-only connector preserves signed raw pages, immutable normalized versions, an overlap cursor, idempotency, retries, and reconciliation before cursor advance. Its canonical signed normalized bundle enters an append-only Odoo cash-flow projection with deterministic quarantine and no native accounting writes. A provider-off native Linux amd64/arm64 matrix passes for the exact runtime tree. Version 0.5.0 adds an explicit sandbox-only OAuth/mTLS runner, value-free audit, systemd credentials, and a one-shot unit that denies non-local egress until an exact customer drop-in is reviewed. The signed customer/provider activation certifier binds the exact release, connector, ten external gates, and latest reconciled projection, but no production receipt exists. Live activation remains HOLD for the exact private bank contract, sandbox source-to-A1 tie-out, customer-native network-enabled amd64/arm64 receipts, IP allowlist, secret-store evidence, customer reconciliation, and signed provider tuple.",
             "`addons_a1/a1_suite_dynamic_cashflow`, `connectors/a1_bank_readonly`, `release/ameriabank_readonly_development.yml`, `docs/runbooks/ameriabank_readonly_onboarding.md`",
         ),
         (
             "Armsoft certified file import",
             "IMPLEMENTED",
-            f"Mode status: `{modes['file_import']['availability']}`; every customer still needs an exact product/version profile and source reconciliation.",
+            f"Mode status: `{modes['file_import']['availability']}`; every customer still needs an exact product/version/build profile and source reconciliation.",
             "`data/governance/armsoft_source_modes_v1.json`",
+        ),
+        (
+            "Armsoft exact product/version/build admission",
+            "IMPLEMENTED / CERTIFICATION CANDIDATE ONLY",
+            f"Policy `{state['profile_admission_policy']['policy_id']}` is SHA-256 locked as `{state['profile_admission_policy_sha256']}`. Exact vendor-supported releases use a rolling {state['profile_admission_policy']['rolling_recent_window_years']}-calendar-year window; older exact profiles require a customer-specific legacy exception and remain file/SQL only. Source-selection schema v2 now binds the short-lived owner-only policy/request/receipt/source-identity evidence, and SQL plus online activation revalidate and sign that exact binding. Admission still cannot enable credentials, networking, synchronization, publication, source writes, or native Odoo accounting by itself; inferred and schema-v1 selections cannot activate.",
+            "`connectors/a1_armsoft_mirror/profile_admission_policy.json`, `docs/runbooks/armsoft_profile_admission.md`",
         ),
         (
             "Armsoft private read-only database mirror and drill-down trace",
             "OPTIONAL DEVELOPMENT CANDIDATE",
-            f"Mode status: `{modes['database_mirror']['availability']}`; the value-free native `linux/amd64` and `linux/arm64` engineering matrix passes for the exact current connector tree. A dedicated least-privilege source principal, customer-bound native Linux and ODBC evidence, H2, reconciliation, and a signed connector tuple remain required.",
+            f"Mode status: `{modes['database_mirror']['availability']}`; the value-free native `linux/amd64` and `linux/arm64` engineering matrix passes for the exact current connector tree. Signed activation now requires the exact schema-v2 owner selection and admission pair. A dedicated least-privilege source principal, customer-bound native Linux and ODBC evidence, H2, reconciliation, and a signed connector tuple remain required. No broad administrator account, silent fallback, or guessed nearest version is permitted.",
             "`release/armsoft_mirror_development.yml`, `docs/runbooks/armsoft_source_mirror_operations.md`",
         ),
         (
             "Armsoft online API and explicit hybrid control mode",
-            "NON-PUBLISHING DEVELOPMENT CANDIDATES",
-            f"API: `{modes['online_api']['availability']}` with an atomic signed raw-page inbox, receipt-only acquisition cursor, independent raw reconstruction, fail-closed source-neutral staging, and an owner-bound scheduler whose packaged services require both the activation marker and a current signed non-publishing acquisition-and-staging receipt; hybrid: `{modes['hybrid']['availability']}`. A durable owner-only handoff binds each daily staging request to the exact acquisition request IDs, waits for the complete signed dataset set, independently re-verifies every raw page, and persists append-only exact-profile cycles with normalized row/content hashes, every issue, all 13 dataset dispositions, and all 18 target-table dispositions. Crash-after-stage recovery replays the same cycle idempotently; the staging worker has neither network access nor an API-secret dependency. Five datasets stage exact-identity candidates, four remain analytics-only, and four are quarantined for missing linkage keys. The exact-hash document hydrator covers eight GET families. A separate contract now binds customer-profile-mapped outbound invoice, storage-input, and material-movement `documentIsn + rowId` to the authoritative SQL mirror's `fISN + fROWID`, requires exact SQL `(fBASE, fTRANS, fDBCR)` journal evidence and immutable lineage, and provides an unfiltered transaction-window multiset control. Unsupported routes remain quarantined; all hybrid results remain non-publishing. The value-free connector matrix passes on Linux amd64/arm64 for this exact connector tree. Full route coverage, customer-wide reconciliation, production cursor, reconciliation publication, and reporting activation remain blocked. No broad administrator account, silent fallback, or guessed nearest version is allowed; document types are never guessed, and owner review cannot waive engineering evidence.",
-            "`connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json`, `docs/armsoft_connection_modes.md`, `data/governance/armsoft_source_modes_v1.json`",
+            "SIGNED TRACE PUBLICATION CERTIFIER / CUSTOMER ACTIVATION HOLD",
+            f"API: `{modes['online_api']['availability']}` with signed raw pages, receipt-only acquisition cursors, deterministic staging, and disabled-by-default scheduling; hybrid: `{modes['hybrid']['availability']}`. Connector 0.11.0 still requires the complete application cycle, latest reconciled SQL publication, full transaction multiset, explicit disposition for every observed document type, and exact document/item linkage. It now adds a short-lived Ed25519 customer activation plus an append-only trace publication and transactional monotonic cursor in the same owner-only candidate database. Backdated corrections can become the active trace without cursor regression. Published rows contain only exact trace keys and hashes; SQL remains the sole financial projection and no journal amount, balance, P&L, source write, or native Odoo accounting write is added. No customer activation receipt is shipped. Exact customer policy/route evidence, dual-source reconciliation, entitlement, customer-native Linux, H5/rights, recovery, release identity, and scoped owner activation therefore remain fail-closed before any production publication.",
+            "`connectors/a1_armsoft_mirror/hybrid_trace_projection_lock.json`, `connectors/a1_armsoft_mirror/hybrid_trace_publication_lock.json`, `docs/armsoft_connection_modes.md`, `docs/runbooks/armsoft_source_mirror_operations.md`",
         ),
         (
             "Sales, procurement, warehouse, manufacturing, quality, project, service, and barcode packs",
@@ -1323,9 +1545,9 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         ),
         (
             "Community AI copilot and Armenian accounting/tax legal RAG",
-            "EXACT ATE-2 ARM64-NATIVE / AMD64-EMULATED CANDIDATE / OPTIONAL HOLD",
-            "The hardened local launcher and value-free model-off native `linux/amd64` and `linux/arm64` matrix pass. The exact 2.26 GB ATE-2-large snapshot is materialized outside Git. Its frozen 51-case accounting/tax development benchmark passes under the locked `0.6` runtime floor, including Armenian recall@5 0.9286 and transliterated recall@5/MRR 1.0 with the deterministic Eastern Armenian normalizer. ATE-2 remains candidate ranking only; downstream authority, temporal, conflict, citation, and refusal controls stay mandatory. Commercial corpus rights, a reproducible reviewed production corpus, native amd64 evidence, expert label/corpus review, customer policy, and signed provider tuple remain HOLD.",
-            "`addons_a1/a1_suite_copilot`, `services/a1_copilot_gateway`, `release/copilot_gateway_development.yml`, `docs/legal_rag_governance.md`",
+            "SIGNED ACTIVATION CERTIFIER IMPLEMENTED / EXACT ATE-2 CANDIDATE / OPTIONAL HOLD",
+            "The gateway now rejects direct production booleans and systemd revalidates a short-lived Ed25519 receipt against the exact customer identities, signed release, production corpus, indexes, provider route, evaluation, and nine distinct evidence gates before startup. No production receipt is present. The model-off Linux amd64/arm64 matrix and frozen 51-case ATE-2 development benchmark pass; ATE-2 remains ranking-only. Commercial corpus rights, reviewed production corpus, native customer-site evidence, expert review, production evaluation, customer policy, provider tuple, and scoped owner activation remain HOLD.",
+            "`addons_a1/a1_suite_copilot`, `services/a1_copilot_gateway`, `scripts/copilot_activation.py`, `release/copilot_gateway_development.yml`, `docs/runbooks/copilot_production_activation.md`",
         ),
         (
             "Local multilingual A1 operational agent",
@@ -1335,14 +1557,14 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         ),
         (
             "Telegram copilot and multilingual voice channel",
-            "IMPLEMENTED / CUSTOMER ACTIVATION HOLD",
-            "The DM-only long-poll bridge binds every chat to an existing A1 actor, company, and role, calls the deterministic model-off agent, opens no listener, and keeps bot registration, token custody, sender allowlisting, privacy/retention review, sidecar models, and owner activation customer-specific.",
-            "`services/a1_telegram_bridge`, `services/a1_dictation`, `services/a1_tts`, `services/a1_stt_guard`",
+            "SIGNED ACTIVATION CERTIFIER IMPLEMENTED / PROVIDER DISABLED / CUSTOMER HOLD",
+            f"Version `{state['telegram_version']}` is DM-only, outbound long-polling, and disabled by default. Its Ed25519 certifier binds the exact customer, bot, identity registry, transport contract, signed A1 release, features, retention, Unix gateway, and nine distinct current evidence gates, plus two voice gates when enabled. Systemd revalidates the release and receipt before startup; direct production booleans and development overrides are rejected. No production receipt, credential, customer registry, or provider activation is present. Owner authorization satisfies only the owner gate; bot registration, sender/privacy review, native Linux, egress, sidecars, secrets, rollback, and optional voice evidence remain required.",
+            "`services/a1_telegram_bridge`, `scripts/telegram_activation.py`, `release/telegram_bridge_development.yml`, `packaging/systemd/a1-suite-telegram-bridge.service`, `docs/runbooks/telegram_bridge_onboarding.md`",
         ),
         (
             "WhatsApp Cloud API copilot channel",
             "IMPLEMENTED DEVELOPMENT CANDIDATE / PROVIDER DISABLED",
-            f"Version `{state['whatsapp_version']}` verifies the raw HMAC before strict parsing, never persists the complete webhook body, hashes unsupported and unregistered identities, binds the exact WABA, phone, sender registry, A1 actor/company/role, and keeps only admitted normalized prompt/response payloads under bounded retention. SQLite DELETE journaling, secure deletion, no-sidecar checks, and legacy VACUUM provide a logical main-database overwrite guarantee without claiming physical erasure. The A1 Agent runs model-off in a separate worker and uncertain delivery is never retried. Meta Graph API `v25.0` is exact-pinned, and the value-free model-off native `linux/amd64` and `linux/arm64` matrix passes with a read-only, network-none, non-root runtime. No credential, customer registry, signed activation, public listener, provider call, or production enablement exists in the tracked tree; registration, customer-site Linux/egress certification, and production each remain customer-bound gates.",
+            f"Version `{state['whatsapp_version']}` verifies the raw HMAC before strict parsing, never persists the complete webhook body, and hashes unsupported and unregistered identities. Its 31-day Ed25519 receipts bind the exact customer registry, WABA, phone, retention, Nginx peer, signed A1 release, and canonical owner-only evidence packet; production additionally requires a semantically validated signed component archive and exact copilot socket. Systemd revalidates the provider-off boundary before startup. SQLite DELETE journaling, secure deletion, no-sidecar checks, and legacy VACUUM provide logical overwrite without claiming physical erasure. Meta Graph API `v25.0` is exact-pinned and the fresh value-free model-off native `linux/amd64` and `linux/arm64` matrix passes. No credential, customer registry, activation, public listener, provider call, or production enablement exists; owner approval cannot replace customer-site Linux/egress certification or the remaining provider, privacy, and engineering gates.",
             "`services/a1_whatsapp_bridge`, `release/whatsapp_bridge_development.yml`, `docs/runbooks/whatsapp_cloud_api_onboarding.md`",
         ),
         (
@@ -1414,6 +1636,9 @@ def render_completion_audit(state: dict[str, Any]) -> str:
             f"| Armenian H2 signed carry-forward decisions / occurrences | {h2['carryforward_covered_decisions']:,} / {h2['carryforward_covered_occurrences']:,} |",
             "| Armenian H2 remaining reviewer decisions / occurrences | 0 / 0 |",
             f"| Armenian H2 repeated decisions saved | {h2['deduplication_savings']:,} |",
+            f"| Armenian linguistic QA blockers / advisories | "
+            f"{state['armenian_linguistic_qa']['severity_counts'].get('blocking', 0):,} / "
+            f"{state['armenian_linguistic_qa']['severity_counts'].get('advisory', 0):,} |",
         ]
         if state["translation_h2_complete"]
         else [
@@ -1476,6 +1701,13 @@ def render_completion_audit(state: dict[str, Any]) -> str:
         f"| Marketplace candidates explicitly rejected | {state['marketplace']['summary']['rejected']:,} |",
         f"| Armenian structural candidates | {totals['translated']:,} / {totals['terms']:,} ({totals['coverage_percent']:.1f}%) |",
         f"| Armenian missing candidates | {totals['missing']:,} |",
+        f"| Russian valid exact-graph translations / source terms | "
+        f"{state['product_languages']['languages']['russian']['valid']:,} / "
+        f"{state['product_languages']['languages']['russian']['terms']:,} "
+        f"({state['product_languages']['languages']['russian']['coverage_percent']:.1f}%) |",
+        f"| Russian A1-owned valid coverage | "
+        f"{state['product_languages']['languages']['russian']['origins']['a1']['valid']:,} / "
+        f"{state['product_languages']['languages']['russian']['origins']['a1']['terms']:,} (100.0%) |",
         *h2_rows,
         f"| Current signed release tuple | {RELEASE_TUPLE_READ_TIME} |",
         f"| Detached promotion attestation | {PROMOTION_ATTESTATION_READ_TIME} |",
@@ -1512,38 +1744,41 @@ def render_completion_audit(state: dict[str, Any]) -> str:
 def render_parity(state: dict[str, Any]) -> str:
     totals = state["coverage"]["totals"]
     tiers = state["oca_tiers"]
-    return "\n".join(
-        [
-            "# A1 Suite Parity",
-            "",
-            "> Generated by `python3 scripts/generate_current_completion_audit.py`. The detailed decision matrix is `docs/oca_parity_matrix.md`.",
-            "",
-            "## Current profile",
-            "",
-            f"The exact graph contains {totals['modules']:,} modules: {totals['a1_modules']:,} A1, {totals['oca_modules']:,} default OCA, and {totals['odoo_modules']:,} Odoo Community modules. The OCA lock contains {sum(tiers.values()):,} certified entries across {tiers.get('default', 0):,} default, {tiers.get('optional', 0):,} optional, and {tiers.get('held', 0):,} held tiers.",
-            "",
-            "## Product decisions",
-            "",
-            "| Area | A1 decision |",
-            "|---|---|",
-            "| Native accounting | Intentionally excluded; official accounting remains in the approved external source. |",
-            "| Operations | Community plus exact-pinned OCA and A1 guard modules. |",
-            "| Budgeting and cash flow | A1 default modules over the reconciled external-finance ledger. |",
-            "| Documents and sign-off | Controlled documents and authenticated internal acknowledgement, not qualified e-signature parity. |",
-            "| AI copilot and legal RAG | Optional Community-native implementation; no Enterprise source or imitation code. |",
-            "| Voice assistant and receptionist | Optional Armenian-first four-language control plane; all media and model providers remain certification-gated. |",
-            "| Telegram channel | Implemented DM-only model-off bridge with local multilingual voice sidecars; activation remains customer-specific. |",
-            "| WhatsApp channel | Signed-webhook/model-off candidate pinned to Meta Graph API v25.0 with a passing generic Linux amd64/arm64 matrix; provider disabled until customer registration, site/egress certification, and Ed25519 activation. |",
-            "| Studio / low-code | Implemented governed scalar configuration baseline; generic builder deferred. |",
-            f"| Marketplace apps | Certified discovery baseline: {state['marketplace']['summary']['admitted']} popular free OCA modules are exact-pin-bound ({state['marketplace']['summary']['admitted_default']} default, {state['marketplace']['summary']['admitted_optional']} optional); {state['marketplace']['summary']['rejected']} reviewed candidates are explicitly rejected. Popularity never auto-admits code. |",
-                "| Armsoft connectivity | Selectable file, database, online API, or hybrid profile; online has signed acquisition scheduling plus a durable exact-request handoff to a network-disabled, secret-free, append-only application stager with complete dataset/table dispositions and bounded owner diagnostics. Full customer-wide reconciliation, production projection/cursor, and per-customer activation/certification remain pending. |",
-            "| Bank cash-flow connectivity | Signed append-only projection, fail-closed customer/provider activation certifier, and provider-off Linux amd64/arm64 packaging pass; no production receipt exists and every live bank/customer tuple remains contract, sandbox, launcher, secret-store, reconciliation, and activation gated. |",
-            "",
-            "The current expanded profile's promotion state is assessed at read time — run "
-            "`python3 scripts/a1_release_tuple.py validate` and "
-            "`python3 scripts/a1_promotion_attestation.py validate`. See `docs/CURRENT_COMPLETION_AUDIT.md` and `GATES.md`.",
-        ]
-    ) + "\n"
+    return (
+        "\n".join(
+            [
+                "# A1 Suite Parity",
+                "",
+                "> Generated by `python3 scripts/generate_current_completion_audit.py`. The detailed decision matrix is `docs/oca_parity_matrix.md`.",
+                "",
+                "## Current profile",
+                "",
+                f"The exact graph contains {totals['modules']:,} modules: {totals['a1_modules']:,} A1, {totals['oca_modules']:,} default OCA, and {totals['odoo_modules']:,} Odoo Community modules. The OCA lock contains {sum(tiers.values()):,} certified entries across {tiers.get('default', 0):,} default, {tiers.get('optional', 0):,} optional, and {tiers.get('held', 0):,} held tiers.",
+                "",
+                "## Product decisions",
+                "",
+                "| Area | A1 decision |",
+                "|---|---|",
+                "| Native accounting | Intentionally excluded; official accounting remains in the approved external source. |",
+                "| Operations | Community plus exact-pinned OCA and A1 guard modules. |",
+                "| Budgeting and cash flow | A1 default modules over the reconciled external-finance ledger. |",
+                "| Documents and sign-off | Controlled documents and authenticated internal acknowledgement, not qualified e-signature parity. |",
+                "| AI copilot and legal RAG | Optional Community-native implementation; no Enterprise source or imitation code. |",
+                "| Voice assistant and receptionist | Optional Armenian-first four-language control plane; all media and model providers remain certification-gated. |",
+                "| Telegram channel | Disabled-by-default DM-only outbound bridge with keyed local audit/prefs and a fail-closed Ed25519 certifier bound to the exact customer, bot, release, runtime, and evidence; no production receipt or provider activation is present. |",
+                "| WhatsApp channel | Signed-webhook/model-off candidate pinned to Meta Graph API v25.0 with a passing generic Linux amd64/arm64 matrix; provider disabled until customer registration, site/egress certification, and Ed25519 activation. |",
+                "| Studio / low-code | Implemented governed scalar configuration baseline; generic builder deferred. |",
+                f"| Marketplace apps | Certified discovery baseline: {state['marketplace']['summary']['admitted']} popular free OCA modules are exact-pin-bound ({state['marketplace']['summary']['admitted_default']} default, {state['marketplace']['summary']['admitted_optional']} optional); {state['marketplace']['summary']['rejected']} reviewed candidates are explicitly rejected. Popularity never auto-admits code. |",
+                "| Armsoft connectivity | Selectable file, database, online API, or hybrid profile; online has signed acquisition scheduling plus a durable exact-request handoff to a network-disabled, secret-free, append-only application stager. Hybrid additionally has a complete-document-type, latest-SQL-reconciled, append-only trace candidate with bounded owner diagnostics. Full customer-wide reconciliation, signed production activation, production projection/cursor, and per-customer certification remain pending. |",
+                "| Bank cash-flow connectivity | Signed append-only projection, fail-closed customer/provider activation certifier, provider-off Linux amd64/arm64 packaging, and an explicit deny-by-default sandbox runner pass; no production receipt exists and every live bank/customer tuple remains private-contract, sandbox, customer-native launcher, secret-store, reconciliation, and activation gated. |",
+                "",
+                "The current expanded profile's promotion state is assessed at read time — run "
+                "`python3 scripts/a1_release_tuple.py validate` and "
+                "`python3 scripts/a1_promotion_attestation.py validate`. See `docs/CURRENT_COMPLETION_AUDIT.md` and `GATES.md`.",
+            ]
+        )
+        + "\n"
+    )
 
 
 def render_gates(state: dict[str, Any]) -> str:
@@ -1565,39 +1800,46 @@ def render_gates(state: dict[str, Any]) -> str:
         "| Current clean install, clone-upgrade, bundle, and restore | **ASSESSED AT READ TIME** | "
         f"{PROMOTION_ATTESTATION_READ_TIME}. Production approval remains independent. |"
     )
-    return "\n".join(
-        [
-            "# A1 Suite Gates",
-            "",
-            "> Generated by `python3 scripts/generate_current_completion_audit.py`. Gate state is fail-closed.",
-            "",
-            "| Gate | State | Evidence or next action |",
-            "|---|---|---|",
-            f"| Immutable v{state['baseline_version']} pilot baseline | **PASS / GO** | Runtime intake PASS; historical artifact remains byte-bound and must not be rebuilt. |",
-            "| Current product identity | **CONTROLLED** | Run `python3 scripts/validate_product_identity.py --root .` on every promotion candidate. |",
-            f"| Exact Armenian structural graph | **PASS** | {state['coverage']['totals']['translated']:,}/{state['coverage']['totals']['terms']:,}; graph `{state['coverage']['graph_sha256']}`. |",
-            h2_gate,
-            f"| Current signed release tuple | **ASSESSED AT READ TIME** | {RELEASE_TUPLE_READ_TIME}. |",
-            promotion_gate,
-            "| Accounting and valuation lockdown | **REQUIRED INVARIANT** | Zero unauthorized native accounting, payment, reconciliation, analytic, and valuation writes. |",
-            f"| ARLIS COA review | **PASS / H3 COMPLETE** | {state['coa_h3_completion']['approved_row_count']:,} reviewed rows / "
-            f"{state['coa_h3_completion']['source_correction_count']} source-corroborated changes / "
-            f"{state['coa_h3_completion']['source_anomaly_count']} anomaly dispositions are hash-bound and promoted; native Odoo accounting remains unauthorized. |",
-            "| Armsoft database mirror | **OPTIONAL HOLD** | Exact customer profile, source rights, read-only principal proof, full reconciliation, Linux, H2, and signed connector tuple. |",
-            "| Armsoft online API / hybrid | **EXACT HYBRID TRACE CANDIDATE / PRODUCTION ACTIVATION HOLD** | Eight GET document families remain locked. Storage-input and material-movement lines now have exact non-publishing REST-to-SQL trace bindings with authoritative SQL journal identity, immutable lineage, full cardinality, and multiplicity-preserving transaction controls. Other routes remain quarantined. Production still requires full route/customer reconciliation, a production cursor and projection, entitlement, customer-native Linux, H5/rights, and signed customer controls. No silent fallback or guessed document type. |",
-            "| Ameriabank live feed | **SIGNED PROJECTION + ACTIVATION CERTIFIER + PROVIDER-OFF LINUX PASS / ACTIVATION HOLD** | Generic GET-only acquisition, signed raw evidence, immutable normalized versions, cursor safety, reconciliation, append-only Odoo cash-flow projection, a fail-closed signed customer/provider certifier, and provider-off Linux amd64/arm64 packaging pass. No production receipt exists; exact bank agreement/API/sandbox tie-out, network-enabled signed launchers, IP allowlist, customer tie-out, secret store, and provider tuple remain required. |",
-            "| Telegram | **CUSTOMER ACTIVATION HOLD** | Bot registration, private token custody, sender registry, privacy/retention, sidecar certification, and owner approval per customer. |",
-            "| WhatsApp | **PROVIDER DISABLED / CUSTOMER ACTIVATION HOLD** | Generic value-free Linux amd64/arm64 passes; exact WABA/phone registration, reviewed sender registry, privacy/retention, customer-site Linux/TLS/Unix-peer/egress proof, release tuple, secrets, and customer-bound Ed25519 production receipt remain required. |",
-            "| Community Copilot / legal RAG | **EXACT ATE-2 ARM64-NATIVE + AMD64-EMULATED CANDIDATE / DEVELOPMENT BENCHMARK PASS / PRODUCTION HOLD** | The model-off Linux amd64/arm64 launcher matrix and lexical mode pass. The exact 2.26 GB snapshot is materialized outside Git; the frozen 51-case Armenian accounting/tax benchmark passes with unchanged labels and thresholds. Real-model indexing, deterministic Eastern Armenian transliteration, tax retrieval, and authority refusal pass natively on arm64 and functionally under amd64 emulation. ATE-2 remains ranking-only and its weights are not bundled. Commercial corpus rights, a reviewed production corpus, native amd64 evidence, expert review, customer policy, and signed provider tuple remain required. |",
-            f"| Armenian voice STT | **QUALITY HOLD** | Exact model-load candidates PASS on `linux/amd64` and `linux/arm64`. The production lock still promotes zero architectures. `{state['voice']['release_status']}`; public FLEURS comparison cannot satisfy the missing consented business corpus or business-language quality gate. |",
-            "| Armenian voice TTS | **DUAL-ARCH LINUX RUNTIME CANDIDATE / QUALITY HOLD** | The exact Armenian-only Piper v3 runtime passes model-load synthesis on Linux amd64 and arm64 under hardened controls; managed synthetic comparators and a 12-case native-listening packet are implemented. Training-data/commercial rights, completed native listening, finance pronunciation, real streaming first-audio latency, provider/customer activation, and a signed successor tuple remain required. |",
-            f"| Voice assistant / receptionist | **OPTIONAL HOLD** | {voice_gate} |",
-            f"| Odoo Apps marketplace admission | **PASS** | Offline registry binds {state['marketplace']['summary']['admitted']} admitted free apps to exact OCA pins and records {state['marketplace']['summary']['rejected']} explicit rejections; no popularity-based auto-admission. |",
-            f"| Expanded successor release | **{EXPANDED_RELEASE_READ_TIME}** | "
-            "Run `python3 scripts/a1_release_tuple.py validate` and "
-            "`python3 scripts/a1_promotion_attestation.py validate`; production activation remains fail-closed and independent. |",
-        ]
-    ) + "\n"
+    return (
+        "\n".join(
+            [
+                "# A1 Suite Gates",
+                "",
+                "> Generated by `python3 scripts/generate_current_completion_audit.py`. Gate state is fail-closed.",
+                "",
+                "| Gate | State | Evidence or next action |",
+                "|---|---|---|",
+                f"| Immutable v{state['baseline_version']} pilot baseline | **PASS / GO** | Runtime intake PASS; historical artifact remains byte-bound and must not be rebuilt. |",
+                "| Current product identity | **CONTROLLED** | Run `python3 scripts/validate_product_identity.py --root .` on every promotion candidate. |",
+                f"| Exact Armenian structural graph | **PASS** | {state['coverage']['totals']['translated']:,}/{state['coverage']['totals']['terms']:,}; graph `{state['coverage']['graph_sha256']}`. |",
+                h2_gate,
+                f"| Armenian / English / Russian baseline | **PASS** | Required order is Armenian, English, Russian; "
+                f"A1-owned Russian coverage is 100%, exact-graph Russian coverage is "
+                f"{state['product_languages']['languages']['russian']['coverage_percent']:.1f}%, and upstream fallbacks "
+                "remain explicit. |",
+                f"| Current signed release tuple | **ASSESSED AT READ TIME** | {RELEASE_TUPLE_READ_TIME}. |",
+                promotion_gate,
+                "| Accounting and valuation lockdown | **REQUIRED INVARIANT** | Zero unauthorized native accounting, payment, reconciliation, analytic, and valuation writes. |",
+                f"| ARLIS COA review | **PASS / H3 COMPLETE** | {state['coa_h3_completion']['approved_row_count']:,} reviewed rows / "
+                f"{state['coa_h3_completion']['source_correction_count']} source-corroborated changes / "
+                f"{state['coa_h3_completion']['source_anomaly_count']} anomaly dispositions are hash-bound and promoted; native Odoo accounting remains unauthorized. |",
+                "| Armsoft database mirror | **OPTIONAL HOLD** | Exact customer profile, source rights, read-only principal proof, full reconciliation, Linux, H2, and signed connector tuple. |",
+                "| Armsoft online API / hybrid | **SIGNED TRACE PUBLICATION CERTIFIER / CUSTOMER ACTIVATION HOLD** | Connector 0.11.0 adds a short-lived Ed25519 customer activation, append-only trace publication, and transactional monotonic trace cursor over the complete reconciled candidate. Backdated corrections cannot regress the cursor. SQL remains the sole financial projection; published trace rows carry keys and hashes only. No customer receipt exists, so customer policy/route evidence, full dual-source reconciliation, entitlement, customer-native Linux, H5/rights, recovery, exact release identity, and scoped activation remain required before publication. No silent fallback, amount-only link, guessed document type, source write, or native Odoo accounting write. |",
+                "| Ameriabank live feed | **EXPLICIT SANDBOX RUNNER + SIGNED PROJECTION + ACTIVATION CERTIFIER / LIVE HOLD** | Generic GET-only acquisition, signed raw evidence, immutable normalized versions, cursor safety, reconciliation, append-only Odoo cash-flow projection, a fail-closed signed customer/provider certifier, provider-off Linux amd64/arm64 packaging, and a deny-by-default OAuth/mTLS sandbox runner pass. No production receipt exists; exact private bank agreement/API/sandbox tie-out, customer-native network-enabled amd64/arm64 receipts, IP allowlist, customer tie-out, secret store, and provider tuple remain required. |",
+                "| Telegram | **SIGNED ACTIVATION CERTIFIER / PROVIDER DISABLED / CUSTOMER HOLD** | Version 0.3.0 is disabled by default and requires a short-lived Ed25519 receipt bound to the exact customer, bot, registry, contract, signed release, features, retention, Unix gateway, and nine distinct evidence gates plus two when voice is enabled. Systemd revalidates everything before startup. No receipt, credential, registry, or provider activation exists; owner authorization closes only the owner gate. |",
+                "| WhatsApp | **EXACT ACTIVATION CERTIFIER / PROVIDER DISABLED / CUSTOMER ACTIVATION HOLD** | Version 0.3.0 uses 31-day Ed25519 receipts, exact signed A1 release binding, canonical owner-only gate receipts, and a systemd preflight. Production additionally requires a semantically validated signed component archive and exact copilot socket. Generic value-free Linux amd64/arm64 passes; no customer-bound Ed25519 production receipt, credential, registry, provider call, or production enablement exists, and owner authorization closes only the owner gate. |",
+                "| Community Copilot / legal RAG | **SIGNED ACTIVATION CERTIFIER IMPLEMENTED / EXACT ATE-2 CANDIDATE / PRODUCTION HOLD** | Direct production booleans are rejected. A systemd preflight now requires a short-lived Ed25519 receipt bound to the customer identities, exact signed release, reviewed production corpus and indexes, provider route, production evaluation, and nine distinct evidence gates. No production receipt is present. The model-off Linux amd64/arm64 matrix and 51-case ATE-2 development benchmark pass; ATE-2 remains ranking-only. Commercial rights, reviewed production sources, native customer-site evidence, expert review, production evaluation, customer policy, provider tuple, and scoped owner activation remain required. |",
+                f"| Armenian voice STT | **QUALITY HOLD** | Exact model-load candidates PASS on `linux/amd64` and `linux/arm64`. The production lock still promotes zero architectures. `{state['voice']['release_status']}`; public FLEURS comparison cannot satisfy the missing consented business corpus or business-language quality gate. |",
+                "| Armenian voice TTS | **DUAL-ARCH LINUX RUNTIME CANDIDATE / QUALITY HOLD** | The exact Armenian-only Piper v3 runtime passes model-load synthesis on Linux amd64 and arm64 under hardened controls; managed synthetic comparators and a 12-case native-listening packet are implemented. Training-data/commercial rights, completed native listening, finance pronunciation, real streaming first-audio latency, provider/customer activation, and a signed successor tuple remain required. |",
+                f"| Voice assistant / receptionist | **OPTIONAL HOLD** | {voice_gate} |",
+                f"| Odoo Apps marketplace admission | **PASS** | Offline registry binds {state['marketplace']['summary']['admitted']} admitted free apps to exact OCA pins and records {state['marketplace']['summary']['rejected']} explicit rejections; no popularity-based auto-admission. |",
+                f"| Expanded successor release | **{EXPANDED_RELEASE_READ_TIME}** | "
+                "Run `python3 scripts/a1_release_tuple.py validate` and "
+                "`python3 scripts/a1_promotion_attestation.py validate`; production activation remains fail-closed and independent. |",
+            ]
+        )
+        + "\n"
+    )
 
 
 def render_handoff(state: dict[str, Any]) -> str:
@@ -1632,72 +1874,77 @@ def render_handoff(state: dict[str, Any]) -> str:
             "- Customer-bound native Linux/ODBC evidence and a signed tuple for the Armsoft mirror; the generic value-free Armsoft matrix already passes both supported architectures.",
             "- Voice STT consented Armenian business-language quality certification and a signed deployment tuple; both supported Linux architectures currently pass only the non-promoting model-load candidate gate.",
             "- Natural Eastern Armenian TTS now has an exact no-fallback runtime candidate that passes model-load synthesis on Linux amd64 and arm64 plus a 12-case business listening packet, but no production default; training-data/commercial rights, completed native listening, finance-number pronunciation, real streaming first-audio latency, provider/customer activation, and a signed successor tuple remain mandatory.",
-            "- Armsoft online API/hybrid journal-line projection, complete reconciliation, scheduler activation, and per-customer certification.",
-            "- Ameriabank agreement/sandbox, network-enabled launcher, secret-store, customer reconciliation, and provider-tuple controls; the generic provider-off Linux matrix already passes both architectures.",
-            "- Telegram bot registration, private token custody, sender registry, privacy/retention review, sidecar certification, and per-customer activation evidence.",
+            "- Armsoft online API/hybrid customer policy and route evidence, complete dual-source reconciliation, signed production activation, production cursor, scheduler activation, and per-customer certification.",
+            "- Ameriabank agreement/sandbox, customer-native execution of the packaged deny-by-default network runner on amd64/arm64, secret-store, customer reconciliation, and provider-tuple controls; the generic provider-off Linux matrix and explicit sandbox runner implementation already pass.",
+            "- Telegram exact bot registration, sender/privacy review, customer-native Linux, bounded egress, sidecar and secret-store certification, rollback, and optional model/voice evidence; the signed certifier and systemd preflight are implemented, but no customer receipt or provider activation exists.",
             "- WhatsApp Business registration, sender/privacy review, customer-site Linux and egress evidence, exact component release tuple, private credentials, and customer-bound Ed25519 production activation; the generic model-off Linux matrix already passes both architectures.",
-            "- Community copilot commercial corpus rights, reviewed production corpus, native amd64 model-load/latency evidence, expert benchmark/corpus review, customer policy, and signed provider tuple; the exact ATE-2 snapshot, native arm64 and emulated amd64 candidate runs, retrieval-only implementation, frozen 51-case Armenian accounting/tax development benchmark, dated terms/robots evidence, protected acquisition contract, immutable corpus contract, and generic model-off Linux matrix already pass.",
+            "- Community copilot commercial corpus rights, reviewed production corpus, native customer-site evidence, expert review, a >=100-case production evaluation, exact customer policy, provider tuple, and scoped owner activation. The fail-closed Ed25519 certifier and systemd preflight are implemented but no production receipt exists; the exact ATE-2 snapshot, candidate Linux runs, retrieval-only implementation, 51-case development benchmark, protected acquisition contract, immutable corpus contract, and generic model-off Linux matrix already pass.",
         ]
     )
-    return "\n".join(
-        [
-            "# A1 Suite Handoff",
-            "",
-            "## 0. Current session handoff",
-            "",
-            f"- Canonical product identity: **{state['product']}**.",
-            f"- Immutable v{state['baseline_version']} pilot baseline: GO and unchanged.",
-            "- Expanded development graph: promotion state is assessed at read time; it is not covered by the "
-            "historical GO. Run `python3 scripts/a1_release_tuple.py validate` and "
-            "`python3 scripts/a1_promotion_attestation.py validate`.",
-            "- Owner promotion review: assessed through the signed tuple at read time; all non-owner production gates "
-            "remain independent.",
-            "- Detached promotion attestation: assessed at read time; production approval remains independent.",
-            "- Native Linux production-site certification: the one-input fail-closed certifier is ready; run "
-            "`make a1-linux-production-certify A1_LINUX_BACKUP_DIR=/secure/path/to/actual-backup` on the deployed "
-            "native Linux target. The actual-site receipt remains mandatory.",
-            h2_status,
-            f"- Default profile: {len(state['install_order'])} A1 modules and {state['oca_tiers'].get('default', 0)} OCA modules; the marketplace registry binds {state['marketplace']['summary']['admitted']} popular free apps to existing exact pins and records {state['marketplace']['summary']['rejected']} explicit rejections.",
-            f"- Official ARLIS COA: H3 complete; {state['coa_h3_completion']['approved_row_count']:,} exact rows, "
-            f"{state['coa_h3_completion']['source_correction_count']} source-corroborated changes, and "
-            f"{state['coa_h3_completion']['source_anomaly_count']} anomaly dispositions are hash-bound in the promoted reference seed; native Odoo accounting remains unauthorized.",
-            "- Work with concurrent changes in place. Never reset, rewrite historical release evidence, read customer payloads for a status refresh, or push without owner instruction.",
-            "",
-            "## Authoritative status surfaces",
-            "",
-            "- `docs/CURRENT_COMPLETION_AUDIT.md`: requirement-by-requirement status and blockers.",
-            "- `PARITY.md`: concise product parity decisions.",
-            "- `GATES.md`: fail-closed promotion gates.",
-            "- `docs/oca_parity_matrix.md`: detailed OCA and custom-module decisions.",
-            "- `docs/odoo_apps_marketplace_admission.md`: popular free-app discovery and fail-closed admission decisions.",
-            "- `i18n/coverage.json`: exact installed-graph translation evidence.",
-            "",
-            "## Verification order",
-            "",
-            "```bash",
-            "python3 scripts/generate_current_completion_audit.py --check",
-            "python3 scripts/validate_product_identity.py --root .",
-            "python3 scripts/validate_marketplace_admission.py",
-            "python3 scripts/exact_translation_graph.py validate --root . --allow-incomplete",
-            h2_verification,
-            "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q tests/test_arlis_coa_full_candidate.py tests/test_arlis_coa_h3_packet.py tests/test_arlis_coa_h3_review_workbook.py tests/test_coa_upgrade_migration.py tests/test_promote_arlis_coa.py",
-            "python3 scripts/validate_copilot_linux.py",
-            "python3 scripts/validate_bank_linux.py",
-            "make a1-linux-release-validate",
-            "python3 scripts/validate_whatsapp_bridge.py",
-            "python3 scripts/validate_whatsapp_linux.py",
-            "python3 scripts/sync_a1_hy_catalogs.py",
-            "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q tests/test_current_completion_audit.py tests/test_product_identity.py tests/test_validate_translations.py",
-            "make test",
-            "```",
-            "",
-            "Run disposable Odoo clean-install and clone-upgrade gates only when preparing an exact clean promotion candidate. Optional customer connectors and providers require their own signed activation evidence.",
-            "",
-            "## Remaining release holds",
-            "",
-            *release_holds,
-        ]
-    ) + "\n"
+    return (
+        "\n".join(
+            [
+                "# A1 Suite Handoff",
+                "",
+                "## 0. Current session handoff",
+                "",
+                f"- Canonical product identity: **{state['product']}**.",
+                f"- Immutable v{state['baseline_version']} pilot baseline: GO and unchanged.",
+                "- Expanded development graph: promotion state is assessed at read time; it is not covered by the "
+                "historical GO. Run `python3 scripts/a1_release_tuple.py validate` and "
+                "`python3 scripts/a1_promotion_attestation.py validate`.",
+                "- Owner promotion review: assessed through the signed tuple at read time; all non-owner production gates "
+                "remain independent.",
+                "- Detached promotion attestation: assessed at read time; production approval remains independent.",
+                "- Native Linux production-site certification: the one-input fail-closed certifier is ready; run "
+                "`make a1-linux-production-certify A1_LINUX_BACKUP_DIR=/secure/path/to/actual-backup` on the deployed "
+                "native Linux target. The actual-site receipt remains mandatory.",
+                h2_status,
+                f"- Default profile: {len(state['install_order'])} A1 modules and {state['oca_tiers'].get('default', 0)} OCA modules; the marketplace registry binds {state['marketplace']['summary']['admitted']} popular free apps to existing exact pins and records {state['marketplace']['summary']['rejected']} explicit rejections.",
+                f"- Official ARLIS COA: H3 complete; {state['coa_h3_completion']['approved_row_count']:,} exact rows, "
+                f"{state['coa_h3_completion']['source_correction_count']} source-corroborated changes, and "
+                f"{state['coa_h3_completion']['source_anomaly_count']} anomaly dispositions are hash-bound in the promoted reference seed; native Odoo accounting remains unauthorized.",
+                "- Work with concurrent changes in place. Never reset, rewrite historical release evidence, read customer payloads for a status refresh, or push without owner instruction.",
+                "",
+                "## Authoritative status surfaces",
+                "",
+                "- `docs/CURRENT_COMPLETION_AUDIT.md`: requirement-by-requirement status and blockers.",
+                "- `PARITY.md`: concise product parity decisions.",
+                "- `GATES.md`: fail-closed promotion gates.",
+                "- `docs/oca_parity_matrix.md`: detailed OCA and custom-module decisions.",
+                "- `docs/odoo_apps_marketplace_admission.md`: popular free-app discovery and fail-closed admission decisions.",
+                "- `i18n/coverage.json`: exact installed-graph translation evidence.",
+                "- `data/evidence/product_languages/product_language_baseline_v1.json`: exact Armenian/English/Russian baseline evidence.",
+                "",
+                "## Verification order",
+                "",
+                "```bash",
+                "python3 scripts/generate_current_completion_audit.py --check",
+                "python3 scripts/validate_product_identity.py --root .",
+                "python3 scripts/validate_marketplace_admission.py",
+                "python3 scripts/exact_translation_graph.py validate --root . --allow-incomplete",
+                "python3 scripts/product_language_baseline.py validate",
+                h2_verification,
+                "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q tests/test_arlis_coa_full_candidate.py tests/test_arlis_coa_h3_packet.py tests/test_arlis_coa_h3_review_workbook.py tests/test_coa_upgrade_migration.py tests/test_promote_arlis_coa.py",
+                "python3 scripts/validate_copilot_linux.py",
+                "python3 scripts/validate_bank_linux.py",
+                "make a1-linux-release-validate",
+                "python3 scripts/validate_whatsapp_bridge.py",
+                "python3 scripts/validate_whatsapp_linux.py",
+                "python3 scripts/sync_a1_hy_catalogs.py",
+                "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q tests/test_current_completion_audit.py tests/test_product_identity.py tests/test_validate_translations.py",
+                "make test",
+                "```",
+                "",
+                "Run disposable Odoo clean-install and clone-upgrade gates only when preparing an exact clean promotion candidate. Optional customer connectors and providers require their own signed activation evidence.",
+                "",
+                "## Remaining release holds",
+                "",
+                *release_holds,
+            ]
+        )
+        + "\n"
+    )
 
 
 def render_outputs(state: dict[str, Any]) -> dict[str, str]:

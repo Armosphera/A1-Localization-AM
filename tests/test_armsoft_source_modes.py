@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import datetime as dt
 import hashlib
 import json
 import sys
@@ -16,10 +17,13 @@ from a1_armsoft_mirror.source_modes import (  # noqa: E402
     DATABASE_MIRROR,
     ONLINE_API,
     SOURCE_SELECTION_ENV,
+    require_admitted_source_selection,
     require_mirror_worker_selection,
     resolve_source_selection,
     source_mode_status,
+    source_selection_binding,
 )
+from armsoft_profile_admission_support import write_admitted_selection  # noqa: E402
 
 from scripts.validate_armsoft_source_modes import REGISTRY, validate  # noqa: E402
 
@@ -81,6 +85,24 @@ def test_armsoft_source_mode_gate_rejects_write_or_silent_failover(tmp_path):
     assert "Armsoft source-mode selection control drifted: automatic_mode_switch" in problems
 
 
+def test_armsoft_source_mode_gate_rejects_profile_admission_bypass(tmp_path):
+    registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    registry["selection_policy"]["exact_profile_admission_required_for_new_profiles"] = False
+    registry["global_invariants"]["profile_admission_enables_production"] = True
+    registry["profile_admission"]["production_enabled"] = True
+    candidate = tmp_path / "source-modes.json"
+    candidate.write_text(json.dumps(registry), encoding="utf-8")
+
+    problems = validate(candidate)
+
+    assert (
+        "Armsoft source-mode selection control drifted: "
+        "exact_profile_admission_required_for_new_profiles"
+    ) in problems
+    assert "Armsoft source-mode invariant must remain disabled: profile_admission_enables_production" in problems
+    assert "Armsoft profile admission governance drifted: production_enabled" in problems
+
+
 def test_accountant7_deprecation_and_accountant9_user_binding_are_explicit():
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
     adapters = registry["modes"]["online_api"]["adapters"]
@@ -126,6 +148,49 @@ def test_explicit_database_selection_is_hash_bound_and_secret_free(tmp_path):
     assert selection.credential_reference == "A1_ARMSOFT_ODBC_SECRET"
     assert "password" not in selection.__dict__
     assert "api_key" not in selection.__dict__
+
+
+def test_legacy_v1_selection_cannot_cross_a_signed_activation_boundary(tmp_path):
+    profile_path = _write_owner_file(tmp_path / "profile.json", b'{"synthetic":true}\n')
+    selection_path = _write_selection(tmp_path / "selection.json", _selection_payload(profile_path))
+    selection = resolve_source_selection(
+        {SOURCE_SELECTION_ENV: str(selection_path)},
+        profile_id="synthetic-profile",
+        adapter_profile_path=profile_path,
+    )
+
+    with pytest.raises(ContractError, match="explicit admission-bound"):
+        require_admitted_source_selection(selection)
+
+
+def test_v2_selection_binds_exact_profile_admission_without_credentials(tmp_path):
+    profile_path = _write_owner_file(tmp_path / "profile.json", b'{"synthetic":true}\n')
+    selection_path, _request_path, _receipt_path = write_admitted_selection(
+        tmp_path,
+        profile_path=profile_path,
+        profile_id="synthetic-profile",
+        profile_generation=1,
+        mode=DATABASE_MIRROR,
+        source_product="Armenian Software Accountant",
+        source_edition="Accountant 7 synthetic",
+        source_version="7.3.33",
+        source_build="R18 SYNTHETIC",
+        evaluated_at=dt.datetime(2026, 7, 22, 7, 59, tzinfo=dt.timezone.utc),
+        selected_at=dt.datetime(2026, 7, 22, 8, 0, tzinfo=dt.timezone.utc),
+        source_release_date=None,
+        source_support_status="legacy_customer_exception",
+    )
+    selection = resolve_source_selection(
+        {SOURCE_SELECTION_ENV: str(selection_path)},
+        profile_id="synthetic-profile",
+        adapter_profile_path=profile_path,
+    )
+
+    require_admitted_source_selection(selection)
+    binding = source_selection_binding(selection)
+    assert binding["schema_version"] == 2
+    assert binding["selection_sha256"] == hashlib.sha256(selection_path.read_bytes()).hexdigest()
+    assert all("password" not in key and "api_key" not in key for key in binding)
 
 
 @pytest.mark.parametrize(
@@ -220,6 +285,10 @@ def test_source_mode_status_exposes_reasons_without_claiming_production_readines
     assert status["automatic_mode_switch"] is False
     assert status["mode_change_requires_new_profile"] is True
     assert status["mode_change_requires_full_reconciliation"] is True
+    assert status["profile_admission_required_for_new_profiles"] is True
+    assert status["rolling_recent_version_window_years"] == 2
+    assert status["legacy_online_and_hybrid_admission"] is False
+    assert status["profile_admission_enables_production"] is False
     assert {mode for mode, item in modes.items() if item["mirror_worker_supported"]} == {
         DATABASE_MIRROR
     }

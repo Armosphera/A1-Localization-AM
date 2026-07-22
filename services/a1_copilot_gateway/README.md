@@ -40,21 +40,33 @@ A1_LEGAL_RAG_DB=/var/lib/a1-suite/legal/legal.sqlite3
 A1_LEGAL_RAG_MODE=production
 A1_LEGAL_RAG_EXPECTED_CORPUS_SHA256=<exact signed corpus SHA-256>
 A1_LEGAL_RAG_EXPECTED_INDEX_SHA256=<exact deployed SQLite SHA-256>
-A1_LEGAL_RAG_PRODUCTION_APPROVED=true
+A1_COPILOT_ACTIVATION_RECEIPT=/secure/a1/copilot/activation-receipt.json
+A1_COPILOT_ACTIVATION_PUBLIC_KEY=/secure/a1/copilot/activation-public.pem
+A1_COPILOT_CUSTOMER_PROFILE_ID=<exact customer profile ID>
+A1_COPILOT_CUSTOMER_POLICY=/secure/a1/copilot/customer-policy.json
+A1_COPILOT_RELEASE_TUPLE=/secure/a1/release/a1-suite-release-tuple.json
+A1_COPILOT_RELEASE_PUBLIC_KEY=/secure/a1/release/a1-suite-release-public.pem
+A1_LEGAL_RAG_CORPUS_MANIFEST=/secure/a1/legal/manifest.json
+A1_LEGAL_RAG_SOURCE_POLICY=/secure/a1/legal/source-policy.json
+A1_LEGAL_RAG_PRODUCTION_EVALUATION=/secure/a1/copilot/production-evaluation.json
 A1_LEGAL_RAG_SEMANTIC_INDEX=/var/lib/a1-suite/legal/legal-ate2.sqlite3
 A1_LEGAL_RAG_SEMANTIC_MODE=production
 A1_LEGAL_RAG_SEMANTIC_EXPECTED_INDEX_SHA256=<exact semantic index SHA-256>
 A1_LEGAL_RAG_ATE2_MODEL_DIR=/opt/a1-suite/models/armenian-text-embeddings-2-large
 A1_LEGAL_RAG_ATE2_MODEL_LOCK=/opt/a1-suite/locks/ate2_legal_semantic_lock_v1.json
 A1_LEGAL_RAG_ATE2_EXPECTED_LOCK_SHA256=<exact tracked lock SHA-256>
-A1_LEGAL_RAG_SEMANTIC_PRODUCTION_APPROVED=true
+A1_LEGAL_RAG_ATE2_NATIVE_RUNTIME_EVIDENCE=/secure/a1/copilot/ate2-native-runtime.json
+A1_LEGAL_RAG_ATE2_NATIVE_PLATFORM=linux/amd64
 ```
 
 Setting only `A1_LEGAL_RAG_DB` is deliberately insufficient. Evaluation mode
 requires exact corpus and deployed-index hashes and remains Odoo-local. Production mode also
-requires an index whose embedded manifest is `production_approved`, plus the
-explicit release activation flag. A copied, stale, synthetic, or hash-drifted
-SQLite file is reported unavailable and cannot answer.
+requires an index whose embedded manifest is `production_approved`, plus a
+short-lived Ed25519 activation receipt bound to the customer identity, exact
+signed release, corpus, provider, production evaluation, and nine distinct
+evidence gates. Direct approval booleans are rejected. A copied, stale,
+synthetic, or hash-drifted SQLite file is reported unavailable and cannot
+answer. See `docs/runbooks/copilot_production_activation.md`.
 
 ATE-2 semantic retrieval is optional and never silently substituted. When its
 index is configured, the exact local model snapshot, lock, corpus-bound vector
@@ -100,6 +112,7 @@ to its systemd-managed runtime and state directories. Legal RAG and Armsoft
 remain optional local read-only providers. Telegram and WhatsApp stay disabled
 until their independent customer gates pass.
 
-The generic native-Linux matrix is value-free and model-off. Passing it proves
+The systemd unit runs the signed activation preflight before every start. The
+generic native-Linux matrix is value-free and model-off. Passing it proves
 launcher compatibility on both supported architectures, not corpus quality,
 provider approval, H2 completion, or production authorization.

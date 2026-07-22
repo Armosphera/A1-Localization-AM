@@ -8,13 +8,16 @@ Type=simple
 User=a1-copilot
 Group=a1-suite
 UMask=0027
+WorkingDirectory=/opt/a1-suite/current
 RuntimeDirectory=a1-suite-copilot
 RuntimeDirectoryMode=0750
 StateDirectory=a1-suite-copilot
 StateDirectoryMode=0750
 Environment=A1_COPILOT_GATEWAY_SOCKET=/run/a1-suite-copilot/copilot.sock
 Environment=A1_COPILOT_AUDIT_LOG=/var/lib/a1-suite-copilot/audit.jsonl
+Environment=PYTHONPATH=/opt/a1-suite/current:/opt/a1-suite/current/services/a1_copilot_gateway
 EnvironmentFile=/etc/a1-suite/copilot-gateway.env
+ExecStartPre=/usr/bin/python3 scripts/copilot_activation.py validate-env --distribution-root /opt/a1-suite/current --extracted-source
 ExecStart=/opt/a1-suite/copilot/bin/a1-copilot-gateway
 Restart=on-failure
 RestartSec=5s

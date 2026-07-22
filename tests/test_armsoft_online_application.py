@@ -26,6 +26,7 @@ from a1_armsoft_mirror import (  # noqa: E402
     OnlineMirrorMappingContract,
     VerifiedApiInboxStager,
     generate_online_inbox_keypair,
+    load_hybrid_application_evidence,
 )
 
 API_KEY = "synthetic-api-key-that-is-not-real"
@@ -424,3 +425,41 @@ def test_staging_evidence_is_append_only_and_diagnostics_are_bounded(tmp_path):
     assert diagnostics["truncated"] is True
     with pytest.raises(ContractError, match="outside the bounded contract"):
         repository.unmapped_records(profile.profile_id, limit=501)
+
+
+def test_hybrid_candidate_evidence_aggregates_every_transaction_linkage_issue(tmp_path):
+    online, stager, inbox, private_key, public_key, repository = _runtime(tmp_path)
+    profile = _profile(online, "transactions")
+    receipt = _acquire_and_publish(
+        online,
+        inbox,
+        private_key,
+        profile,
+        dataset="transactions",
+        row=_transaction(),
+        bundle_id="hybrid-transaction",
+    )
+    cycle = repository.stage_inbox_cycle(
+        stager=stager,
+        inbox=inbox,
+        bundle_ids={"transactions": receipt.bundle_id},
+        public_key_path=public_key,
+        profile=profile,
+        through_date="2026-07-21",
+    )
+
+    evidence = load_hybrid_application_evidence(
+        repository,
+        profile_id=profile.profile_id,
+        cycle_id=cycle.cycle_id,
+    )
+
+    assert evidence.state == "quarantined"
+    assert evidence.issue_count == 3
+    assert {(item["dataset"], item["rule_code"], item["field"], item["count"]) for item in evidence.issue_groups} == {
+        ("transactions", "ONLINE_EXACT_LINKAGE_MISSING", "fBASE", 1),
+        ("transactions", "ONLINE_EXACT_LINKAGE_MISSING", "fDBCR", 1),
+        ("transactions", "ONLINE_EXACT_LINKAGE_MISSING", "fTRANS", 1),
+    }
+    transaction = next(item for item in evidence.datasets if item["dataset"] == "transactions")
+    assert transaction["api_bundle_content_sha256"] is not None

@@ -21,6 +21,7 @@
 - `docs/oca_parity_matrix.md`: detailed OCA and custom-module decisions.
 - `docs/odoo_apps_marketplace_admission.md`: popular free-app discovery and fail-closed admission decisions.
 - `i18n/coverage.json`: exact installed-graph translation evidence.
+- `data/evidence/product_languages/product_language_baseline_v1.json`: exact Armenian/English/Russian baseline evidence.
 
 ## Verification order
 
@@ -29,6 +30,7 @@ python3 scripts/generate_current_completion_audit.py --check
 python3 scripts/validate_product_identity.py --root .
 python3 scripts/validate_marketplace_admission.py
 python3 scripts/exact_translation_graph.py validate --root . --allow-incomplete
+python3 scripts/product_language_baseline.py validate
 python3 scripts/apply_translation_h2_receipt.py check
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q tests/test_arlis_coa_full_candidate.py tests/test_arlis_coa_h3_packet.py tests/test_arlis_coa_h3_review_workbook.py tests/test_coa_upgrade_migration.py tests/test_promote_arlis_coa.py
 python3 scripts/validate_copilot_linux.py
@@ -50,8 +52,8 @@ Run disposable Odoo clean-install and clone-upgrade gates only when preparing an
 - Customer-bound native Linux/ODBC evidence and a signed tuple for the Armsoft mirror; the generic value-free Armsoft matrix already passes both supported architectures.
 - Voice STT consented Armenian business-language quality certification and a signed deployment tuple; both supported Linux architectures currently pass only the non-promoting model-load candidate gate.
 - Natural Eastern Armenian TTS now has an exact no-fallback runtime candidate that passes model-load synthesis on Linux amd64 and arm64 plus a 12-case business listening packet, but no production default; training-data/commercial rights, completed native listening, finance-number pronunciation, real streaming first-audio latency, provider/customer activation, and a signed successor tuple remain mandatory.
-- Armsoft online API/hybrid journal-line projection, complete reconciliation, scheduler activation, and per-customer certification.
-- Ameriabank agreement/sandbox, network-enabled launcher, secret-store, customer reconciliation, and provider-tuple controls; the generic provider-off Linux matrix already passes both architectures.
-- Telegram bot registration, private token custody, sender registry, privacy/retention review, sidecar certification, and per-customer activation evidence.
+- Armsoft online API/hybrid customer policy and route evidence, complete dual-source reconciliation, signed production activation, production cursor, scheduler activation, and per-customer certification.
+- Ameriabank agreement/sandbox, customer-native execution of the packaged deny-by-default network runner on amd64/arm64, secret-store, customer reconciliation, and provider-tuple controls; the generic provider-off Linux matrix and explicit sandbox runner implementation already pass.
+- Telegram exact bot registration, sender/privacy review, customer-native Linux, bounded egress, sidecar and secret-store certification, rollback, and optional model/voice evidence; the signed certifier and systemd preflight are implemented, but no customer receipt or provider activation exists.
 - WhatsApp Business registration, sender/privacy review, customer-site Linux and egress evidence, exact component release tuple, private credentials, and customer-bound Ed25519 production activation; the generic model-off Linux matrix already passes both architectures.
-- Community copilot commercial corpus rights, reviewed production corpus, native amd64 model-load/latency evidence, expert benchmark/corpus review, customer policy, and signed provider tuple; the exact ATE-2 snapshot, native arm64 and emulated amd64 candidate runs, retrieval-only implementation, frozen 51-case Armenian accounting/tax development benchmark, dated terms/robots evidence, protected acquisition contract, immutable corpus contract, and generic model-off Linux matrix already pass.
+- Community copilot commercial corpus rights, reviewed production corpus, native customer-site evidence, expert review, a >=100-case production evaluation, exact customer policy, provider tuple, and scoped owner activation. The fail-closed Ed25519 certifier and systemd preflight are implemented but no production receipt exists; the exact ATE-2 snapshot, candidate Linux runs, retrieval-only implementation, 51-case development benchmark, protected acquisition contract, immutable corpus contract, and generic model-off Linux matrix already pass.

@@ -1,0 +1,214 @@
+# Russian translation catalog for the exact A1 Suite installed graph.
+# Module: a1_suite_accounting_lockdown
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"PO-Revision-Date: 2026-07-22 00:00+0000\n"
+"Last-Translator: A1 Suite local translation pipeline\n"
+"Language-Team: A1 Suite Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-A1-Module: a1_suite_accounting_lockdown\n"
+"X-A1-Source-POT-SHA256: ff693ba2b0140a9f264dc53ffb84937979bb2a7c5ab410a71c4c4f82fd1c28d9\n"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model,name:a1_suite_accounting_lockdown.model_a1_lockdown_audit
+msgid "A1 Suite Blocked Accounting Attempt"
+msgstr "Попытка изменения бухгалтерских данных заблокирована в A1 Suite"
+
+#. module: a1_suite_accounting_lockdown
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_accounting_lockdown/models/mixins.py:0
+msgid "A1 Suite uses external finance only. Odoo accounting mutations are blocked; correct the source system and import a reversal or replacement."
+msgstr "A1 Suite использует только внешние финансовые данные. Изменения учётных записей Odoo заблокированы; исправьте исходную систему и импортируйте оборотную проводку или замену."
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__attempt_size
+msgid "Attempt Size"
+msgstr "Размер попытки"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.actions.act_window,name:a1_suite_accounting_lockdown.action_a1_lockdown_audit
+msgid "Blocked Accounting Attempts"
+msgstr "Заблокированные попытки изменения бухгалтерских данных"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__operation
+msgid "Blocked Operation"
+msgstr "Заблокированная операция"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__company_id
+msgid "Company"
+msgstr "Компания"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__company_name
+msgid "Company Name"
+msgstr "Название компании"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__company_ref_id
+msgid "Company Reference ID"
+msgstr "Идентификатор ссылки компании"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__create_uid
+msgid "Created by"
+msgstr "Создано"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__create_date
+msgid "Created on"
+msgstr "Дата создания"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: exact-russian-reference:77c99207774e3f4fcd6afa2f79b06bddd030a6e708169065eb206f003f30cfd4
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_suite_accounting_lockdown.view_a1_lockdown_audit_search
+msgid "Day"
+msgstr "День"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_suite_accounting_lockdown.view_a1_lockdown_audit_search
+msgid "HTTP Requests"
+msgstr "HTTP-запросы"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__id
+msgid "ID"
+msgstr "ID"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__write_uid
+msgid "Last Updated by"
+msgstr "Обновлено кем"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__write_date
+msgid "Last Updated on"
+msgstr "Обновлено когда"
+
+#. module: a1_suite_accounting_lockdown
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_accounting_lockdown/models/audit.py:0
+msgid "Lockdown audit records are append-only."
+msgstr "Аудиторские записи блокировки имеют режим только для добавления."
+
+#. module: a1_suite_accounting_lockdown
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_accounting_lockdown/models/audit.py:0
+msgid "Lockdown audit records are immutable."
+msgstr "Аудиторские записи блокировки неизменяемы."
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: exact-russian-reference:71fdcfc6c78736214bfb65ab54c4220c9f4efed486b12f9774410b5b4b7922d2
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__model_name model_terms:ir.ui.view,arch_db:a1_suite_accounting_lockdown.view_a1_lockdown_audit_search
+msgid "Model"
+msgstr "Модель"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: exact-russian-reference:8a23bb2478f419fdd6e322ee83e79a6436bf1cc1ca7783ca48b9f6266884972c
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__occurred_at
+msgid "Occurred At"
+msgstr "Дата события"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_suite_accounting_lockdown.view_a1_lockdown_audit_search
+msgid "Operation"
+msgstr "Операция"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: exact-russian-reference:2a17941bb2d893b4d1d5ecdb1711f652db019b20882a410b76eca9412a35dbec
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__outcome
+msgid "Outcome"
+msgstr "Результат"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__record_ids
+msgid "Record IDs"
+msgstr "Идентификаторы записей"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__request_path
+msgid "Request Path"
+msgstr "Путь запроса"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: exact-russian-reference:350b4a76bf2eda4680ea6282a14c668d31bce82c40ac2d42b1c221d1a2f6e66e
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__source
+msgid "Source"
+msgstr "Источник"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: exact-russian-reference:795f3657e5a0b517bdee9b00f21b3944ab2d99928de0cb06a64a69497bfb1720
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__user_id model_terms:ir.ui.view,arch_db:a1_suite_accounting_lockdown.view_a1_lockdown_audit_search
+msgid "User"
+msgstr "Пользователь"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: exact-russian-reference:e9ccbc2325b23bc060fd2618394d316f4cad86c8283c6182c0509b240d592f33
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__user_login model_terms:ir.ui.view,arch_db:a1_suite_accounting_lockdown.view_a1_lockdown_audit_search
+msgid "User Login"
+msgstr "Логин пользователя"
+
+#. module: a1_suite_accounting_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__user_ref_id
+msgid "User Reference ID"
+msgstr "Идентификатор пользователя"

@@ -8,7 +8,7 @@ release_boundary:
 
 gateway:
   name: a1_copilot_gateway
-  version: 0.3.0
+  version: 0.4.0
   transport: unix_domain_socket_only
   network_listener_present: false
   model_required: false
@@ -123,9 +123,9 @@ acquisition_contract:
 linux_certification:
   status: pass_model_off_native_linux_matrix
   lock: packaging/copilot_linux_cert/lock.json
-  lock_sha256: 818f3aa124d93fb6a07e5de433241a25a37387a1543b84cefdbf0cb41c590c5a
-  service_tree_sha256: 922859a86df46a3e362361615031d09c986e3f5b0c2993a7ec1d90cb67b4356f
-  matrix_receipt_sha256: 442350942d45222af6d9478b8b78ce27d492230d068704601c182c6a0c30593b
+  lock_sha256: 25add5111501a7b7a8c58f38cf89236e2fc4812c57fae8d5a2912f35c8b637bd
+  service_tree_sha256: e9ba23656d80a9d530c24bf765d2632e54e38f4f52937d62d046bda78cb7d310
+  matrix_receipt_sha256: a037f273afe28fe4519f8d439baf100a5c97f208350fd93a109dacbe067886ba
   platforms: [linux/amd64, linux/arm64]
   generic_value_free_evidence_present: true
   network_operation_attempted: false
@@ -144,13 +144,33 @@ deployment:
   ip_networking: denied
   unix_socket_only: true
 
+activation_certifier:
+  schema_version: 1
+  status: implemented_fail_closed_no_production_receipt
+  script: scripts/copilot_activation.py
+  signature_algorithm: Ed25519
+  receipt_max_validity_days: 31
+  evidence_max_validity_days: 366
+  required_evidence_gates: [armenian_h2, commercial_corpus_rights, customer_policy, expert_review, legal_answer_evaluation, native_linux_site, owner_activation, production_corpus_review, provider_tuple]
+  customer_identity_exact: true
+  release_tuple_exact: true
+  production_corpus_exact: true
+  provider_runtime_exact: true
+  direct_boolean_approval_allowed: false
+  signed_production_receipt_present: false
+  production_enabled: false
+
 activation_gates:
   armenian_h2: required
+  commercial_corpus_rights: required
   production_corpus_review: required
   legal_answer_evaluation: required
+  expert_accounting_tax_review: required
+  native_linux_customer_site: required
+  owner_activation: required
   exact_ate2_model_snapshot_and_semantic_index: required_for_semantic_mode
   ate2_native_linux_runtime_certification: required_for_semantic_mode
-  full_armenian_accounting_tax_production_evaluation: required_for_semantic_mode
+  full_armenian_accounting_tax_production_evaluation: required
   provider_tuple_signature: required
   customer_identity_and_retention_policy: required
   telegram_registration: optional_separate_gate

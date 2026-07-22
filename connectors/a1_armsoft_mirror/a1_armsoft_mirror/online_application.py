@@ -985,6 +985,68 @@ class OnlineApplicationRepository:
                 "integrity_verified": True,
             }
 
+    def hybrid_candidate_evidence(self, profile_id: str, *, cycle_id: str) -> dict[str, Any]:
+        """Return integrity-checked hashes and issue aggregates for hybrid certification."""
+
+        normalized_profile = _safe_text(profile_id, field="profile_id", pattern=SAFE_CYCLE_ID_RE)
+        normalized_cycle = _safe_text(cycle_id, field="cycle_id", pattern=SAFE_CYCLE_ID_RE)
+        with self._lock, self._connect() as connection:
+            row = self._verified_cycle_row(
+                connection,
+                cycle_id=normalized_cycle,
+                profile_id=normalized_profile,
+            )
+            if row is None:
+                raise ContractError("Armsoft online application cycle does not exist")
+            datasets = self._payloads(
+                connection,
+                table="online_cycle_datasets",
+                cycle_id=normalized_cycle,
+                order_by="dataset",
+            )
+            issues = self._payloads(
+                connection,
+                table="online_staging_issues",
+                cycle_id=normalized_cycle,
+                order_by="dataset, source_position, fingerprint",
+            )
+        groups: dict[tuple[str, str, str | None], int] = {}
+        for issue in issues:
+            key = (issue["dataset"], issue["rule_code"], issue["field"])
+            groups[key] = groups.get(key, 0) + 1
+        return {
+            "cycle_id": normalized_cycle,
+            "profile_id": normalized_profile,
+            "profile_sha256": str(row["profile_sha256"]),
+            "source_company_code": str(row["source_company_code"]),
+            "through_date": str(row["through_date"]),
+            "cycle_content_sha256": str(row["cycle_content_sha256"]),
+            "source_set_sha256": str(row["source_set_sha256"]),
+            "state": str(row["state"]),
+            "reference_controls_passed": bool(row["reference_controls_passed"]),
+            "issue_count": int(row["issue_count"]),
+            "issues_sha256": str(row["issues_sha256"]),
+            "issue_groups": [
+                {
+                    "count": count,
+                    "dataset": dataset,
+                    "field": field,
+                    "rule_code": rule_code,
+                }
+                for (dataset, rule_code, field), count in sorted(
+                    groups.items(), key=lambda item: (item[0][0], item[0][1], item[0][2] or "")
+                )
+            ],
+            "datasets": datasets,
+            "online_contract_sha256": str(row["online_contract_sha256"]),
+            "mapping_contract_sha256": str(row["mapping_contract_sha256"]),
+            "sql_mirror_contract_sha256": str(row["sql_mirror_contract_sha256"]),
+            "financial_reconciliation_eligible": False,
+            "publication_eligible": False,
+            "production_cursor_advanced": False,
+            "integrity_verified": True,
+        }
+
     def unmapped_records(
         self,
         profile_id: str,

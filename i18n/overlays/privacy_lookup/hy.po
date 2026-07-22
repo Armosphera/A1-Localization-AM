@@ -41,11 +41,11 @@ msgstr "Պահպանման ընտրություն"
 
 #. module: privacy_lookup
 #. odoo-python
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/privacy_lookup/wizard/privacy_lookup_wizard.py:0 model_terms:ir.ui.view,arch_db:privacy_lookup.privacy_lookup_wizard_line_view_search
 msgid "Archived"
-msgstr "Պահպանված"
+msgstr "Արխիվացված"
 
 #. module: privacy_lookup
 #. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft

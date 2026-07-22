@@ -28,7 +28,7 @@ from .source import SqlSourceProfile
 COMPONENT_TUPLE = MappingProxyType(
     {
         "addon": "a1_suite_armsoft_trace:19.0.0.1.0",
-        "connector": "a1_armsoft_mirror:0.6.0",
+        "connector": "a1_armsoft_mirror:0.11.0",
         "service": "a1_armsoft_mcp:0.1.0",
     }
 )
@@ -80,6 +80,8 @@ RUNTIME_FILES = (
     "packaging/systemd/a1-suite-armsoft-online-application-worker.timer",
     "packaging/systemd/a1-suite-armsoft-online-profile.example.json",
     "packaging/systemd/a1-suite-armsoft-online-document-profile.example.json",
+    "packaging/systemd/a1-suite-armsoft-hybrid-route-authority.example.json",
+    "packaging/systemd/a1-suite-armsoft-hybrid-trace-policy.example.json",
     "packaging/systemd/a1-suite-armsoft-online-schedule.example.json",
     "packaging/systemd/a1-suite-armsoft-online-source-selection.example.json",
     "packaging/systemd/a1-suite-armsoft-online-worker.service",
@@ -92,6 +94,8 @@ RUNTIME_FILES = (
     "scripts/armsoft_gate_evidence.py",
     "scripts/armsoft_release_tuple.py",
     "scripts/armsoft_online_activation.py",
+    "scripts/armsoft_hybrid_route_authority.py",
+    "scripts/armsoft_hybrid_trace_policy.py",
     "scripts/armsoft_sql_principal.py",
     "scripts/armsoft_sync_activation.py",
     "scripts/build_armsoft_trace_h2_packet.py",
@@ -175,9 +179,7 @@ def _safe_runtime_files(root: Path) -> list[Path]:
             raise ContractError(f"Armsoft release runtime file is missing or symbolic: {relative}")
         paths.append(candidate)
     filtered = {
-        path
-        for path in paths
-        if "__pycache__" not in path.parts and path.suffix != ".pyc" and path.name != ".DS_Store"
+        path for path in paths if "__pycache__" not in path.parts and path.suffix != ".pyc" and path.name != ".DS_Store"
     }
     return sorted(filtered, key=lambda path: path.relative_to(base).as_posix())
 
@@ -397,7 +399,11 @@ def validate_release_body(
     ):
         if not isinstance(body[field], str) or not SHA256_RE.fullmatch(body[field]):
             raise ContractError("Armsoft release tuple contains an invalid digest")
-    if isinstance(body["distribution_file_count"], bool) or not isinstance(body["distribution_file_count"], int) or body["distribution_file_count"] <= 0:
+    if (
+        isinstance(body["distribution_file_count"], bool)
+        or not isinstance(body["distribution_file_count"], int)
+        or body["distribution_file_count"] <= 0
+    ):
         raise ContractError("Armsoft release tuple file count is invalid")
     issued = _canonical_timestamp(body["issued_at"], field="issued_at")
     expires = _canonical_timestamp(body["expires_at"], field="expires_at")

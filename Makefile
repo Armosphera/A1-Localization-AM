@@ -4,7 +4,7 @@ ROOT := $(CURDIR)
 VOICE_STT_CERT_THREADS ?= 4
 VOICE_STT_CERT_TIMEOUT_SECONDS ?= 300
 
-.PHONY: help test smoke pytest secrets product-identity control e2e policy completion-audit completion-audit-check successor-tuple-validate promotion-attestation-validate release-report codex-plan package distribution-bundle distribution-validate distribution-preflight clean coa-h3-review-check coa-h3-review translation-graph translation-graph-status translation-h2-check translation-h2-build translation-h2-review-check translation-h2-review translation-model-verify translation-runtime-certify translation-runtime-evidence-validate translation-report-exact oca-fetch oca-check oca-validate marketplace-admission-validate oca-test-docker oca-optional-test-docker oca-sign-review-docker odoo-source-fetch odoo-source-check odoo-source-validate odoo-static odoo-install-plan odoo-install-docker odoo-optional-docker odoo-upgrade-docker odoo-optional-upgrade-docker odoo-restore-rollback-docker a1-linux-release-lock a1-linux-release-validate a1-linux-site-certify a1-linux-site-receipt-validate a1-linux-production-certify a1-linux-production-receipt-validate odoo-runtime-dry-run odoo-runtime-uat runtime-evidence-sample rc1-report rc1-validate rc1-checksums armsoft-mirror-test armsoft-mirror-validate armsoft-source-modes-validate armsoft-online-api-validate armsoft-principal-validate armsoft-h2-validate armsoft-linux-validate armsoft-linux-certify bank-api-onboarding-test bank-provider-activation-validate bank-linux-validate bank-linux-certify voice-stt-validate voice-stt-test voice-stt-runtime-certify voice-stt-runtime-receipt-validate voice-stt-benchmark-validate voice-stt-benchmark-test voice-tts-validate voice-tts-test voice-tts-linux-certify voice-receptionist-validate voice-receptionist-test voice-receptionist-linux-validate voice-receptionist-linux-certify copilot-source-validate copilot-domain-contract-validate copilot-semantic-validate copilot-semantic-linux-validate copilot-semantic-linux-certify copilot-test whatsapp-linux-validate whatsapp-linux-certify whatsapp-component-inspect whatsapp-component-test whatsapp-component-candidate whatsapp-component-release whatsapp-component-validate whatsapp-component-release-validate whatsapp-component-restore whatsapp-component-install-test whatsapp-component-initialize whatsapp-component-status whatsapp-component-install whatsapp-component-install-candidate whatsapp-component-rollback whatsapp-component-rollback-candidate
+.PHONY: help test smoke pytest secrets product-identity control e2e policy customer-readiness completion-audit completion-audit-check successor-tuple-validate promotion-attestation-validate release-report codex-plan package distribution-bundle distribution-validate distribution-preflight clean coa-h3-review-check coa-h3-review translation-graph translation-graph-status translation-linguistic-check translation-h2-check translation-h2-build translation-h2-review-check translation-h2-review translation-model-verify translation-runtime-certify translation-runtime-evidence-validate translation-report-exact oca-fetch oca-check oca-validate marketplace-admission-validate oca-test-docker oca-optional-test-docker oca-sign-review-docker odoo-source-fetch odoo-source-check odoo-source-validate odoo-static odoo-install-plan odoo-install-docker odoo-optional-docker odoo-upgrade-docker odoo-optional-upgrade-docker odoo-restore-rollback-docker a1-linux-release-lock a1-linux-release-validate a1-linux-site-certify a1-linux-site-receipt-validate a1-linux-production-certify a1-linux-production-receipt-validate odoo-runtime-dry-run odoo-runtime-uat runtime-evidence-sample rc1-report rc1-validate rc1-checksums armsoft-mirror-test armsoft-mirror-validate armsoft-source-modes-validate armsoft-online-api-validate armsoft-principal-validate armsoft-h2-validate armsoft-linux-validate armsoft-linux-certify bank-api-onboarding-test bank-provider-activation-validate bank-linux-validate bank-linux-certify voice-stt-validate voice-stt-test voice-stt-runtime-certify voice-stt-runtime-receipt-validate voice-stt-benchmark-validate voice-stt-benchmark-test voice-tts-validate voice-tts-test voice-tts-linux-certify voice-receptionist-validate voice-receptionist-test voice-receptionist-linux-validate voice-receptionist-linux-certify copilot-source-validate copilot-domain-contract-validate copilot-semantic-validate copilot-semantic-linux-validate copilot-semantic-linux-certify copilot-semantic-linux-evidence-validate copilot-activation-test copilot-test copilot-linux-lock copilot-linux-validate telegram-activation-test telegram-bridge-validate whatsapp-linux-validate whatsapp-linux-certify whatsapp-component-inspect whatsapp-component-test whatsapp-component-candidate whatsapp-component-release whatsapp-component-validate whatsapp-component-release-validate whatsapp-component-restore whatsapp-component-install-test whatsapp-component-initialize whatsapp-component-status whatsapp-component-install whatsapp-component-install-candidate whatsapp-component-rollback whatsapp-component-rollback-candidate
 
 help:
 	@echo "A1 Suite, built on Odoo Community 19 developer commands"
@@ -15,6 +15,7 @@ help:
 	@echo "  make product-identity Validate approved public attribution and historical exceptions"
 	@echo "  make control       Validate governance/control pack"
 	@echo "  make policy        Validate MCP/Odoo tool policy"
+	@echo "  make customer-readiness Run all bounded engineering readiness checks"
 	@echo "  make completion-audit Regenerate current completion, parity, gate, and handoff surfaces"
 	@echo "  make completion-audit-check Verify generated completion surfaces are current"
 	@echo "  make successor-tuple-validate Verify the local signed successor-candidate tuple"
@@ -32,6 +33,7 @@ help:
 	@echo "  make odoo-source-validate Validate the complete image-to-source provenance chain"
 	@echo "  make translation-graph Export and strictly validate the exact installed Armenian graph"
 	@echo "  make translation-graph-status Validate existing exact-graph artifacts without Docker"
+	@echo "  make translation-linguistic-check Validate deterministic Armenian linguistic QA evidence"
 	@echo "  make translation-h2-check Reproduce the exact human-review packet metadata"
 	@echo "  make translation-h2-build Write the owner-local Armenian H2 review workbook"
 	@echo "  make translation-h2-review-check Validate the loopback-only reviewer contract"
@@ -94,7 +96,12 @@ help:
 	@echo "  make copilot-semantic-validate Validate the exact ATE-2 retrieval-only candidate"
 	@echo "  make copilot-semantic-linux-validate Validate exact ATE-2 CPU locks and Linux harness"
 	@echo "  make copilot-semantic-linux-certify Run one exact-model platform (set ATE2_MODEL_DIR, ATE2_LINUX_EVIDENCE, ATE2_LINUX_PLATFORM)"
+	@echo "  make copilot-semantic-linux-evidence-validate Revalidate a native receipt (set ATE2_LINUX_EVIDENCE, ATE2_LINUX_PLATFORM)"
+	@echo "  make copilot-activation-test Validate signed customer/corpus/provider production activation"
 	@echo "  make copilot-test  Run the model-off copilot routing and security tests"
+	@echo "  make copilot-linux-lock Check the reproducible model-off Linux lock"
+	@echo "  make telegram-activation-test Validate signed Telegram activation and adversarial gates"
+	@echo "  make telegram-bridge-validate Validate the provider-disabled Telegram release boundary"
 	@echo "  make whatsapp-linux-validate Validate the pinned model-off WhatsApp Linux matrix"
 	@echo "  make whatsapp-linux-certify Build amd64/arm64 evidence (set WHATSAPP_LINUX_EVIDENCE)"
 	@echo "  make whatsapp-component-inspect Validate the independently updatable component source state"
@@ -131,6 +138,9 @@ control:
 
 policy:
 	$(PYTHON) scripts/validate_tool_policy.py data/governance/tool_policy_v0.7.json
+
+customer-readiness:
+	$(PYTHON) scripts/customer_readiness.py --engineering-only
 
 e2e:
 	$(PYTHON) scripts/e2e_mock_legacy_to_odoo_staging.py --out /tmp/a1_v07_e2e_report.json
@@ -204,6 +214,9 @@ translation-graph:
 
 translation-graph-status:
 	$(PYTHON) scripts/exact_translation_graph.py validate --root .
+
+translation-linguistic-check:
+	$(PYTHON) scripts/armenian_linguistic_qa.py check
 
 translation-h2-check:
 	$(PYTHON) scripts/translation_h2_carryforward.py check
@@ -359,6 +372,7 @@ rc1-checksums:
 
 armsoft-mirror-test:
 	PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 $(PYTHON) -m pytest -q \
+		tests/test_armsoft_profile_admission.py \
 		tests/test_armsoft_source_modes.py \
 		tests/test_armsoft_online_api.py \
 		tests/test_armsoft_online_inbox.py \
@@ -368,6 +382,8 @@ armsoft-mirror-test:
 		tests/test_armsoft_online_sync.py \
 		tests/test_armsoft_online_scheduler.py \
 		tests/test_armsoft_online_activation.py \
+		tests/test_armsoft_online_hybrid_reconciliation.py \
+		tests/test_armsoft_hybrid_trace_publication.py \
 		tests/test_armsoft_mirror.py \
 		tests/test_armsoft_activation.py \
 		tests/test_armsoft_source.py \
@@ -517,7 +533,7 @@ copilot-semantic-linux-validate: copilot-semantic-validate
 	$(PYTHON) scripts/build_ate2_linux_certification_lock.py --check
 	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_copilot_gateway \
 		$(PYTHON) -m pytest -q tests/test_ate2_semantic_retrieval.py tests/test_ate2_linux_certification.py \
-		tests/test_validate_ate2_semantic_retrieval.py
+		tests/test_validate_ate2_linux_evidence.py tests/test_validate_ate2_semantic_retrieval.py
 
 copilot-semantic-linux-certify:
 	@test -n "$(ATE2_MODEL_DIR)" || { echo "Set ATE2_MODEL_DIR to the exact materialized snapshot" >&2; exit 2; }
@@ -526,24 +542,46 @@ copilot-semantic-linux-certify:
 	PYTHONPATH=. $(PYTHON) scripts/run_ate2_linux_certification.py \
 		--model-dir "$(ATE2_MODEL_DIR)" --platform "$(ATE2_LINUX_PLATFORM)" --evidence "$(ATE2_LINUX_EVIDENCE)"
 
-copilot-test: copilot-source-validate copilot-domain-contract-validate copilot-semantic-linux-validate
-	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_copilot_gateway \
-		$(PYTHON) -m pytest -q tests/test_legal_rag_engine.py tests/test_ate2_semantic_retrieval.py tests/test_ate2_linux_certification.py tests/test_copilot_gateway.py
+copilot-semantic-linux-evidence-validate:
+	@test -n "$(ATE2_LINUX_EVIDENCE)" || { echo "Set ATE2_LINUX_EVIDENCE to an exact owner-controlled receipt" >&2; exit 2; }
+	@test -n "$(ATE2_LINUX_PLATFORM)" || { echo "Set ATE2_LINUX_PLATFORM to linux/amd64 or linux/arm64" >&2; exit 2; }
+	PYTHONPATH=. $(PYTHON) scripts/validate_ate2_linux_evidence.py "$(ATE2_LINUX_EVIDENCE)" \
+		--require-native-platform "$(ATE2_LINUX_PLATFORM)"
 
-copilot-linux-validate:
+copilot-activation-test:
+	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_copilot_gateway \
+		$(PYTHON) -m pytest -q tests/test_copilot_activation.py
+
+copilot-test: copilot-source-validate copilot-domain-contract-validate copilot-semantic-linux-validate copilot-activation-test
+	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_copilot_gateway \
+		$(PYTHON) -m pytest -q tests/test_legal_rag_engine.py tests/test_ate2_semantic_retrieval.py tests/test_ate2_linux_certification.py tests/test_validate_ate2_linux_evidence.py tests/test_copilot_gateway.py
+
+copilot-linux-lock:
+	PYTHONPATH=.:services/a1_copilot_gateway $(PYTHON) scripts/build_copilot_linux_certification_lock.py --check
+
+copilot-linux-validate: copilot-linux-lock
 	PYTHONPATH=.:services/a1_copilot_gateway $(PYTHON) scripts/validate_copilot_linux.py
 	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_copilot_gateway \
-		$(PYTHON) -m pytest -q tests/test_legal_rag_engine.py tests/test_ate2_semantic_retrieval.py tests/test_ate2_linux_certification.py tests/test_copilot_gateway.py tests/test_copilot_linux_certification.py
+		$(PYTHON) -m pytest -q tests/test_legal_rag_engine.py tests/test_ate2_semantic_retrieval.py tests/test_ate2_linux_certification.py tests/test_validate_ate2_linux_evidence.py tests/test_copilot_gateway.py tests/test_copilot_activation.py tests/test_copilot_linux_certification.py
 
 copilot-linux-certify:
 	@test -n "$(COPILOT_LINUX_EVIDENCE)" || { echo "Set COPILOT_LINUX_EVIDENCE to a new file in an owner-only directory" >&2; exit 2; }
 	PYTHONPATH=services/a1_copilot_gateway $(PYTHON) scripts/run_copilot_linux_certification.py \
 		--output "$(COPILOT_LINUX_EVIDENCE)"
 
+telegram-activation-test:
+	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_agent:services/a1_telegram_bridge \
+		$(PYTHON) -m pytest -q tests/test_telegram_activation.py
+
+telegram-bridge-validate:
+	PYTHONPATH=.:services/a1_agent:services/a1_telegram_bridge $(PYTHON) scripts/validate_telegram_bridge.py
+	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_agent:services/a1_telegram_bridge \
+		$(PYTHON) -m pytest -q tests/test_telegram_activation.py tests/test_telegram_bridge.py tests/test_telegram_bridge_validator.py
+
 whatsapp-linux-validate:
 	PYTHONPATH=.:services/a1_agent:services/a1_whatsapp_bridge $(PYTHON) scripts/validate_whatsapp_linux.py
 	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_agent:services/a1_whatsapp_bridge \
-		$(PYTHON) -m pytest -q tests/test_whatsapp_bridge.py tests/test_whatsapp_linux_certification.py
+		$(PYTHON) -m pytest -q tests/test_whatsapp_activation.py tests/test_whatsapp_bridge.py tests/test_whatsapp_linux_certification.py
 
 whatsapp-linux-certify:
 	@test -n "$(WHATSAPP_LINUX_EVIDENCE)" || { echo "Set WHATSAPP_LINUX_EVIDENCE to a new file in an owner-only directory" >&2; exit 2; }
@@ -555,7 +593,7 @@ whatsapp-component-inspect:
 
 whatsapp-component-test:
 	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_agent:services/a1_whatsapp_bridge \
-		$(PYTHON) -m pytest -q tests/test_component_release.py tests/test_component_install.py
+		$(PYTHON) -m pytest -q tests/test_component_release.py tests/test_component_install.py tests/test_whatsapp_activation.py
 
 whatsapp-component-candidate:
 	@test -n "$(WHATSAPP_COMPONENT_BUNDLE)" || { echo "Set WHATSAPP_COMPONENT_BUNDLE to a new ZIP path outside the repository" >&2; exit 2; }

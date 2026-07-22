@@ -222,10 +222,19 @@ supplier-balance, and source-trace tools. The sole write-like capability is an
 owner-confirmed, idempotent request that enqueues the existing read-only Armsoft
 synchronization; it never fetches inline or approves a publication.
 
+Production legal RAG cannot be enabled by an environment boolean. It requires
+a short-lived Ed25519 receipt bound to the exact customer identities, signed
+A1 release tuple, reviewed corpus and source policy, deployed indexes, provider
+route, production evaluation, and nine distinct evidence gates. The Linux unit
+revalidates the complete binding before every start. See
+`docs/runbooks/copilot_production_activation.md`.
+
 Odoo conversations and messages are company/user scoped and immutable after
 creation. Audit records contain request/result hashes, not prompt or result
-values. `services/a1_telegram_bridge` provides the implemented DM-only,
-long-poll, model-off Telegram edge and its optional local voice sidecars.
+values. `services/a1_telegram_bridge` provides the disabled-by-default DM-only,
+long-poll Telegram edge, optional local voice sidecars, and a short-lived
+customer/bot/release/evidence-bound Ed25519 production certifier with systemd
+preflight.
 `services/a1_whatsapp_bridge` provides a separate signed-webhook candidate with
 an immutable retention-bounded inbox, exact WABA/phone/sender identity, a
 separate model-off worker, Meta Graph API `v25.0` lock, and customer-bound
@@ -234,7 +243,8 @@ until each customer completes provider registration, sender mapping,
 retention/privacy review, local bridge identity, native-Linux certification,
 secret custody, and owner activation. Provider and bank credentials never
 belong in Odoo fields, chat, Git, fixtures, or audit logs. See
-`docs/runbooks/whatsapp_cloud_api_onboarding.md` for the WhatsApp boundary.
+`docs/runbooks/telegram_bridge_onboarding.md` and
+`docs/runbooks/whatsapp_cloud_api_onboarding.md` for the channel boundaries.
 
 `services/a1_agent` is the model-off multilingual edge used by approved local
 and messaging bridges. It maps Armenian, English, Russian, or Arabic requests

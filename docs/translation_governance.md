@@ -2,6 +2,12 @@
 
 Armenian localization is release-controlled product content. Use `hy_AM` for the Odoo locale and module-owned `i18n/hy.po` catalogs because the locale ISO code is `hy`.
 
+The product also requires English and Russian as the next two active languages.
+Their activation, ordering, A1-owned Russian completeness, and measured
+upstream fallback policy are defined in
+[`product_language_baseline.md`](product_language_baseline.md). This baseline
+does not weaken the Armenian exact-graph H2 or runtime gate.
+
 ## Candidate Order
 
 1. Reviewed Odoo Weblate translation for the exact Odoo 19 source term.

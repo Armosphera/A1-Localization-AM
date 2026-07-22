@@ -42,6 +42,11 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["translation_h2"]["total_approved_occurrences"] == 15523
     assert state["translation_h2"]["decision_count"] == 0
     assert state["translation_h2"]["occurrence_count"] == 0
+    assert state["armenian_linguistic_qa"]["status"] == "PASS_ARMENIAN_LINGUISTIC_POLICY"
+    assert state["armenian_linguistic_qa"]["modules"] == 134
+    assert state["armenian_linguistic_qa"]["forms"] == 32_332
+    assert state["armenian_linguistic_qa"]["severity_counts"] == {"advisory": 844}
+    assert state["armenian_linguistic_delta"]["repair_count"] == 118
     assert state["oca_tiers"] == {"default": 14, "held": 10, "optional": 21}
     assert state["marketplace"]["summary"] == {
         "admitted": 4,
@@ -73,17 +78,35 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["copilot"]["linux_certification"]["status"] == "pass_model_off_native_linux_matrix"
     assert state["copilot"]["linux_certification"]["production_enabled"] is False
     assert state["a1_agent_version"] == "0.1.1"
+    assert state["telegram_version"] == "0.3.0"
+    assert state["telegram"]["status"] == "signed_activation_certifier_implemented_provider_disabled"
+    assert state["telegram"]["runtime"]["default_mode"] == "disabled"
+    assert state["telegram"]["runtime"]["production_receipt_present"] is False
+    assert state["telegram"]["activation_certifier"]["signature_algorithm"] == "Ed25519"
+    assert state["telegram"]["activation_certifier"]["signed_production_receipt_present"] is False
+    assert len(state["telegram"]["activation_gates"]["common"]) == 9
+    assert state["telegram"]["activation_gates"]["voice_when_enabled"] == [
+        "model_voice_tuple",
+        "voice_consent_review",
+    ]
+    assert state["telegram"]["activation_gates"]["all_currently_satisfied"] is False
     assert state["wav_adapter_version"] == "0.1.1"
     assert state["wav_evaluation"]["customer_audio_mechanically_blocked"] is True
     assert state["wav_evaluation"]["customer_production_enabled"] is False
     assert (
         state["bank"]["connector"]["status"]
-        == "sandbox_data_plane_signed_projection_and_activation_contract_implemented"
+        == "sandbox_data_plane_signed_projection_activation_and_explicit_launcher_implemented"
     )
+    assert state["bank"]["connector"]["version"] == "0.5.0"
     assert state["bank"]["connector"]["request_method_allowlist"] == ["GET"]
     assert state["bank"]["connector"]["payment_or_write_operations_present"] is False
     assert state["bank"]["connector"]["normalized_projection_odoo_append_only"] is True
     assert state["bank"]["connector"]["normalized_projection_customer_enabled"] is False
+    assert state["bank"]["connector"]["sandbox_network_runner"] is True
+    assert state["bank"]["connector"]["explicit_network_approval_required"] is True
+    assert state["bank"]["connector"]["runtime_credentials_file_only"] is True
+    assert state["bank"]["connector"]["network_denied_without_customer_drop_in"] is True
+    assert state["bank"]["connector"]["live_provider_certified"] is False
     assert state["bank"]["application_plane"]["odoo_online_projection_present"] is True
     assert state["bank"]["application_plane"]["odoo_online_projection_enabled"] is False
     assert state["bank"]["linux_certification"]["status"] == "pass_provider_off_native_linux_matrix"
@@ -95,6 +118,7 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["bank"]["provider_activation"]["production_receipt_present"] is False
     assert state["bank"]["provider_activation"]["production_enabled"] is False
     assert state["bank"]["activation_gates"]["all_currently_satisfied"] is False
+    assert state["bank"]["activation_gates"]["sandbox_network_launcher_implementation"] == "satisfied"
     assert state["voice_development"]["voice_stt"]["status"] == "pass_dual_arch_native_linux_runtime_candidates"
     assert state["voice_development"]["architecture_matrix"]["runtime_candidate_platforms"] == [
         "linux/amd64",
@@ -141,6 +165,10 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["coa_h3_completion"]["approved_row_count"] == 961
     assert state["coa_h3_completion"]["pending_row_count"] == 0
     assert state["coa_h3_completion"]["native_odoo_accounting_authorized"] is False
+    assert state["profile_admission_policy"]["policy_id"] == "A1-ARMSOFT-PROFILE-ADMISSION-2026-07-22"
+    assert state["profile_admission_policy"]["rolling_recent_window_years"] == 2
+    assert len(state["profile_admission_policy_sha256"]) == 64
+    assert state["source_modes"]["profile_admission"]["production_enabled"] is False
     assert state["current_status"] == (
         "SIGNED CANDIDATE / PRODUCTION HOLD" if state["signed_tuple_valid"] else "HOLD"
     )
@@ -157,7 +185,7 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
                 else "the detached exact-candidate promotion attestation is absent",
             )
         assert state["current_holds"] == expected_holds
-    assert state["whatsapp_version"] == "0.2.0"
+    assert state["whatsapp_version"] == "0.3.0"
     assert state["whatsapp"]["status"] == "development_candidate_provider_disabled"
     assert state["whatsapp"]["runtime"]["provider_enabled"] is False
     assert state["whatsapp"]["runtime"]["production_enabled"] is False
@@ -259,10 +287,13 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert "4 popular free OCA modules" in joined
     assert "21 high-visibility candidates" in joined
     assert "Odoo Apps marketplace admission | **PASS**" in joined
-    assert "SIGNED PROJECTION + ACTIVATION CERTIFIER + PROVIDER-OFF LINUX PASS / ACTIVATION HOLD" in joined
+    assert "EXPLICIT SANDBOX RUNNER + SIGNED PROJECTION + ACTIVATION CERTIFIER / LIVE HOLD" in joined
     assert "no production receipt exists" in joined.lower()
     assert "reconciliation before cursor advance" in joined
     assert "No broad administrator account, silent fallback, or guessed nearest version" in joined
+    assert "Armsoft exact product/version/build admission" in joined
+    assert "CERTIFICATION CANDIDATE ONLY" in joined
+    assert "older exact profiles require a customer-specific legacy exception" in joined
     assert "qualified electronic signature" in joined
     assert "no Enterprise source or imitation code" in joined
     assert "value-free model-off native `linux/amd64` and `linux/arm64` matrix pass" in joined

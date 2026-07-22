@@ -1,0 +1,1320 @@
+# Russian translation catalog for the exact A1 Suite installed graph.
+# Module: a1_armsoft_import
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"PO-Revision-Date: 2026-07-22 00:00+0000\n"
+"Last-Translator: A1 Suite local translation pipeline\n"
+"Language-Team: A1 Suite Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-A1-Module: a1_armsoft_import\n"
+"X-A1-Source-POT-SHA256: da637c6b786aa5f9ec6acdfe02caa65ec167fdf383aafc1ccb5d16c844ebb4ed\n"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A batch cannot supersede itself."
+msgstr "Пакет не может заменять сам себя."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A meaningful supersession reason of at least 10 characters is required."
+msgstr "Требуется обоснование замены длиной не менее 10 символов."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A source attachment is required for non-fixture import batches."
+msgstr "Для пакетов импорта, не являющихся фикстурными, требуется исходный файл."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A staged raw row cannot be redirected to another batch."
+msgstr "Черновая строка в очереди не может быть перенаправлена в другой пакет."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A superseding batch is required."
+msgstr "Необходимо указать заменяющий пакет."
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model,name:a1_armsoft_import.model_a1_armsoft_import_batch
+msgid "A1 Armsoft Daily Journal Import Batch"
+msgstr "Пакет ежедневного импорта журналов A1 Armsoft"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model,name:a1_armsoft_import.model_a1_armsoft_import_error
+msgid "A1 Armsoft Import Error"
+msgstr "Ошибка импорта A1 Armsoft"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model,name:a1_armsoft_import.model_a1_armsoft_import_mapping
+msgid "A1 Armsoft Import Mapping"
+msgstr "Маппинг импорта A1 Armsoft"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model,name:a1_armsoft_import.model_a1_armsoft_import_line_raw
+msgid "A1 Armsoft Raw Import Line"
+msgstr "Строка сырых данных импорта A1"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model,name:a1_armsoft_import.model_a1_armsoft_import_wizard
+msgid "A1 Daily Journal File Import Wizard"
+msgstr "Мастер импорта файлов ежедневных журналов A1"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__account_credit
+msgid "Account Credit"
+msgstr "Кредит счета"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__account_debit
+msgid "Account Debit"
+msgstr "Дебет счета"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__accounting_date model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__accounting_date
+msgid "Accounting Date"
+msgstr "Бухгалтерская дата"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_needaction
+msgid "Action Needed"
+msgstr "Требуется действие"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__active
+msgid "Active"
+msgstr "Активен"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_user_id
+msgid "Administrator who approved the corrected re-import supersession."
+msgstr "Администратор, утвердивший замену для повторного исправленного импорта"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "All rows need unique identities and required account codes before validation."
+msgstr "Перед валидацией все строки должны иметь уникальные идентификаторы и обязательные коды счетов."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "An import issue cannot reference a row from another batch."
+msgstr "Ошибка импорта не может ссылаться на строку из другой партии."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "An import issue code is required."
+msgstr "Требуется указать код ошибки импорта."
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__source_system__armsoft model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__source_system__armsoft
+msgid "Armenian Software / Armsoft"
+msgstr "Армянское программное обеспечение / Armsoft"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft import batch evidence cannot be deleted."
+msgstr "Доказательства пакета импорта Armsoft нельзя удалить."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft import batch evidence cannot be duplicated."
+msgstr "Доказательства пакета импорта Armsoft нельзя дублировать."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft import issues are immutable."
+msgstr "Ошибки импорта Armsoft неизменяемы."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft import issues cannot be deleted."
+msgstr "Ошибки импорта Armsoft нельзя удалить."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft import issues cannot be duplicated."
+msgstr "Ошибки импорта Armsoft нельзя дублировать."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft source attachments are immutable."
+msgstr "Вложения источника Armsoft неизменяемы."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft source attachments cannot be deleted."
+msgstr "Вложения источника Armsoft нельзя удалить."
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:e29cab8cf24a2a77d6541f0da1beaa769b75d4198ba022906a4c9dccfae4903b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_attachment_count
+msgid "Attachment Count"
+msgstr "Количество вложений"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__input_format__auto
+msgid "Auto-detect"
+msgstr "Автоопределение"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:09a056ba8eda396c824744002f8d0ef04a16f6d4a339fbf7a1f8eb21f3cd35a7
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__batch_id model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__batch_id
+msgid "Batch"
+msgstr "Порция"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Batch quarantined"
+msgstr "Партия помещена в карантин"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Batch validated"
+msgstr "Партия проверена"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:d662fc9db6c2852b54b51a5480c305b956f481611f0fcc6643f02cdc12b66a52
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_error__severity__blocking
+msgid "Blocking"
+msgstr "Блокирующие"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Both the original and superseding batches must be imported."
+msgstr "Необходимо импортировать как исходную, так и заменяющую партии."
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__input_format__csv
+msgid "CSV"
+msgstr "CSV"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_import_wizard_form
+msgid "Cancel"
+msgstr "Отмена"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Cannot validate an empty import batch."
+msgstr "Невозможно проверить пустую партию импорта."
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__code
+msgid "Code"
+msgstr "Код"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__company_id model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__company_id
+msgid "Company"
+msgstr "Компания"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__cost_center
+msgid "Cost Center"
+msgstr "Центр затрат"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__create_uid model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__create_uid model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__create_uid model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__create_uid model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__create_uid
+msgid "Created by"
+msgstr "Создано"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__create_date model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__create_date model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__create_date model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__create_date model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__create_date
+msgid "Created on"
+msgstr "Дата создания"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__credit_amount
+msgid "Credit Amount"
+msgstr "Сумма кредита"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__credit_total
+msgid "Credit Total"
+msgstr "Итого кредитов"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:d437d93500b24cd0e8e3651ab54d4d11914738898c0c170af42d97f3cd38b80f
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__company_currency_id model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__currency_id
+msgid "Currency"
+msgstr "Валюта"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_batch_form
+msgid "Daily Journal Import Batch"
+msgstr "Партия ежедневного импорта журнала"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_batch_tree
+msgid "Daily Journal Import Batches"
+msgstr "Партии ежедневного импорта журналов"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.actions.act_window,name:a1_armsoft_import.a1_armsoft_batch_action model:ir.ui.menu,name:a1_armsoft_import.a1_armsoft_import_menu
+msgid "Daily Journal Imports"
+msgstr "Ежедневный импорт журналов"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__debit_amount
+msgid "Debit Amount"
+msgstr "Сумма дебетов"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__debit_total
+msgid "Debit Total"
+msgstr "Итого дебетов"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Debit total does not equal credit total."
+msgstr "Итого дебетов не равно итогу кредитов."
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:3f09f36e433353284cba1f9cca623565ab7fec60be859014c317f7018fe51846
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__department
+msgid "Department"
+msgstr "Отдел"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__display_name model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__display_name model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__display_name model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__display_name model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__document_date
+msgid "Document Date"
+msgstr "Дата документа"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__document_no
+msgid "Document No"
+msgstr "Номер документа"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__draft
+msgid "Draft"
+msgstr "Черновик"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__error_ids
+msgid "Error"
+msgstr "Ошибка"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:daaf56432c1d9a238b62e43bf29fbea51974aa7331e6e6d93c0458199a590d93
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_batch_form
+msgid "Errors"
+msgstr "Ошибки"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:2ce14a58504a4bc13feaf9db84629f7d6d705c7fe66862026ba28184a42857b1
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__evidence_hash
+msgid "Evidence Hash"
+msgstr "Хеш свидетельства"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__evidence_legacy_gap
+msgid "Evidence Legacy Gap"
+msgstr "Пробел в доказательной базе"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__evidence_sealed_at
+msgid "Evidence Sealed At"
+msgstr "Запечатано"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:3de12bfeff441eefe1d32b2f7464aef78b743079969d1508303c7fa46bcd67a3
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__field_name
+msgid "Field Name"
+msgstr "Имя поля"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:2ce14a58504a4bc13feaf9db84629f7d6d705c7fe66862026ba28184a42857b1
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__file_data
+msgid "File Data"
+msgstr "Содержимое файла"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__file_hash
+msgid "File Hash"
+msgstr "Хэш файла"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:25c8d8f78509de13f5c56385fb489e1a590aca10a1c37e2b742cff34320c2ad7
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__file_name model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__file_name
+msgid "File Name"
+msgstr "Имя файла"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:21c5e4e3ef593166ffc8a89ca0bafa9c427addaf6608cf90a10db6b3d9f7ac8b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__fingerprint
+msgid "Fingerprint"
+msgstr "Цифровой отпечаток"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:e29cab8cf24a2a77d6541f0da1beaa769b75d4198ba022906a4c9dccfae4903b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_follower_ids
+msgid "Followers"
+msgstr "Подписчики"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Подписчики (партнеры)"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__fx_rate
+msgid "Fx Rate"
+msgstr "Курс валюты"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__has_message
+msgid "Has Message"
+msgstr "Есть сообщение"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__id model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__id model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__id model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__id model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Если отмечено, новые сообщения требуют вашего внимания."
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Если отмечено, некоторые сообщения имеют ошибку доставки."
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__import_date
+msgid "Import Date"
+msgstr "Дата импорта"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Import batch lifecycle fields are controlled by the evidence pipeline."
+msgstr "Поля жизненного цикла пакета импорта контролируются конвейером доказательств."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Import issue identity does not match its evidence batch."
+msgstr "Идентификатор проблемы импорта не совпадает с пакетом доказательств."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Import issues can be created only by deterministic validation."
+msgstr "Проблемы импорта могут создаваться только в результате детерминированной проверки."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Import issues require a stable code and fingerprint."
+msgstr "Для проблем импорта требуется стабильный код и отпечаток (хэш)."
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_batch_form
+msgid "Import to Reporting Ledger"
+msgstr "Импорт в регистр отчетности"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__imported
+msgid "Imported"
+msgstr "Импортировано"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__imported_by
+msgid "Imported By"
+msgstr "Кем импортировано"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:2c4d49c4519dead75954ae5383cfa528bbc855b28593277058c47d699124a822
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_error__severity__info
+msgid "Info"
+msgstr "Информация"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__input_format
+msgid "Input Format"
+msgstr "Формат ввода"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "Invalid document date: %(date)s"
+msgstr "Неверная дата документа: %(date)s"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_is_follower
+msgid "Is Follower"
+msgstr "Подписчик"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__journal_code
+msgid "Journal Code"
+msgstr "Код журнала"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__write_uid model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__write_uid model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__write_uid model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__write_uid model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Обновлено кем"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__write_date model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__write_date model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__write_date model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__write_date model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__write_date
+msgid "Last Updated on"
+msgstr "Обновлено когда"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__source_system__legacy_erp model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__source_system__legacy_erp
+msgid "Legacy ERP/CRM"
+msgstr "Унаследованная ERP/CRM"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__line_ids model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__line_id
+msgid "Line"
+msgstr "Строка"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:f1cdc11cae3506aff83022a7772ea2dd3f4a7bd5f207e6922620e5d19dc038b5
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__line_count
+msgid "Line Count"
+msgstr "Количество строк"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_batch_form
+msgid "Lines"
+msgstr "Строки"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Manual fixture batches require an explicit test-only source hash."
+msgstr "Ручные тестовые пакеты требуют явного хэша источника только для тестирования."
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__source_system__manual_fixture model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__source_system__manual_fixture
+msgid "Manual test fixture"
+msgstr "Ручной тестовый набор данных"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:26d9ba789c7d7af8ed508f2847ef608219188eb5f90e8e9a15692e497bc5f3dc
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__memo
+msgid "Memo"
+msgstr "Заметка"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:8edf2404cdae484bb5dd5491a190cf4b29d5c7f4bc498c9801e5fdcb3f4b79d9
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__message
+msgid "Message"
+msgstr "Сообщение"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:e29cab8cf24a2a77d6541f0da1beaa769b75d4198ba022906a4c9dccfae4903b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_has_error
+msgid "Message Delivery error"
+msgstr "Ошибка доставки сообщения"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:96e1fb07c91b735dab21b057c7452882ef7ec883b21e611647d59e7e026e46c7
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_ids
+msgid "Messages"
+msgstr "Сообщения"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__notes
+msgid "Notes"
+msgstr "Примечания"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Количество действий"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_has_error_counter
+msgid "Number of errors"
+msgstr "Количество ошибок"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Количество сообщений, требующих действия"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Количество сообщений с ошибкой доставки"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Only a draft import batch can be validated."
+msgstr "Подтвердить можно только импортную партию в статусе черновика."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Only an administrator may supersede import batches."
+msgstr "Заменять импортные партии может только администратор."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Only draft evidence can be sealed by the import pipeline."
+msgstr "Только доказательства в статусе черновика могут быть запечатаны конвейером импорта."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Only validated batches can be imported into reporting ledger."
+msgstr "В регистр отчетности можно импортировать только подтвержденные партии."
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__partner_code
+msgid "Partner Code"
+msgstr "Код партнера"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__partner_name
+msgid "Partner Name"
+msgstr "Название партнера"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__partner_tin
+msgid "Partner Tin"
+msgstr "ИНН партнера"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:627865b1db79241602cca30d6e1b93a67b1ebca28e6e59bbaf6c5bb2db02fb25
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__period model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__period
+msgid "Period"
+msgstr "Период"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:fa888969c25703790ca7ce5e296078cdeb85270591d38214dba165da5eec0dcd
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__project
+msgid "Project"
+msgstr "Проект"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__quarantined
+msgid "Quarantined"
+msgstr "Карантин"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Raw Armsoft rows can be attached only to unsealed draft batches."
+msgstr "Исходные строки Armsoft могут быть прикреплены только к незапечатанным партиям в статусе черновика."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Raw Armsoft rows can be created only by the controlled staging pipeline."
+msgstr "Исходные строки Armsoft могут создаваться только контролируемым конвейером подготовки данных."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Raw Armsoft source rows are immutable."
+msgstr "Исходные строки источника Armsoft неизменяемы."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Raw Armsoft source rows cannot be deleted."
+msgstr "Исходные строки Armsoft нельзя удалять."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Raw Armsoft source rows cannot be duplicated."
+msgstr "Исходные строки Armsoft нельзя дублировать."
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__raw_payload
+msgid "Raw Payload"
+msgstr "Сырые данные"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Raw rows may be staged only before the batch evidence is sealed."
+msgstr "Исходные строки могут быть подготовлены только до опечатывания пакета доказательств."
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__supersession_reason
+msgid "Required audit reason for replacing this batch in reporting."
+msgstr "Обязательная причина аудита для замены этого пакета в отчётности."
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__reversed
+msgid "Reversed"
+msgstr "Отменено"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "Row %(row)s has an invalid document date."
+msgstr "Строка %(row)s содержит недопустимую дату документа."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "Row %(row)s has an invalid numeric value in %(field)s."
+msgstr "Строка %(row)s содержит недопустимое числовое значение в поле %(field)s."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "Row %(row)s has an invalid source-row identity."
+msgstr "Строка %(row)s имеет недопустимый идентификатор исходной строки."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0 code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "Row %(row)s is missing required field %(field)s."
+msgstr "В строке %(row)s отсутствует обязательное поле %(field)s."
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__evidence_hash
+msgid "SHA-256 seal over the source identity and complete normalized raw-row set."
+msgstr "Хэш SHA-256 по исходному идентификатору и полному нормализованному набору сырых строк."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Sealed Armsoft source attachments are immutable."
+msgstr "Опечатанные вложения исходных данных Armsoft неизменяемы."
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:21c5e4e3ef593166ffc8a89ca0bafa9c427addaf6608cf90a10db6b3d9f7ac8b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__severity
+msgid "Severity"
+msgstr "Критичность"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__source_field
+msgid "Source Field"
+msgstr "Исходное поле"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__source_row_no
+msgid "Source Row No"
+msgstr "Номер строки источника"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__source_system model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__source_system
+msgid "Source System"
+msgstr "Источник системы"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__file_data
+msgid "Source file"
+msgstr "Исходный файл"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Source row %(row)s is duplicated."
+msgstr "Строка источника %(row)s дублируется."
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.actions.act_window,name:a1_armsoft_import.a1_armsoft_import_wizard_action model:ir.ui.menu,name:a1_armsoft_import.a1_armsoft_import_wizard_menu model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_import_wizard_form
+msgid "Stage Daily Journal File"
+msgstr "Ежедневный журнал: файл этапа"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_import_wizard_form
+msgid "Stage File"
+msgstr "Файл этапа"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Staged Armsoft batch evidence and lifecycle fields are immutable."
+msgstr "Данные подтверждения партии Armsoft и поля жизненного цикла на этапе неизменяемы."
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:38b78cee1482093569030cc258eba873303693936822c3faa0282131ce4cf0ac
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__status
+msgid "Status"
+msgstr "Статус"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__strict_accounts
+msgid "Strict Accounts"
+msgstr "Строгие счета"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:3cc8b211478d76c5ebc63ea406d8461ad60eccdb9f34d89357c25ef7ef1d1775
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__superseded
+msgid "Superseded"
+msgstr "Заменено"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_at
+msgid "Superseded At"
+msgstr "Дата замены"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_id
+msgid "Superseded By"
+msgstr "Заменено на"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_user_id
+msgid "Superseded By User"
+msgstr "Пользователь, заменивший запись"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__supersession_reason
+msgid "Supersession Reason"
+msgstr "Причина замены"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__target_field
+msgid "Target Field"
+msgstr "Целевое поле"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The batch evidence has not been sealed."
+msgstr "Подтверждение партии не запечатано."
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_id
+msgid "The corrected re-import that replaced this batch's reporting lines."
+msgstr "Исправленный повторный импорт, заменивший строки отчетности этой партии."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The daily journal batch is ready for reporting-ledger import."
+msgstr "Ежедневная журнальная партия готова к импорту в регистр отчетности."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "The file contains no journal lines."
+msgstr "Файл не содержит строк журнала."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The immutable source attachment is missing."
+msgstr "Неизменяемое исходное вложение отсутствует."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The import batch cannot move from %(source)s to %(target)s."
+msgstr "Партию импорта нельзя перевести из %(source)s в %(target)s."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The sealed batch evidence no longer matches its source rows."
+msgstr "Доказательства запечатанной партии больше не соответствуют исходным строкам."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The source attachment is empty."
+msgstr "Исходное вложение пусто."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The source attachment is not valid base64 data."
+msgstr "Исходное вложение содержит недопустимые данные base64."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "The source file could not be parsed as the selected journal format: %(error)s"
+msgstr "Не удалось разобрать исходный файл в формате выбранного журнала: %(error)s"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "The source file was retained but contains rows requiring correction at source."
+msgstr "Исходный файл сохранен, но содержит строки, требующие исправления на стороне источника."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The stored source attachment is not valid base64 data."
+msgstr "Сохраненное исходное вложение содержит недопустимые данные base64."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The stored source attachment no longer matches its immutable hash."
+msgstr "Сохраненное исходное вложение больше не соответствует его неизменяемому хешу."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch belongs to another company."
+msgstr "Заменяющая партия принадлежит другой компании."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch has a different source system."
+msgstr "Заменяющая партия имеет другую исходную систему."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch must cover the same accounting date and period."
+msgstr "Заменяющая партия должна охватывать ту же учетную дату и период."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch must have a distinct source-file hash."
+msgstr "Заменяющая партия должна иметь отличный от исходного файла хеш."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The supersession reason must not exceed 1000 characters."
+msgstr "Причина замены не должна превышать 1000 символов."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The supplied source-file hash does not match the attachment."
+msgstr "Предоставленный хеш исходного файла не совпадает с вложением."
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.constraint,message:a1_armsoft_import.constraint_a1_armsoft_import_error_fingerprint_unique
+msgid "This deterministic import issue is already recorded."
+msgstr "Эта детерминированная ошибка импорта уже записана."
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.constraint,message:a1_armsoft_import.constraint_a1_armsoft_import_batch_file_hash_unique
+msgid "This file has already been imported or staged."
+msgstr "Этот файл уже был импортирован или помещен в очередь."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "This file hash has already been staged/imported."
+msgstr "Хеш этого файла уже был помещен в очередь/импортирован."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "This upgraded legacy batch is missing its original source attachment and cannot be promoted."
+msgstr "Эта обновлённая старая пакетная загрузка не содержит исходного вложенного файла и не может быть переведена в активное состояние."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Unexpected fields were supplied to the controlled batch transition."
+msgstr "Для перехода контролируемой пакетной загрузки были переданы неожиданные поля."
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "Unsupported import format: %(format)s"
+msgstr "Неподдерживаемый формат импорта: %(format)s"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__evidence_legacy_gap
+msgid "Upgrade-only marker for historical batches that did not retain their source attachment."
+msgstr "Метка для исторических пакетных загрузок, не сохранивших исходный вложенный файл (только обновление)."
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:856d23d493513b88cedff06fbff51573df5bcdbcbfc9680ec1ac4ec8c47dc536
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_batch_form
+msgid "Validate"
+msgstr "Подтвердить"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:be615d0951d473c5050d78d150215d139e383e275f26023cf766f95eee7d41ff
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__validated
+msgid "Validated"
+msgstr "Подтверждено"
+
+#. module: a1_armsoft_import
+#. A1 provenance: exact-russian-reference:92eccedf1f352f46ffac520d18ef09a0d9fe2deeaae9a50a497e0fef9fbb8d61
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_error__severity__warning
+msgid "Warning"
+msgstr "Предупреждение"
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__input_format__xlsx
+msgid "XLSX"
+msgstr "XLSX"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "XLSX import requires the optional Python dependency openpyxl on the Odoo server."
+msgstr "Импорт из XLSX требует установки необязательной зависимости Python openpyxl на сервере Odoo."
+
+#. module: a1_armsoft_import
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__input_format__xml
+msgid "XML"
+msgstr "XML"

@@ -1060,11 +1060,11 @@ msgid "Activity"
 msgstr "Գործունեության նկարագրություն"
 
 #. module: mail
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:mail.field_ir_actions_server__activity_exception_decoration model:ir.model.fields,field_description:mail.field_ir_cron__activity_exception_decoration model:ir.model.fields,field_description:mail.field_mail_activity_mixin__activity_exception_decoration model:ir.model.fields,field_description:mail.field_res_partner__activity_exception_decoration model:ir.model.fields,field_description:mail.field_res_users__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr "Գործունեության պլաններ"
+msgstr "Գործունեության բացառության ձևավորում"
 
 #. module: mail
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -1109,11 +1109,11 @@ msgid "Activity Settings"
 msgstr "Գործունեության կարգավորումներ"
 
 #. module: mail
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:mail.field_ir_actions_server__activity_state model:ir.model.fields,field_description:mail.field_ir_cron__activity_state model:ir.model.fields,field_description:mail.field_mail_activity_mixin__activity_state model:ir.model.fields,field_description:mail.field_res_partner__activity_state model:ir.model.fields,field_description:mail.field_res_users__activity_state
 msgid "Activity State"
-msgstr "Գործունեության տեսակ"
+msgstr "Գործունեության կարգավիճակ"
 
 #. module: mail
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -1123,11 +1123,11 @@ msgid "Activity Type"
 msgstr "Գործունեության տեսակի խորհրդանիշ"
 
 #. module: mail
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:mail.field_ir_actions_server__activity_type_icon model:ir.model.fields,field_description:mail.field_ir_cron__activity_type_icon model:ir.model.fields,field_description:mail.field_mail_activity_mixin__activity_type_icon model:ir.model.fields,field_description:mail.field_res_partner__activity_type_icon model:ir.model.fields,field_description:mail.field_res_users__activity_type_icon
 msgid "Activity Type Icon"
-msgstr "Գործունեության տեսակներ"
+msgstr "Գործունեության տեսակի պատկերակ"
 
 #. module: mail
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -1738,11 +1738,11 @@ msgid "Attach files"
 msgstr "Կցել ֆայլեր"
 
 #. module: mail
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:mail.field_discuss_voice_metadata__attachment_id
 msgid "Attachment"
-msgstr "Կցված"
+msgstr "Կցորդ"
 
 #. module: mail
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -8334,11 +8334,11 @@ msgstr "Պահպանված կաղապարներ չկան"
 
 #. module: mail
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/mail/static/src/core/web/thread_patch.xml:0
 msgid "No starred messages"
-msgstr "Արևիկով հաղորդագրություններ չկան"
+msgstr "Աստղանշված հաղորդագրություններ չկան"
 
 #. module: mail
 #. odoo-javascript
@@ -10399,11 +10399,11 @@ msgid "Responsible"
 msgstr "Խմբագիր"
 
 #. module: mail
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:mail.field_ir_cron__activity_user_id model:ir.model.fields,field_description:mail.field_mail_activity_mixin__activity_user_id model:ir.model.fields,field_description:mail.field_mail_activity_schedule_line__responsible_user_id model:ir.model.fields,field_description:mail.field_res_partner__activity_user_id model:ir.model.fields,field_description:mail.field_res_users__activity_user_id
 msgid "Responsible User"
-msgstr "Առաքելագիր օգտատեր"
+msgstr "Պատասխանատու օգտատեր"
 
 #. module: mail
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -11619,11 +11619,11 @@ msgstr "Նախընտրելի հաղորդագրություն"
 
 #. module: mail
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/mail/static/src/core/web/store_service_patch.js:0
 msgid "Starred messages"
-msgstr "Աստղանշվածներ"
+msgstr "Աստղանշված հաղորդագրություններ"
 
 #. module: mail
 #. odoo-javascript

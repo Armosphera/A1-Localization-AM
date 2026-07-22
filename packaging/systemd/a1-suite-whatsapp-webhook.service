@@ -8,12 +8,19 @@ Type=simple
 User=a1-whatsapp
 Group=a1-whatsapp
 UMask=0077
+WorkingDirectory=/opt/a1-suite/current
 RuntimeDirectory=a1-suite-whatsapp
 RuntimeDirectoryMode=0750
 StateDirectory=a1-suite-whatsapp
 StateDirectoryMode=0750
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONPATH=/opt/a1-suite/current:/opt/a1-suite/current/services/a1_agent:/opt/a1-suite/current/services/a1_whatsapp_bridge
+Environment=A1_WHATSAPP_RUNTIME_MODE=production
+Environment=A1_WHATSAPP_ALLOW_DEVELOPMENT_RUNTIME=false
+Environment=A1_WHATSAPP_PRODUCTION_ENABLED=false
 EnvironmentFile=/etc/a1-suite/whatsapp-bridge.env
-ExecStart=/opt/a1-suite/whatsapp/bin/a1-whatsapp-bridge serve-webhook --registry ${A1_WHATSAPP_REGISTRY} --activation ${A1_WHATSAPP_ACTIVATION} --activation-public-key ${A1_WHATSAPP_ACTIVATION_PUBLIC_KEY} --contract ${A1_WHATSAPP_CONTRACT} --socket ${A1_WHATSAPP_SOCKET} --verify-token-file ${A1_WHATSAPP_VERIFY_TOKEN_FILE} --app-secret-file ${A1_WHATSAPP_APP_SECRET_FILE} --database ${A1_WHATSAPP_DATABASE}
+ExecStartPre=/usr/bin/python3 scripts/whatsapp_activation.py validate-env --scope production --distribution-root /opt/a1-suite/current --extracted-source
+ExecStart=/opt/a1-suite/whatsapp/bin/a1-whatsapp-bridge serve-webhook --registry ${A1_WHATSAPP_REGISTRY} --activation ${A1_WHATSAPP_ACTIVATION} --activation-public-key ${A1_WHATSAPP_ACTIVATION_PUBLIC_KEY} --contract ${A1_WHATSAPP_CONTRACT} --release-tuple ${A1_WHATSAPP_RELEASE_TUPLE} --component-bundle ${A1_WHATSAPP_COMPONENT_BUNDLE} --evidence-dir ${A1_WHATSAPP_EVIDENCE_DIR} --customer-profile-id ${A1_WHATSAPP_CUSTOMER_PROFILE_ID} --peer-uid ${A1_WHATSAPP_REVERSE_PROXY_UID} --gateway-socket ${A1_COPILOT_GATEWAY_SOCKET} --socket ${A1_WHATSAPP_SOCKET} --verify-token-file ${A1_WHATSAPP_VERIFY_TOKEN_FILE} --app-secret-file ${A1_WHATSAPP_APP_SECRET_FILE} --database ${A1_WHATSAPP_DATABASE}
 Restart=on-failure
 RestartSec=5s
 TimeoutStartSec=30s

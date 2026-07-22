@@ -930,11 +930,11 @@ msgid "Research and Development"
 msgstr "Հետազոտություն և զարգացում"
 
 #. module: hr_timesheet
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:hr_timesheet.timesheet_table
 msgid "Research and Development/New Portal System"
-msgstr "Հետազոտություն և զարգացում/柮 Portal համակարգ"
+msgstr "Հետազոտություն և մշակում/Նոր պորտալային համակարգ"
 
 #. module: hr_timesheet
 #. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
@@ -1152,11 +1152,11 @@ msgid "This task can’t be deleted because it’s linked to timesheets. Please 
 msgstr "Այս խնդիրը չի կարող ջնջվել, քանի որ այն կապված է աշխատաժամանակի տոմսերի հետ։ Խնդրում ենք դիմել բարձր մուտքային իրավունքներ ունեցող անձի՝ նախ աշխատաժամանակի տոմսերը հեռացնելու, այնուհետև կկարողանաք ջնջել խնդիրը։"
 
 #. module: hr_timesheet
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:hr_timesheet.field_res_company__project_time_mode_id model:ir.model.fields,help:hr_timesheet.field_res_config_settings__project_time_mode_id
 msgid "This will set the unit of measure used in projects and tasks.\nIf you use the timesheet linked to projects, don't forget to setup the right unit of measure in your employees."
-msgstr "Սա կ畹րկային միավորը, որն օգտագործվում է նախագծերում և խնդիրներում։\nԵթե օգտագործում եք նախագծերին կապված աշխատաժամանակի տոմսերը, մի մոռացեք ձեր աշխատակիցների համար սահմանել ճիշտ միավորը։"
+msgstr "Սա կսահմանի նախագծերում և առաջադրանքներում օգտագործվող չափման միավորը։\nԵթե օգտագործում եք նախագծերին կապված աշխատաժամանակի տոմսերը, մի մոռացեք ձեր աշխատակիցների համար սահմանել ճիշտ միավորը։"
 
 #. module: hr_timesheet
 #. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft

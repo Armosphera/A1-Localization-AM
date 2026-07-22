@@ -34,11 +34,15 @@ from scripts.exact_translation_graph import (  # noqa: E402
 COMPLETION_PATH = Path("data/review/translation_h2_completion.json")
 HISTORY_ROOT = Path("data/review/translation_h2_history")
 CHROME_MENU_DELTA_PATH = Path("data/review/chrome_menu_repair_delta.json")
+LINGUISTIC_DELTA_PATH = Path("data/review/armenian_linguistic_repair_delta.json")
 OWNER_REVIEW_STATE = "owner_reviewed_reference"
 SHA256_RE = re.compile(r"[0-9a-f]{64}")
 MECHANICAL_ONLY_SCOPE = "owner_authorized_mechanical_placeholder_repair_only"
 MECHANICAL_AND_CHROME_SCOPE = (
     "owner_authorized_mechanical_placeholder_and_chrome_menu_repairs"
+)
+MECHANICAL_CHROME_LINGUISTIC_SCOPE = (
+    "owner_authorized_mechanical_placeholder_chrome_menu_and_linguistic_repairs"
 )
 
 
@@ -170,6 +174,106 @@ def _validate_chrome_menu_repairs_present(root: Path, repairs: list[dict[str, An
                 matches and all(entry.msgstr == repair["after"] for entry in matches),
                 f"{module}: inherited chrome-menu repair differs: {repair['msgid']!r}",
             )
+
+
+def _validate_linguistic_delta(
+    completion: dict[str, Any],
+    delta: dict[str, Any],
+    *,
+    root: Path,
+    manifest_sha256: str,
+) -> None:
+    repairs = delta.get("repairs")
+    repair_count = delta.get("repair_count")
+    _require(
+        delta.get("schema_version") == 1
+        and delta.get("gate") == "ARMENIAN_LINGUISTIC_REPAIR"
+        and delta.get("status") == "PASS_ARMENIAN_LINGUISTIC_DELTA"
+        and delta.get("release_effect") == "PASS"
+        and delta.get("graph_sha256_before") == completion.get("graph_sha256")
+        and delta.get("graph_sha256_after") == completion.get("graph_sha256")
+        and isinstance(repair_count, int)
+        and not isinstance(repair_count, bool)
+        and repair_count > 0
+        and isinstance(repairs, list)
+        and len(repairs) == repair_count
+        and isinstance(delta.get("repair_set_sha256"), str)
+        and SHA256_RE.fullmatch(delta["repair_set_sha256"])
+        and isinstance(delta.get("authorization_sha256"), str)
+        and SHA256_RE.fullmatch(delta["authorization_sha256"])
+        and isinstance(delta.get("linguistic_qa_report_sha256"), str)
+        and SHA256_RE.fullmatch(delta["linguistic_qa_report_sha256"]),
+        "public Armenian linguistic delta state is invalid",
+    )
+    _require(
+        all(
+            isinstance(record, dict)
+            and isinstance(record.get("module"), str)
+            and bool(record["module"])
+            and isinstance(record.get("source"), str)
+            and bool(record["source"])
+            and isinstance(record.get("before"), str)
+            and isinstance(record.get("after"), str)
+            and record["before"] != record["after"]
+            and record.get("source_sha256")
+            == _sha256_bytes(record["source"].encode("utf-8"))
+            and record.get("before_sha256")
+            == _sha256_bytes(record["before"].encode("utf-8"))
+            and record.get("after_sha256")
+            == _sha256_bytes(record["after"].encode("utf-8"))
+            and isinstance(record.get("rules"), list)
+            and bool(record["rules"])
+            and all(isinstance(rule, str) and rule for rule in record["rules"])
+            for record in repairs
+        ),
+        "public Armenian linguistic repair records are invalid",
+    )
+    identities = [
+        [record["module"], record["source_sha256"], record["before_sha256"], record["after_sha256"]]
+        for record in repairs
+    ]
+    _require(
+        identities == sorted(identities)
+        and len({tuple(identity) for identity in identities}) == repair_count
+        and delta["repair_set_sha256"] == _sha256_json(identities),
+        "public Armenian linguistic repair set differs",
+    )
+    _require(
+        sha256_file(root / "data/governance/armenian_linguistic_quality_v1.json")
+        == delta.get("policy_sha256")
+        and sha256_file(root / "data/evidence/armenian_linguistic_qa_v1.json")
+        == delta.get("linguistic_qa_report_sha256"),
+        "Armenian linguistic policy or report binding differs",
+    )
+    by_module: dict[str, list[dict[str, Any]]] = {}
+    for record in repairs:
+        by_module.setdefault(record["module"], []).append(record)
+    for module, module_repairs in sorted(by_module.items()):
+        overlay_path = root / "i18n/overlays" / module / "hy.po"
+        _require(overlay_path.is_file(), f"{module}: Armenian linguistic overlay is missing")
+        entries = list(load_unique_entries(overlay_path).values())
+        for record in module_repairs:
+            matches = [
+                entry
+                for entry in entries
+                if _sha256_bytes(entry.msgid.encode("utf-8")) == record["source_sha256"]
+            ]
+            _require(
+                len(matches) == 1
+                and matches[0].msgstr == record["after"]
+                and _metadata(matches[0], REVIEW_STATE_PREFIX, module=module) == OWNER_REVIEW_STATE,
+                f"{module}: approved Armenian linguistic repair differs",
+            )
+    _require(
+        completion.get("linguistic_delta_applied") is True
+        and completion.get("linguistic_delta_count") == repair_count
+        and completion.get("linguistic_delta_manifest_sha256") == manifest_sha256
+        and isinstance(completion.get("linguistic_delta_receipt_sha256"), str)
+        and SHA256_RE.fullmatch(completion["linguistic_delta_receipt_sha256"])
+        and completion.get("linguistic_delta_superseded_completion_sha256")
+        == delta.get("superseded_completion_sha256"),
+        "public H2 Armenian linguistic delta binding differs",
+    )
 
 
 def _authorization(
@@ -595,6 +699,20 @@ def apply(
                 "chrome_menu_delta_graph_sha256",
                 predecessor["completion"]["graph_sha256"],
             )
+        for field in (
+            "linguistic_delta_applied",
+            "linguistic_delta_count",
+            "linguistic_delta_manifest_sha256",
+            "linguistic_delta_receipt_sha256",
+            "linguistic_delta_superseded_completion_sha256",
+        ):
+            if field in predecessor["completion"]:
+                completion[field] = predecessor["completion"][field]
+        if predecessor["completion"].get("linguistic_delta_applied") is True:
+            completion["linguistic_delta_graph_sha256"] = predecessor["completion"].get(
+                "linguistic_delta_graph_sha256",
+                predecessor["completion"]["graph_sha256"],
+            )
     _atomic_write(completion_path, json.dumps(completion, ensure_ascii=False, indent=2, sort_keys=True).encode() + b"\n")
     return completion
 
@@ -622,7 +740,12 @@ def check(*, root: Path, application_receipt: Path | None = None) -> dict[str, A
         _require(
             completion.get("mechanical_content_delta_applied") is True
             and completion.get("mechanical_delta_count") == 20
-            and content_scope in {MECHANICAL_ONLY_SCOPE, MECHANICAL_AND_CHROME_SCOPE},
+            and content_scope
+            in {
+                MECHANICAL_ONLY_SCOPE,
+                MECHANICAL_AND_CHROME_SCOPE,
+                MECHANICAL_CHROME_LINGUISTIC_SCOPE,
+            },
             "public H2 mechanical delta state is invalid",
         )
         delta_path = root / "data/review/translation_h2_mechanical_delta.json"
@@ -630,7 +753,7 @@ def check(*, root: Path, application_receipt: Path | None = None) -> dict[str, A
             sha256_file(delta_path) == completion.get("mechanical_delta_manifest_sha256"),
             "public H2 mechanical delta hash differs",
         )
-        if content_scope == MECHANICAL_AND_CHROME_SCOPE:
+        if content_scope in {MECHANICAL_AND_CHROME_SCOPE, MECHANICAL_CHROME_LINGUISTIC_SCOPE}:
             chrome_delta_path = root / CHROME_MENU_DELTA_PATH
             chrome_delta = _strict_json(chrome_delta_path, maximum=512 * 1024)
             _validate_chrome_menu_delta(
@@ -643,6 +766,20 @@ def check(*, root: Path, application_receipt: Path | None = None) -> dict[str, A
             _require(
                 completion.get("chrome_menu_delta_applied") is not True,
                 "public H2 chrome-menu delta scope is missing",
+            )
+        if content_scope == MECHANICAL_CHROME_LINGUISTIC_SCOPE:
+            linguistic_delta_path = root / LINGUISTIC_DELTA_PATH
+            linguistic_delta = _strict_json(linguistic_delta_path, maximum=8 * 1024 * 1024)
+            _validate_linguistic_delta(
+                completion,
+                linguistic_delta,
+                root=root,
+                manifest_sha256=sha256_file(linguistic_delta_path),
+            )
+        else:
+            _require(
+                completion.get("linguistic_delta_applied") is not True,
+                "public H2 Armenian linguistic delta scope is missing",
             )
     _require(
         completion.get("graph_sha256") == status.get("graph_sha256")

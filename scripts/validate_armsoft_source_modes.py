@@ -14,6 +14,8 @@ CONNECTOR = ROOT / "connectors/a1_armsoft_mirror"
 EXPECTED_MODES = {"database_mirror", "file_import", "hybrid", "online_api"}
 sys.path.insert(0, str(CONNECTOR))
 
+from a1_armsoft_mirror.errors import ContractError  # noqa: E402
+from a1_armsoft_mirror.profile_admission import ProfileAdmissionPolicy  # noqa: E402
 from a1_armsoft_mirror.source_modes import SOURCE_MODE_CAPABILITIES, source_mode_status  # noqa: E402
 
 
@@ -36,6 +38,11 @@ def validate(path: Path = REGISTRY) -> list[str]:
         registry = load_registry(path)
     except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
         return [f"Armsoft source-mode registry cannot be loaded: {exc}"]
+    try:
+        admission_policy = ProfileAdmissionPolicy.load()
+    except ContractError as exc:
+        problems.append(f"Armsoft profile admission policy cannot be loaded: {exc}")
+        admission_policy = None
 
     if registry.get("schema_version") != 1:
         problems.append("Armsoft source-mode schema version is invalid")
@@ -51,6 +58,10 @@ def validate(path: Path = REGISTRY) -> list[str]:
             "automatic_mode_switch": False,
             "change_requires_new_profile": True,
             "change_requires_full_reconciliation": True,
+            "exact_profile_admission_required_for_new_profiles": True,
+            "selection_schema_version": 2,
+            "admission_binding_required_for_signed_activation": True,
+            "legacy_v1_signed_activation": False,
             "unsupported_modes_are_visible_with_reason": True,
         }
         for key, expected in required_selection.items():
@@ -73,6 +84,7 @@ def validate(path: Path = REGISTRY) -> list[str]:
             "credentials_in_odoo",
             "native_odoo_accounting_writes",
             "native_odoo_valuation_writes",
+            "profile_admission_enables_production",
             "silent_failover",
         }
         for key in required_true:
@@ -118,6 +130,12 @@ def validate(path: Path = REGISTRY) -> list[str]:
         or runtime_status.get("automatic_mode_switch") is not False
         or runtime_status.get("mode_change_requires_new_profile") is not True
         or runtime_status.get("mode_change_requires_full_reconciliation") is not True
+        or runtime_status.get("profile_admission_required_for_new_profiles") is not True
+        or runtime_status.get("signed_activation_requires_admission_bound_selection") is not True
+        or runtime_status.get("legacy_selection_activation_allowed") is not False
+        or runtime_status.get("rolling_recent_version_window_years") != 2
+        or runtime_status.get("legacy_online_and_hybrid_admission") is not False
+        or runtime_status.get("profile_admission_enables_production") is not False
     ):
         problems.append("Armsoft runtime source-mode selection controls drifted")
     runtime_modes = runtime_status.get("modes", [])
@@ -126,6 +144,33 @@ def validate(path: Path = REGISTRY) -> list[str]:
     }
     if supported_workers != {"database_mirror"}:
         problems.append("Armsoft SQL mirror worker exposed an uncertified source mode")
+    if admission_policy is not None:
+        if set(admission_policy.mode_contracts) != EXPECTED_MODES:
+            problems.append("Armsoft profile admission mode set is incomplete")
+        if admission_policy.rolling_recent_window_years != 2:
+            problems.append("Armsoft profile admission recent-version window drifted")
+        accountant = admission_policy.product_families.get("accountant", {})
+        if set(accountant.get("legacy_modes", ())) != {"database_mirror", "file_import"}:
+            problems.append("legacy Accountant admission must remain file/SQL only")
+
+    governed_admission = registry.get("profile_admission")
+    if not isinstance(governed_admission, dict):
+        problems.append("Armsoft profile admission governance is missing")
+    elif admission_policy is not None:
+        expected_admission = {
+            "policy_id": admission_policy.policy_id,
+            "policy_path": "connectors/a1_armsoft_mirror/profile_admission_policy.json",
+            "rolling_recent_window_years": admission_policy.rolling_recent_window_years,
+            "recent_policy": "exact_release_date_within_rolling_window_and_vendor_support_evidence",
+            "legacy_policy": "exact_customer_profile_with_explicit_exception_evidence_file_or_database_only",
+            "effect": "candidate_for_customer_certification_only",
+            "production_enabled": False,
+            "publication_enabled": False,
+            "scheduling_enabled": False,
+        }
+        for key, expected in expected_admission.items():
+            if governed_admission.get(key) != expected:
+                problems.append(f"Armsoft profile admission governance drifted: {key}")
 
     database = modes.get("database_mirror", {})
     if (
@@ -167,6 +212,7 @@ def validate(path: Path = REGISTRY) -> list[str]:
         "exact_product_edition_version_build",
         "full_reconciliation_baseline",
         "licensed_interfaces_and_entitlement",
+        "source_release_date_and_support_evidence",
     }
     if not isinstance(probe, list) or not required_probe.issubset(set(probe)):
         problems.append("Armsoft customer capability probe is incomplete")
@@ -183,7 +229,7 @@ def main() -> int:
     print(
         "Armsoft source modes OK: "
         + ", ".join(sorted(registry["modes"]))
-        + "; customer selection is explicit and write paths remain disabled"
+        + "; exact profile admission is required and write paths remain disabled"
     )
     return 0
 

@@ -57,6 +57,7 @@ REQUIRED_FILES = (
     Path("scripts/run_whatsapp_linux_certification.py"),
     Path("scripts/validate_whatsapp_linux.py"),
     Path("tests/test_whatsapp_bridge.py"),
+    Path("tests/test_whatsapp_activation.py"),
     Path("tests/test_component_install.py"),
     Path("tests/test_component_release.py"),
     Path("tests/test_whatsapp_linux_certification.py"),
@@ -97,7 +98,7 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
         _require(path.is_file() and not path.is_symlink(), f"required WhatsApp file is missing or linked: {relative}")
 
     version = (root / "services/a1_whatsapp_bridge/VERSION").read_text(encoding="ascii").strip()
-    _require(version == "0.2.0", "WhatsApp bridge version is not the reviewed candidate")
+    _require(version == "0.3.0", "WhatsApp bridge version is not the reviewed candidate")
     contract_path = root / CONTRACT
     contract = _json(contract_path)
     release = _yaml(root / RELEASE)
@@ -146,6 +147,40 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
     _require(
         outbound.get("signed_delivery_statuses_preserved_and_applied_monotonically") is True,
         "signed delivery statuses are not traceable",
+    )
+    activation = contract.get("activation_contract", {})
+    _require(
+        activation.get("receipt_schema_version") == 2
+        and activation.get("maximum_validity_days") == 31
+        and activation.get("owner_only_evidence_directory_mode") == "0700"
+        and activation.get("owner_only_evidence_file_mode") == "0600"
+        and activation.get("exact_signed_a1_release_required_for_all_scopes") is True
+        and activation.get("exact_signed_component_bundle_required_for_production") is True
+        and activation.get("exact_retention_days_required") is True
+        and activation.get("exact_copilot_gateway_socket_required_for_production") is True
+        and activation.get("direct_environment_enablement_boolean_authoritative") is False
+        and activation.get("required_registration_evidence")
+        == [
+            "registration_window_authorization",
+            "reverse_proxy_peer",
+            "tls_reverse_proxy",
+            "verify_token_store",
+        ]
+        and activation.get("required_production_evidence")
+        == [
+            "backup_restore",
+            "component_release",
+            "egress_policy",
+            "native_linux_runtime",
+            "owner_activation",
+            "privacy_retention_review",
+            "secret_store",
+            "sender_allowlist_review",
+            "sidecar_certification",
+            "tls_reverse_proxy",
+            "whatsapp_business_registration",
+        ],
+        "WhatsApp activation evidence and release boundary is incomplete",
     )
 
     _require(release.get("component_version") == version, "release and bridge versions differ")
@@ -246,9 +281,43 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
         _require("IPAddressDeny=any" in unit, f"{label} service is not network denied")
         _require("ProtectSystem=strict" in unit and "NoNewPrivileges=true" in unit, f"{label} hardening is incomplete")
         _require("\n[Install]\n" not in unit, f"{label} service must not be enableable by default")
+        expected_scope = "registration" if label == "registration" else "production"
+        _require(
+            f"ExecStartPre=/usr/bin/python3 scripts/whatsapp_activation.py validate-env --scope {expected_scope} "
+            "--distribution-root /opt/a1-suite/current --extracted-source" in unit,
+            f"{label} service omits exact signed activation preflight",
+        )
+        _require(
+            f"Environment=A1_WHATSAPP_RUNTIME_MODE={expected_scope}" in unit
+            and "Environment=A1_WHATSAPP_ALLOW_DEVELOPMENT_RUNTIME=false" in unit
+            and "Environment=A1_WHATSAPP_PRODUCTION_ENABLED=false" in unit,
+            f"{label} service runtime boundary is incomplete",
+        )
     _require("Type=oneshot" in worker_unit, "worker must be one-shot")
     _require("RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6" in worker_unit, "worker address families drifted")
     _require("\n[Install]\n" not in worker_unit, "worker must not be enableable by default")
+    _require(
+        "ExecStartPre=/usr/bin/python3 scripts/whatsapp_activation.py validate-env --scope production "
+        "--distribution-root /opt/a1-suite/current --extracted-source" in worker_unit
+        and "Environment=A1_WHATSAPP_RUNTIME_MODE=production" in worker_unit
+        and "Environment=A1_WHATSAPP_ALLOW_DEVELOPMENT_RUNTIME=false" in worker_unit
+        and "Environment=A1_WHATSAPP_PRODUCTION_ENABLED=false" in worker_unit,
+        "worker omits the exact signed production preflight",
+    )
+    for unit in (registration_unit, webhook_unit, worker_unit):
+        for required in (
+            "--release-tuple ${A1_WHATSAPP_RELEASE_TUPLE}",
+            "--evidence-dir ${A1_WHATSAPP_EVIDENCE_DIR}",
+            "--customer-profile-id ${A1_WHATSAPP_CUSTOMER_PROFILE_ID}",
+            "--peer-uid ${A1_WHATSAPP_REVERSE_PROXY_UID}",
+        ):
+            _require(required in unit, f"WhatsApp service omits exact activation input: {required}")
+    for unit in (webhook_unit, worker_unit):
+        _require(
+            "--component-bundle ${A1_WHATSAPP_COMPONENT_BUNDLE}" in unit
+            and "--gateway-socket ${A1_COPILOT_GATEWAY_SOCKET}" in unit,
+            "WhatsApp production service omits component or gateway binding",
+        )
 
     nginx = (root / "packaging/nginx/a1-suite-whatsapp.conf.example").read_text()
     _require("location = /whatsapp/webhook" in nginx, "Nginx webhook path is not exact")
@@ -277,6 +346,8 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
         "legacy_vacuum_complete",
         "model_use_forbidden",
         "Ed25519PublicKey",
+        "ComponentReleaseBinding",
+        "release_binding_from_tuple",
         'GRAPH_API_VERSION = "v25.0"',
     ):
         _require(required in source, f"reviewed WhatsApp control is missing: {required}")
@@ -298,6 +369,7 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
     makefile = (root / "Makefile").read_text(encoding="utf-8")
     _require('"services/a1_whatsapp_bridge"' in pyproject, "pytest path omits the WhatsApp bridge")
     _require("tests/test_whatsapp_bridge.py" in test_script, "default test gate omits WhatsApp tests")
+    _require("tests/test_whatsapp_activation.py" in test_script, "default test gate omits WhatsApp activation tests")
     _require("tests/test_component_install.py" in test_script, "default test gate omits component install tests")
     _require("tests/test_component_release.py" in test_script, "default test gate omits component release tests")
     _require(

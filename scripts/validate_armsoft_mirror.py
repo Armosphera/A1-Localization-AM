@@ -24,6 +24,8 @@ from a1_armsoft_mirror import (  # noqa: E402
     AccountantApiContract,
     AccountantDocumentDetailContract,
     HybridReconciliationContract,
+    HybridTraceProjectionContract,
+    HybridTracePublicationContract,
     MirrorContract,
     OnlineMirrorMappingContract,
 )
@@ -82,7 +84,7 @@ FORBIDDEN_MODELS = {
     "stock.quant",
     "stock.valuation.layer",
 }
-EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "6706d3dfeb72733742178bd7afdb69bb3b605c40a21599c70565e3f044066a6c"
+EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "817a0756ae0a1d5bc8c8e1b2a1dbcdcc93b64456b45c47882f7f0669539dd2d0"
 
 
 def _read(path: Path) -> str:
@@ -171,6 +173,7 @@ def _validate_linux_development_status(
 def validate() -> list[str]:
     problems: list[str] = []
     linux_development_status: Any = None
+    hybrid_trace_contract: HybridTraceProjectionContract | None = None
     try:
         contract = MirrorContract.load()
     except Exception as exc:
@@ -202,6 +205,7 @@ def validate() -> list[str]:
         addon = development_lock.get("addon", {})
         activation = development_lock.get("activation_gates", {})
         online_activation = development_lock.get("online_activation_gates", {})
+        hybrid_publication_activation = development_lock.get("hybrid_trace_publication_gates", {})
         if boundary != {
             "base_tag": "v1.0.0",
             "base_graph_changed": False,
@@ -211,7 +215,7 @@ def validate() -> list[str]:
         }:
             problems.append("development lock weakens the signed v1.0.0 boundary")
         if (
-            connector.get("version") != "0.6.0"
+            connector.get("version") != "0.11.0"
             or connector.get("contract_sha256") != contract.digest
             or connector.get("imported_tables") != 18
             or connector.get("known_table_dispositions") != 84
@@ -226,7 +230,7 @@ def validate() -> list[str]:
             or connector.get("customer_principal_proof_present") is not False
             or connector.get("source_mode_selection")
             != {
-                "schema_version": 1,
+                "schema_version": 2,
                 "registry": "data/governance/armsoft_source_modes_v1.json",
                 "secret_free_profile_binding": "sha256",
                 "legacy_sql_compatibility": True,
@@ -235,6 +239,15 @@ def validate() -> list[str]:
                 "automatic_mode_switch": False,
                 "mode_change_requires_new_profile": True,
                 "mode_change_requires_full_reconciliation": True,
+                "exact_profile_admission_required_for_new_profiles": True,
+                "profile_admission_policy": "connectors/a1_armsoft_mirror/profile_admission_policy.json",
+                "profile_admission_policy_sha256": "db8a251f072bce03b0af41b28012fb1a39ece416053dd4f6d492ad4133130979",
+                "rolling_recent_version_window_years": 2,
+                "legacy_online_and_hybrid_admission": False,
+                "profile_admission_enables_production": False,
+                "admission_binding_required_for_signed_activation": True,
+                "legacy_v1_signed_activation": False,
+                "activation_binding_status": "implemented_fail_closed",
             }
             or connector.get("activation_runtime")
             != {
@@ -265,14 +278,40 @@ def validate() -> list[str]:
                 problems.append(f"online document-detail contract lock is invalid: {exc}")
                 document_contract = None
             try:
-                hybrid_contract = HybridReconciliationContract.load(
-                    online_contract=online_contract,
-                    document_contract=document_contract,
-                    mirror_contract=contract,
-                ) if document_contract is not None else None
+                hybrid_contract = (
+                    HybridReconciliationContract.load(
+                        online_contract=online_contract,
+                        document_contract=document_contract,
+                        mirror_contract=contract,
+                    )
+                    if document_contract is not None
+                    else None
+                )
             except Exception as exc:
                 problems.append(f"online hybrid reconciliation contract lock is invalid: {exc}")
                 hybrid_contract = None
+            try:
+                hybrid_trace_contract = (
+                    HybridTraceProjectionContract.load(
+                        hybrid_contract=hybrid_contract,
+                        mapping_contract=online_mapping,
+                        mirror_contract=contract,
+                    )
+                    if hybrid_contract is not None and online_mapping is not None
+                    else None
+                )
+            except Exception as exc:
+                problems.append(f"online hybrid trace projection contract lock is invalid: {exc}")
+                hybrid_trace_contract = None
+            try:
+                hybrid_publication_contract = (
+                    HybridTracePublicationContract.load(candidate_contract=hybrid_trace_contract)
+                    if hybrid_trace_contract is not None
+                    else None
+                )
+            except Exception as exc:
+                problems.append(f"online hybrid trace publication contract lock is invalid: {exc}")
+                hybrid_publication_contract = None
             if connector.get("online_api_candidate") != {
                 "contract": "connectors/a1_armsoft_mirror/online_contract_lock.json",
                 "contract_sha256": online_contract.digest,
@@ -288,9 +327,7 @@ def validate() -> list[str]:
                 "inbox_model_independent": True,
                 "inbox_projection_created": False,
                 "online_mapping_contract": "connectors/a1_armsoft_mirror/online_mapping_lock.json",
-                "online_mapping_contract_sha256": (
-                    online_mapping.digest if online_mapping is not None else None
-                ),
+                "online_mapping_contract_sha256": (online_mapping.digest if online_mapping is not None else None),
                 "verified_staging_runtime": "a1_armsoft_mirror.VerifiedApiInboxStager",
                 "verified_raw_reconstruction": True,
                 "source_neutral_staging_present": True,
@@ -337,8 +374,44 @@ def validate() -> list[str]:
                     hybrid_contract.digest if hybrid_contract is not None else None
                 ),
                 "exact_hybrid_route_count": 3,
+                "profile_certifiable_hybrid_route_count": 2,
+                "hybrid_route_authority_runtime": "a1_armsoft_mirror.HybridRouteAuthority",
+                "hybrid_route_authority_owner_only": True,
+                "hybrid_route_authority_publication_eligible": False,
                 "exact_hybrid_document_linkage_candidate_present": True,
                 "exact_hybrid_transaction_multiset_control_present": True,
+                "hybrid_trace_projection_contract": (
+                    "connectors/a1_armsoft_mirror/hybrid_trace_projection_lock.json"
+                ),
+                "hybrid_trace_projection_contract_sha256": (
+                    hybrid_trace_contract.digest if hybrid_trace_contract is not None else None
+                ),
+                "hybrid_trace_projection_runtime": "a1_armsoft_mirror.build_hybrid_trace_projection",
+                "hybrid_trace_repository_runtime": "a1_armsoft_mirror.HybridTraceProjectionRepository",
+                "hybrid_trace_publication_contract": (
+                    "connectors/a1_armsoft_mirror/hybrid_trace_publication_lock.json"
+                ),
+                "hybrid_trace_publication_contract_sha256": (
+                    hybrid_publication_contract.digest if hybrid_publication_contract is not None else None
+                ),
+                "hybrid_trace_publication_runtime": "a1_armsoft_mirror.HybridTracePublicationRepository",
+                "hybrid_trace_publication_activation_runtime": (
+                    "a1_armsoft_mirror.load_hybrid_publication_activation"
+                ),
+                "hybrid_trace_signed_activation_supported": True,
+                "hybrid_trace_customer_activation_receipt_present": False,
+                "hybrid_trace_candidate_cursor_present": True,
+                "hybrid_trace_production_cursor_present": False,
+                "hybrid_trace_production_cursor_repository_present": True,
+                "hybrid_trace_complete_document_dispositions_required": True,
+                "hybrid_trace_customer_policy_required": True,
+                "hybrid_trace_application_cycle_integrity_required": True,
+                "hybrid_trace_latest_sql_publication_required": True,
+                "hybrid_trace_sql_reconciliation_required": True,
+                "hybrid_trace_financial_source": "authoritative_sql_mirror",
+                "hybrid_trace_online_projection": "trace_only",
+                "hybrid_trace_mcp_diagnostics_present": True,
+                "hybrid_trace_production_publication_eligible": False,
                 "financial_reconciliation_present": False,
                 "orchestration_runtime": "a1_armsoft_mirror.OnlineSyncRunner",
                 "acquisition_state_repository_present": True,
@@ -359,13 +432,14 @@ def validate() -> list[str]:
                 "scheduler_acquisition_and_nonpublishing_staging_only": True,
                 "scheduler_secret_free_enqueue": True,
                 "scheduler_worker_secret_isolated": True,
-                "production_cursor_repository_present": False,
+                "production_cursor_repository_present": True,
+                "candidate_trace_repository_present": True,
                 "publication_eligible": False,
                 "live_customer_tested": False,
-                "cursor_repository_present": False,
+                "cursor_repository_present": True,
                 "mirror_projection_present": False,
                 "production_readiness_report_present": True,
-                "production_activation_supported": False,
+                "production_activation_supported": True,
             }:
                 problems.append("Armsoft online API development lock identity is invalid")
         if connector.get("hybrid_candidate") != {
@@ -373,14 +447,45 @@ def validate() -> list[str]:
             "transaction_control_runtime": "a1_armsoft_mirror.reconcile_hybrid_transaction_controls",
             "contract": "connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json",
             "contract_sha256": hybrid_contract.digest if hybrid_contract is not None else None,
+            "trace_projection_contract": "connectors/a1_armsoft_mirror/hybrid_trace_projection_lock.json",
+            "trace_projection_contract_sha256": (
+                hybrid_trace_contract.digest if hybrid_trace_contract is not None else None
+            ),
+            "trace_projection_runtime": "a1_armsoft_mirror.build_hybrid_trace_projection",
+            "trace_repository_runtime": "a1_armsoft_mirror.HybridTraceProjectionRepository",
+            "production_trace_contract": "connectors/a1_armsoft_mirror/hybrid_trace_publication_lock.json",
+            "production_trace_contract_sha256": (
+                hybrid_publication_contract.digest if hybrid_publication_contract is not None else None
+            ),
+            "production_trace_repository_runtime": "a1_armsoft_mirror.HybridTracePublicationRepository",
+            "production_trace_activation_runtime": "a1_armsoft_mirror.load_hybrid_publication_activation",
+            "production_trace_signed_activation_supported": True,
+            "production_trace_activation_receipt_present": False,
+            "production_trace_cursor_repository_present": True,
+            "production_trace_cursor_present": False,
+            "customer_coverage_policy_runtime": "a1_armsoft_mirror.HybridTraceCoveragePolicy",
+            "customer_coverage_policy_example": (
+                "packaging/systemd/a1-suite-armsoft-hybrid-trace-policy.example.json"
+            ),
+            "customer_coverage_policy_cli": "scripts/armsoft_hybrid_trace_policy.py",
             "sql_journal_identity_authoritative": True,
             "api_transaction_identity_claim": "control_multiset_only",
             "exact_document_isn_required": True,
             "exact_line_identity_required": True,
             "supported_exact_line_routes": ["invoice", "materials_movement", "storage_input_order"],
+            "profile_certifiable_line_routes": ["retail_sale", "transfer_invoice"],
+            "profile_certifiable_route_authority_required": True,
+            "route_authority_exact_source_version_build_required": True,
+            "route_authority_profile_admission_receipt_required": True,
+            "route_authority_sql_schema_evidence_required": True,
             "unsupported_routes_quarantined": True,
             "source_lineage_required": True,
             "candidate_projection_only": True,
+            "candidate_cursor_only": True,
+            "backdated_document_corrections_visible_without_cursor_regression": True,
+            "every_document_type_disposition_required": True,
+            "journal_only_disposition_requires_customer_evidence": True,
+            "duplicate_financial_projection_permitted": False,
             "exact_control_keys": True,
             "row_coalescing": False,
             "automatic_failover": False,
@@ -395,6 +500,7 @@ def validate() -> list[str]:
             or service.get("raw_payload_tools") is not False
             or service.get("model_access") is not False
             or service.get("bulk_mcp_sync") is not False
+            or service.get("hybrid_trace_status_source") != "optional_owner_only_sqlite"
         ):
             problems.append("Armsoft MCP development boundary is invalid")
         if (
@@ -433,8 +539,10 @@ def validate() -> list[str]:
             "native_linux_runtime": "required",
             "signed_connector_tuple": "required",
             "armenian_russian_h2": "required",
+            "profile_admission_request_and_receipt": "required",
+            "source_selection_schema": 2,
             "scheduler_control": "ed25519_profile_evidence_baseline_receipt",
-            "activation_receipt_schema": 2,
+            "activation_receipt_schema": 3,
             "evidence_validation": "semantic_profile_bound_exact_schema",
             "connector_tuple_signature": "ed25519_trusted_release_key",
             "generic_linux_matrix_accepted_for_production": False,
@@ -455,6 +563,9 @@ def validate() -> list[str]:
             "full_signed_inbox_baseline": "required",
             "native_linux_runtime": "required",
             "owner_activation": "required",
+            "profile_admission_request_and_receipt": "required",
+            "source_selection_schema": 2,
+            "activation_receipt_schema": 2,
             "hybrid_independent_control": "required_for_hybrid",
             "exact_mapping_for_production": "unresolved",
             "source_to_a1_reconciliation_for_production": "unresolved",
@@ -465,6 +576,30 @@ def validate() -> list[str]:
         }
         if online_activation != expected_online_activation:
             problems.append("Armsoft online activation gate contract is invalid")
+        expected_hybrid_publication_activation = {
+            "receipt_scope": "publish_reconciled_hybrid_trace_only",
+            "signature_algorithm": "Ed25519",
+            "activation_receipt_schema": 1,
+            "exact_candidate_binding": "required",
+            "exact_a1_release_binding": "required",
+            "sql_activation_receipt": "required",
+            "online_activation_receipt": "required",
+            "customer_policy": "required",
+            "dual_source_reconciliation": "required",
+            "recovery_and_rollback": "required",
+            "owner_activation": "required",
+            "candidate_must_be_current_for_window": True,
+            "production_cursor_repository": "implemented_append_only_transactional",
+            "backdated_cursor_regression_permitted": False,
+            "financial_source": "authoritative_sql_mirror",
+            "online_projection": "trace_only",
+            "source_writes": False,
+            "native_odoo_accounting_writes": False,
+            "customer_activation_receipt_present": False,
+            "production_publication_enabled": False,
+        }
+        if hybrid_publication_activation != expected_hybrid_publication_activation:
+            problems.append("Armsoft hybrid publication activation gate contract is invalid")
 
     try:
         manifest = ast.literal_eval(_read(ADDON / "__manifest__.py"))
@@ -487,13 +622,15 @@ def validate() -> list[str]:
     gateway_source = _read(SERVICE / "a1_armsoft_mcp/gateway.py")
     if 'if __name__ == "__main__":' not in gateway_source:
         problems.append("Unix gateway has no executable module guard")
-    for control in ("authorize_odoo_actor", "outcome=\"denied\"", "0o027"):
+    for control in ("authorize_odoo_actor", 'outcome="denied"', "0o027"):
         if control not in gateway_source:
             problems.append(f"Unix gateway owner/audit boundary is missing: {control}")
     engine_source = _read(CONNECTOR / "a1_armsoft_mirror/engine.py")
     repository_source_text = _read(CONNECTOR / "a1_armsoft_mirror/repository.py")
     worker_source = _read(CONNECTOR / "a1_armsoft_mirror/worker.py")
     reconciliation_source = _read(CONNECTOR / "a1_armsoft_mirror/reconciliation.py")
+    hybrid_trace_source = _read(CONNECTOR / "a1_armsoft_mirror/hybrid_trace_projection.py")
+    hybrid_publication_source = _read(CONNECTOR / "a1_armsoft_mirror/hybrid_trace_publication.py")
     for control in ("SOURCE_CURSOR_REGRESSION", "ROWVERSION_AFTER_CURSOR"):
         if control not in engine_source:
             problems.append(f"Armsoft incremental cursor control is missing: {control}")
@@ -530,6 +667,80 @@ def validate() -> list[str]:
     for control in ("_SyncLeaseHeartbeat", "WORKER_HEARTBEAT_SECONDS", "SYNC_LEASE_LOST"):
         if control not in worker_source:
             problems.append(f"Armsoft worker heartbeat control is missing: {control}")
+    for control in (
+        "authoritative_sql_mirror",
+        "trace_only",
+        "HybridTraceCoveragePolicy",
+        "HybridTraceProjectionRepository",
+        "complete_transaction_window_required",
+        "every_document_type_disposition_required",
+        "journal_only_types_require_customer_evidence",
+        "PRAGMA journal_mode=DELETE",
+        "production_publication_eligible is False",
+        "production_cursor_advanced is False",
+        "amount_only_link_used is False",
+        "ORDER BY c.created_at DESC",
+    ):
+        if control not in hybrid_trace_source:
+            problems.append(f"Armsoft hybrid trace safety control is missing: {control}")
+    for control in (
+        "APPROVED_FOR_HYBRID_TRACE_PUBLICATION",
+        "HybridTracePublicationRepository",
+        "candidate_must_be_current_for_window",
+        "published_trace_only",
+        "production_cursor_transactional",
+        "source_write_capability",
+        "cursor_advanced",
+        "BEGIN IMMEDIATE",
+    ):
+        if control not in hybrid_publication_source:
+            problems.append(f"Armsoft hybrid publication safety control is missing: {control}")
+    mcp_policy_source = _read(SERVICE / "a1_armsoft_mcp/policy.py")
+    mcp_service_source = _read(SERVICE / "a1_armsoft_mcp/service.py")
+    environment_example = _read(ROOT / "packaging/systemd/a1-suite-armsoft-mirror.env.example")
+    for control in (
+        "A1_ARMSOFT_HYBRID_TRACE_DB",
+        "A1_ARMSOFT_HYBRID_PUBLICATION_DB",
+        "hybrid_trace_database",
+        "hybrid_publication_database",
+    ):
+        if control not in mcp_policy_source + environment_example:
+            problems.append(f"Armsoft hybrid trace MCP configuration is missing: {control}")
+    for control in (
+        "hybrid_trace_projection",
+        "hybrid_trace_publication",
+        "trace_document",
+        "unmapped_records",
+    ):
+        if control not in mcp_service_source:
+            problems.append(f"Armsoft hybrid trace MCP diagnostic is missing: {control}")
+    hybrid_trace_policy_cli = _read(ROOT / "scripts/armsoft_hybrid_trace_policy.py")
+    for control in (
+        "PASS_NONPUBLISHING_HYBRID_TRACE_POLICY",
+        "HybridTraceCoveragePolicy.load",
+        '"production_publication_eligible": False',
+        '"production_cursor_advanced": False',
+    ):
+        if control not in hybrid_trace_policy_cli:
+            problems.append(f"Armsoft hybrid trace policy CLI control is missing: {control}")
+    try:
+        policy_example = json.loads(
+            _read(ROOT / "packaging/systemd/a1-suite-armsoft-hybrid-trace-policy.example.json")
+        )
+    except (OSError, json.JSONDecodeError) as exc:
+        problems.append(f"Armsoft hybrid trace policy example is invalid: {exc}")
+    else:
+        if (
+            policy_example.get("projection_contract_sha256")
+            != (hybrid_trace_contract.digest if hybrid_trace_contract is not None else None)
+            or policy_example.get("controls", {}).get("financial_source") != "authoritative_sql_mirror"
+            or policy_example.get("controls", {}).get("online_projection") != "trace_only"
+            or policy_example.get("controls", {}).get("production_publication_permitted") is not False
+            or policy_example.get("controls", {}).get("production_cursor_permitted") is not False
+            or not policy_example.get("sql_source_product")
+            or not policy_example.get("sql_source_version")
+        ):
+            problems.append("Armsoft hybrid trace policy example weakens or drifts from the contract")
 
     component_text = "\n".join(
         _read(path)
@@ -743,6 +954,8 @@ def validate() -> list[str]:
         "A1_ARMSOFT_SIGNED_TUPLE_EVIDENCE=",
         "A1_ARMSOFT_RELEASE_PUBLIC_KEY=",
         "A1_ARMSOFT_H2_EVIDENCE=",
+        "A1_ARMSOFT_PROFILE_ADMISSION_REQUEST=",
+        "A1_ARMSOFT_PROFILE_ADMISSION_RECEIPT=",
         "A1_ARMSOFT_DISTRIBUTION_ROOT=",
         "A1_ARMSOFT_INITIAL_RECONCILIATION_APPROVED=",
     ):

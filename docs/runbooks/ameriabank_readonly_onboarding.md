@@ -10,7 +10,7 @@ supports certified file intake now. A complete contract-driven sandbox data
 plane and a signed normalized Odoo projection intake are implemented in
 `connectors/a1_bank_readonly` and `a1_suite_dynamic_cashflow`. The live launcher
 and scheduler remain disabled until the bank supplies the private contract and
-sandbox evidence. Connector 0.4.0 now implements the separate signed
+sandbox evidence. Connector 0.5.0 implements the separate signed
 customer/provider activation receipt that must bind those materials before
 either can start.
 
@@ -21,10 +21,17 @@ portable connector package and hardened container controls, but it cannot
 replace the exact network-enabled launcher and provider tuple required for a
 real customer.
 
+Connector 0.5.0 also packages a separate sandbox-certification runner and a
+hardened systemd one-shot unit. The runner is explicit, value-free, GET-only,
+reconciliation-gated, OAuth/mTLS profile-bound, and auditable. The base unit
+denies every non-local destination; an owner-reviewed customer drop-in must add
+the exact approved provider and DNS IPs. This closes the generic launcher
+implementation gap, not either customer-native network certification gate.
+
 Official public references:
 
 - https://online.ameriabank.am/InternetBank/Resources/Files/Help/hy-AM/AccountsList.htm
-- https://ameriabank.am/Portals/0/files/Business/green/Corporate_tariffs_30.04.2025_eng.pdf
+- https://ameriabank.am/Portals/0/files/Business/green/Corporate_tariffs_03.04.26_eng.pdf
 
 The dated tariff identifies the business Internet Banking API as a contracted
 feature and says requests use the customer's own IP through a private link. It
@@ -59,7 +66,7 @@ exact bank-supplied sandbox adapter and its evidence are internally bound and
 ready for release review. Customer production requires a separate signed
 production receipt and reconciliation gate.
 
-Connector 0.4.0 also provides:
+Connector 0.5.0 also provides:
 
 - an exact private JSON response-mapping contract bound to the onboarding
   profile and API schema hashes;
@@ -93,6 +100,12 @@ Connector 0.4.0 also provides:
   exact A1 successor tuple, connector tree, Linux lock, customer profile,
   bank contract, ten distinct external gate receipts, latest reconciled run,
   and exported normalized projection.
+- an explicit `sync-sandbox` runner with an owner-only canonical runtime
+  credential, exact OAuth bearer/mTLS matching, certificate hash binding,
+  value-free append-only audit events, and no production mode;
+- a systemd one-shot launcher using `LoadCredential`, no `[Install]` section,
+  non-secret environment fields, and `IPAddressDeny=any` until an exact
+  customer network drop-in is reviewed.
 
 The full pipeline runs without MCP or any language model. No listener is
 opened, no payment operation exists, and no native Odoo accounting record is
@@ -163,8 +176,9 @@ It intentionally omits the private contract values.
 5. Prove partial failure and retry do not advance the cursor or publish rows.
 6. Export a signed normalized projection and reconcile its Odoo account,
    transaction, correction, quarantine, and cash-flow totals to the sandbox.
-7. Starting from the passing provider-off Linux matrix, build and sign the
-   exact network-enabled `amd64` and `arm64` launcher tuples bound to the bank
+7. Starting from the passing provider-off Linux matrix and the packaged
+   sandbox runner, execute and sign the exact network-enabled `amd64` and
+   `arm64` launcher tuples bound to the bank
    contract, GET allowlist, egress policy, and secret-store receipt.
 8. Perform H5/privacy review and owner approval for the customer profile.
 9. Place the ten exact gate receipts in one owner-only mode-0700 certification
@@ -237,3 +251,19 @@ It builds and runs both locked architectures with `--network none`, a read-only
 root, UID/GID 10001, dropped capabilities, no mounts, no ports, and bounded
 resources. Never pass a credential, provider profile, endpoint, account file,
 or customer payload to this harness.
+
+## Sandbox Runner Packaging
+
+The provider-off matrix remains the reproducible package proof. The separate
+networked runner is installed from:
+
+- `packaging/systemd/a1-suite-ameriabank-sandbox-cert.service`;
+- `packaging/systemd/a1-suite-ameriabank-sandbox-cert.env.example`;
+- `packaging/systemd/a1-suite-ameriabank-sandbox-cert-mtls.conf.example`.
+
+Do not enable or schedule the unit. Copy the environment template without
+adding secret values, install exact owner-only systemd credentials, and add
+only the signed customer IP allowlist as a drop-in. Start the one-shot service
+manually for each approved sandbox certification run. A successful run is still
+`production_enabled: false` and cannot satisfy the live customer tuple by
+itself.

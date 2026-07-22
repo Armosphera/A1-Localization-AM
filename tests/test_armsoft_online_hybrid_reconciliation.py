@@ -7,27 +7,113 @@ from types import MappingProxyType
 
 import pytest
 from a1_armsoft_mirror import (
+    AccountantApiContract,
+    AccountantApiProfile,
     ApiDatasetBundle,
     ApiPageEvidence,
     ApiProjectedRow,
     ContractError,
     DocumentDetailHydration,
     Entity,
+    HybridApplicationEvidence,
+    HybridDocumentTypeControl,
     HybridReconciliationContract,
+    HybridRouteAuthority,
+    HybridRouteAuthorityBinding,
+    HybridTraceCoveragePolicy,
+    HybridTraceProjectionContract,
+    HybridTraceProjectionRepository,
+    SqlMirrorPublicationEvidence,
+    build_hybrid_trace_projection,
+    hybrid_entity_set_sha256,
     reconcile_hybrid_document,
     reconcile_hybrid_transaction_controls,
 )
-from a1_armsoft_mirror.canonical import digest
+from a1_armsoft_mirror.canonical import canonical_json, digest
 from a1_armsoft_mirror.online_document_detail import (
     AccountantDocumentDetailContract,
     AccountantDocumentDetailProfile,
     project_document_detail_response,
 )
 
+from scripts.armsoft_hybrid_route_authority import validate_authority
+from scripts.armsoft_hybrid_trace_policy import validate_policy
+
 DOCUMENT_ISN = "11111111-2222-4333-8444-555555555555"
 DOCUMENT_ISN_UPPER = DOCUMENT_ISN.upper()
 PROFILE_ID = "synthetic-hybrid-profile"
 COMPANY_CODE = "SYNTHETIC-COMPANY"
+
+
+def _online_profile() -> AccountantApiProfile:
+    contract = AccountantApiContract.load()
+    return AccountantApiProfile(
+        profile_id=PROFILE_ID,
+        profile_generation=1,
+        source_company_code=COMPANY_CODE,
+        source_product="Armsoft Accountant",
+        source_edition="Accountant 9",
+        source_version="9.0.0",
+        source_build="SYNTHETIC-BUILD",
+        expected_version_response="9.0.0",
+        api_base_url=contract.base_url,
+        openapi_sha256=contract.openapi_sha256,
+        online_contract_sha256=contract.digest,
+        credential_id="synthetic-accountant9-key",
+        language="hy-AM",
+        enabled_datasets=("documents",),
+        page_size=1000,
+        maximum_pages=10,
+        maximum_rows_per_dataset=100,
+        maximum_response_bytes=1024 * 1024,
+        timeout_seconds=10,
+        maximum_retries=0,
+        overlap_seconds=86_400,
+        maximum_window_days=366,
+        full_baseline_interval_days=7,
+        naive_timestamp_utc_offset_minutes=240,
+    )
+
+
+def _profile_payload(profile: AccountantApiProfile) -> dict[str, object]:
+    return {
+        "api_base_url": profile.api_base_url,
+        "approved_read_only": True,
+        "automatic_failover": False,
+        "credential_id": profile.credential_id,
+        "enabled_datasets": list(profile.enabled_datasets),
+        "expected_version_response": profile.expected_version_response,
+        "full_baseline_interval_days": profile.full_baseline_interval_days,
+        "language": profile.language,
+        "maximum_pages": profile.maximum_pages,
+        "maximum_response_bytes": profile.maximum_response_bytes,
+        "maximum_retries": profile.maximum_retries,
+        "maximum_rows_per_dataset": profile.maximum_rows_per_dataset,
+        "maximum_window_days": profile.maximum_window_days,
+        "native_odoo_accounting_writes": False,
+        "naive_timestamp_utc_offset_minutes": profile.naive_timestamp_utc_offset_minutes,
+        "network_exposed": False,
+        "online_contract_sha256": profile.online_contract_sha256,
+        "openapi_sha256": profile.openapi_sha256,
+        "overlap_seconds": profile.overlap_seconds,
+        "page_size": profile.page_size,
+        "profile_generation": profile.profile_generation,
+        "profile_id": profile.profile_id,
+        "schema_version": 1,
+        "source_build": profile.source_build,
+        "source_company_code": profile.source_company_code,
+        "source_edition": profile.source_edition,
+        "source_product": profile.source_product,
+        "source_version": profile.source_version,
+        "source_writes": False,
+        "timeout_seconds": profile.timeout_seconds,
+    }
+
+
+def _owner_json(path, payload):
+    path.write_text(json.dumps(payload, sort_keys=True), encoding="utf-8")
+    path.chmod(0o600)
+    return path
 
 
 def _document_profile(route="storage_input_order", document_type="42"):
@@ -89,9 +175,7 @@ def _hydration(route="storage_input_order", *, response=None, document_type="42"
     detail_contract = AccountantDocumentDetailContract.load()
     document_profile = _document_profile(route, document_type)
     operation = detail_contract.operations[route]
-    raw_body = json.dumps(
-        response or _storage_input_response(), ensure_ascii=False, separators=(",", ":")
-    ).encode()
+    raw_body = json.dumps(response or _storage_input_response(), ensure_ascii=False, separators=(",", ":")).encode()
     response_sha256 = hashlib.sha256(raw_body).hexdigest()
     rows, issues, line_count = project_document_detail_response(
         operation=operation,
@@ -275,7 +359,7 @@ def _invoice_response():
     }
 
 
-def _outbound_invoice_sql_entities(*, include_journal=True):
+def _outbound_invoice_sql_entities(*, include_journal=True, document_type=77):
     document_key = f"document:{DOCUMENT_ISN_UPPER}"
     entities = [
         _entity(
@@ -283,7 +367,7 @@ def _outbound_invoice_sql_entities(*, include_journal=True):
             document_key,
             {
                 "source_isn": DOCUMENT_ISN_UPPER,
-                "document_type": 77,
+                "document_type": document_type,
                 "document_state": 2,
                 "date": "2026-04-10",
                 "document_number": "SYN-INV-001",
@@ -337,6 +421,38 @@ def _outbound_invoice_sql_entities(*, include_journal=True):
     return tuple(entities)
 
 
+def _route_authority(route, document_type, *, document_profile=None):
+    contract = HybridReconciliationContract.load()
+    profile = document_profile or _document_profile(route, str(document_type))
+    return HybridRouteAuthority(
+        authority_id="synthetic-route-authority",
+        authority_generation=1,
+        profile_id=PROFILE_ID,
+        profile_generation=profile.profile_generation,
+        source_company_code=COMPANY_CODE,
+        source_product="Armsoft Accountant",
+        source_edition="Accountant 9",
+        source_version="9.0.0",
+        source_build="SYNTHETIC-BUILD",
+        base_profile_sha256=profile.base_profile_sha256,
+        document_profile_sha256=profile.digest,
+        hybrid_contract_sha256=contract.digest,
+        sql_mirror_contract_sha256=contract.sql_mirror_contract_sha256,
+        profile_admission_receipt_sha256="e" * 64,
+        route_bindings=MappingProxyType(
+            {
+                route: HybridRouteAuthorityBinding(
+                    route=route,
+                    document_types=(str(document_type),),
+                    target_entity_type="outbound_invoice_line",
+                    source_table="MTINVOICELIST",
+                    evidence_sha256="f" * 64,
+                )
+            }
+        ),
+    )
+
+
 def _reconcile_document(hydration, entities, **kwargs):
     return reconcile_hybrid_document(
         hydration,
@@ -364,9 +480,14 @@ def test_hybrid_contract_is_complete_exact_and_nonpublishing():
         "storage_input_order",
         "transfer_invoice",
     }
+    assert {route for route, binding in contract.routes.items() if binding.disposition == "exact-hybrid-candidate"} == {
+        "invoice",
+        "materials_movement",
+        "storage_input_order",
+    }
     assert {
-        route for route, binding in contract.routes.items() if binding.disposition == "exact-hybrid-candidate"
-    } == {"invoice", "materials_movement", "storage_input_order"}
+        route for route, binding in contract.routes.items() if binding.disposition == "profile-certification-required"
+    } == {"retail_sale", "transfer_invoice"}
     assert contract.routes["invoice"].target_entity_type == "outbound_invoice_line"
     assert contract.routes["storage_input_order"].target_entity_type == "material_receipt"
     assert contract.routes["storage_input_order"].api_identity_field == "sourceRowId"
@@ -489,9 +610,7 @@ def test_corrected_line_mismatch_emits_multiple_stable_issues_without_amount_lin
     second = _reconcile_document(hydration, tuple(changed))
 
     line_issues = [
-        issue
-        for issue in first.issues
-        if issue.target_identity == f"material_receipt:{DOCUMENT_ISN_UPPER}:92"
+        issue for issue in first.issues if issue.target_identity == f"material_receipt:{DOCUMENT_ISN_UPPER}:92"
     ]
     assert first.candidate_projection_eligible is False
     assert len(line_issues) == 2
@@ -569,9 +688,132 @@ def test_customer_profile_gated_outbound_invoice_links_exact_zero_row_id():
     assert result.production_publication_eligible is False
     assert result.issues == ()
     assert len(result.line_links) == 1
-    assert result.line_links[0].target_entity_key == (
-        f"outbound_invoice_line:{DOCUMENT_ISN_UPPER}:0"
+    assert result.line_links[0].target_entity_key == (f"outbound_invoice_line:{DOCUMENT_ISN_UPPER}:0")
+
+
+@pytest.mark.parametrize("route,document_type", [("retail_sale", 88), ("transfer_invoice", 89)])
+def test_version_bound_route_authority_enables_exact_candidate_without_publication(route, document_type):
+    profile = _document_profile(route, str(document_type))
+    authority = _route_authority(route, document_type, document_profile=profile)
+    result = _reconcile_document(
+        _hydration(route, response=_invoice_response(), document_type=str(document_type)),
+        _outbound_invoice_sql_entities(document_type=document_type),
+        document_profile=profile,
+        route_authority=authority,
     )
+
+    assert result.disposition == "profile-certified-hybrid-candidate"
+    assert result.route_authority_sha256 == authority.digest
+    assert result.candidate_projection_eligible is True
+    assert result.production_publication_eligible is False
+    assert result.native_odoo_accounting_writes is False
+    assert result.as_dict()["schema_version"] == 2
+    assert result.issues == ()
+    assert [link.target_entity_key for link in result.line_links] == [f"outbound_invoice_line:{DOCUMENT_ISN_UPPER}:0"]
+
+
+def test_profile_certifiable_route_without_exact_authority_stays_quarantined():
+    result = _reconcile_document(
+        _hydration("retail_sale", response=_invoice_response(), document_type="88"),
+        _outbound_invoice_sql_entities(document_type=88),
+    )
+
+    assert result.disposition == "profile-certification-required"
+    assert result.route_authority_sha256 is None
+    assert result.candidate_projection_eligible is False
+    assert result.document_entity_key is None
+    assert result.line_links == ()
+    assert {issue.rule_code for issue in result.issues} == {"HYBRID_DOCUMENT_ROUTE_AUTHORITY_REQUIRED"}
+
+
+def test_route_authority_is_customer_version_and_build_bound():
+    route = "retail_sale"
+    document_type = "88"
+    profile = _document_profile(route, document_type)
+    authority = _route_authority(route, document_type, document_profile=profile)
+    hydration = _hydration(route, response=_invoice_response(), document_type=document_type)
+    foreign_source = replace(
+        hydration,
+        source_bundle=replace(hydration.source_bundle, source_version="9.0.1"),
+    )
+
+    with pytest.raises(ContractError, match="source identity drifted"):
+        _reconcile_document(
+            foreign_source,
+            _outbound_invoice_sql_entities(document_type=88),
+            document_profile=profile,
+            route_authority=authority,
+        )
+
+
+def test_route_authority_loader_requires_owner_only_file_and_exact_table_evidence(tmp_path):
+    route = "retail_sale"
+    document_type = "88"
+    profile = _document_profile(route, document_type)
+    contract = HybridReconciliationContract.load()
+    authority = _route_authority(route, document_type, document_profile=profile)
+    path = tmp_path / "route-authority.json"
+    path.write_text(json.dumps(authority.as_dict(), sort_keys=True), encoding="utf-8")
+    path.chmod(0o600)
+
+    loaded = HybridRouteAuthority.load(path, document_profile=profile, contract=contract)
+
+    assert loaded.digest == authority.digest
+    path.chmod(0o644)
+    with pytest.raises(ContractError, match="owner-only mode 0600"):
+        HybridRouteAuthority.load(path, document_profile=profile, contract=contract)
+
+    tampered = authority.as_dict()
+    tampered["route_bindings"][route]["source_table"] = "MTMOVELIST"
+    path.write_text(json.dumps(tampered, sort_keys=True), encoding="utf-8")
+    path.chmod(0o600)
+    with pytest.raises(ContractError, match="uncertified route mapping"):
+        HybridRouteAuthority.load(path, document_profile=profile, contract=contract)
+
+
+def test_route_authority_operator_command_validates_exact_synthetic_profile_set(tmp_path):
+    base = _online_profile()
+    document_contract = AccountantDocumentDetailContract.load(base_profile=base)
+    document_profile = AccountantDocumentDetailProfile(
+        profile_id=base.profile_id,
+        profile_generation=base.profile_generation,
+        base_profile_sha256=base.digest,
+        document_contract_sha256=document_contract.digest,
+        document_type_routes={"88": "retail_sale"},
+        maximum_lines_per_document=100,
+    )
+    authority = _route_authority("retail_sale", "88", document_profile=document_profile)
+    profile_path = _owner_json(tmp_path / "profile.json", _profile_payload(base))
+    document_profile_path = _owner_json(
+        tmp_path / "document-profile.json",
+        {
+            "schema_version": 1,
+            "profile_id": document_profile.profile_id,
+            "profile_generation": document_profile.profile_generation,
+            "base_profile_sha256": document_profile.base_profile_sha256,
+            "document_contract_sha256": document_profile.document_contract_sha256,
+            "document_type_routes": dict(document_profile.document_type_routes),
+            "maximum_lines_per_document": document_profile.maximum_lines_per_document,
+            "approved_read_only": True,
+            "native_odoo_accounting_writes": False,
+            "production_publication_permitted": False,
+            "source_writes": False,
+        },
+    )
+    authority_path = _owner_json(tmp_path / "authority.json", authority.as_dict())
+
+    result = validate_authority(
+        profile_path=profile_path,
+        document_profile_path=document_profile_path,
+        authority_path=authority_path,
+    )
+
+    assert result["status"] == "PASS_NONPUBLISHING_ROUTE_AUTHORITY"
+    assert result["authority_sha256"] == authority.digest
+    assert result["routes"] == ["retail_sale"]
+    assert result["route_count"] == 1
+    assert result["document_type_count"] == 1
+    assert result["production_publication_eligible"] is False
 
 
 def test_document_profile_digest_and_numeric_type_route_are_fail_closed():
@@ -826,3 +1068,337 @@ def test_document_contract_or_publication_claim_drift_is_rejected():
     publishing_bundle = replace(hydration.source_bundle, publication_eligible=True)
     with pytest.raises(ContractError, match="hydration is invalid"):
         replace(hydration, source_bundle=publishing_bundle)
+
+
+def _trace_profile():
+    return replace(_online_profile(), enabled_datasets=("documents", "transactions"))
+
+
+def _trace_policy(profile, *, include_type=True, journal_only=False):
+    projection_contract = HybridTraceProjectionContract.load()
+    controls = {}
+    if include_type:
+        controls["42"] = HybridDocumentTypeControl(
+            document_type="42",
+            disposition="sql-journal-only" if journal_only else "exact-trace-required",
+            route=None if journal_only else "storage_input_order",
+            reason="Synthetic exact customer document-type evidence.",
+            evidence_sha256="e" * 64,
+            route_authority_sha256=None,
+        )
+    return HybridTraceCoveragePolicy(
+        policy_id="synthetic-hybrid-trace-policy",
+        policy_generation=1,
+        profile_id=profile.profile_id,
+        profile_generation=profile.profile_generation,
+        profile_sha256=profile.digest,
+        source_company_code=profile.source_company_code,
+        source_product=profile.source_product,
+        source_edition=profile.source_edition,
+        source_version=profile.source_version,
+        source_build=profile.source_build,
+        sql_source_product=profile.source_product,
+        sql_source_version=profile.source_version,
+        source_database_identity_sha256="d" * 64,
+        projection_contract_sha256=projection_contract.digest,
+        document_types=MappingProxyType(controls),
+    )
+
+
+def _trace_application(profile, bundle, *, extra_issue=False):
+    issue_groups = [
+        MappingProxyType(
+            {
+                "count": len(bundle.rows),
+                "dataset": "transactions",
+                "field": field,
+                "rule_code": "ONLINE_EXACT_LINKAGE_MISSING",
+            }
+        )
+        for field in ("fBASE", "fDBCR", "fTRANS")
+    ]
+    issue_count = len(bundle.rows) * 3
+    datasets = [
+        MappingProxyType(
+            {
+                "api_bundle_content_sha256": bundle.content_sha256,
+                "dataset": "transactions",
+                "enabled": True,
+                "inventory_disposition": "requires-review",
+                "issue_count": issue_count,
+                "present": True,
+                "row_count": len(bundle.rows),
+            }
+        )
+    ]
+    if extra_issue:
+        issue_groups.append(
+            MappingProxyType(
+                {
+                    "count": 1,
+                    "dataset": "received_items_services",
+                    "field": "fROWNUM",
+                    "rule_code": "ONLINE_EXACT_LINKAGE_MISSING",
+                }
+            )
+        )
+        issue_count += 1
+        datasets.append(
+            MappingProxyType(
+                {
+                    "api_bundle_content_sha256": "b" * 64,
+                    "dataset": "received_items_services",
+                    "enabled": True,
+                    "inventory_disposition": "requires-review",
+                    "issue_count": 1,
+                    "present": True,
+                    "row_count": 1,
+                }
+            )
+        )
+    mapping = HybridTraceProjectionContract.load()
+    return HybridApplicationEvidence(
+        cycle_id="synthetic-hybrid-application-cycle",
+        profile_id=profile.profile_id,
+        profile_sha256=profile.digest,
+        source_company_code=profile.source_company_code,
+        through_date="2026-04-10",
+        cycle_content_sha256="a" * 64,
+        source_set_sha256="b" * 64,
+        state="quarantined",
+        reference_controls_passed=True,
+        issue_count=issue_count,
+        issue_groups=tuple(issue_groups),
+        datasets=tuple(datasets),
+        online_contract_sha256=mapping.online_contract_sha256,
+        mapping_contract_sha256=mapping.online_mapping_contract_sha256,
+        sql_mirror_contract_sha256=mapping.sql_mirror_contract_sha256,
+    )
+
+
+def _trace_sql_publication(entities):
+    contract = HybridTraceProjectionContract.load()
+    return SqlMirrorPublicationEvidence(
+        profile_id=PROFILE_ID,
+        run_id="synthetic-sql-publication",
+        snapshot_sha256="1" * 64,
+        contract_sha256=contract.sql_mirror_contract_sha256,
+        source_product="Armsoft Accountant",
+        source_version="9.0.0",
+        source_database_identity_sha256="d" * 64,
+        reconciliation_sha256="2" * 64,
+        reconciliation_gate_count=12,
+        entities=entities,
+        entity_set_sha256=hybrid_entity_set_sha256(entities),
+    )
+
+
+def test_hybrid_trace_coverage_policy_requires_owner_only_canonical_json(tmp_path):
+    profile = _trace_profile()
+    policy = _trace_policy(profile)
+    policy_path = tmp_path / "hybrid-trace-policy.json"
+    policy_path.write_text(canonical_json(policy.value()) + "\n", encoding="utf-8")
+    policy_path.chmod(0o600)
+
+    loaded = HybridTraceCoveragePolicy.load(policy_path, profile=profile)
+
+    assert loaded.digest == policy.digest
+    profile_path = tmp_path / "online-profile.json"
+    profile_path.write_text(json.dumps(_profile_payload(profile)), encoding="utf-8")
+    profile_path.chmod(0o600)
+    receipt = validate_policy(profile_path=profile_path, policy_path=policy_path)
+    assert receipt["status"] == "PASS_NONPUBLISHING_HYBRID_TRACE_POLICY"
+    assert receipt["policy_sha256"] == policy.digest
+    assert receipt["production_publication_eligible"] is False
+    policy_path.write_text(json.dumps(policy.value(), indent=2) + "\n", encoding="utf-8")
+    with pytest.raises(ContractError, match="shape is invalid"):
+        HybridTraceCoveragePolicy.load(policy_path, profile=profile)
+
+
+def _build_trace_projection(*, policy=None, application=None, entities=None, documents=None, bundle=None):
+    profile = _trace_profile()
+    sql_entities = entities or _sql_entities()
+    transaction_bundle = replace(bundle or _transaction_bundle(), profile_sha256=profile.digest)
+    transaction = reconcile_hybrid_transaction_controls(
+        transaction_bundle,
+        sql_entities,
+        sql_profile_id=PROFILE_ID,
+        sql_source_company_code=COMPANY_CODE,
+    )
+    return build_hybrid_trace_projection(
+        profile=profile,
+        policy=policy or _trace_policy(profile),
+        application=application or _trace_application(profile, transaction_bundle),
+        sql_publication=_trace_sql_publication(sql_entities),
+        transactions_bundle=transaction_bundle,
+        transaction_reconciliation=transaction,
+        document_reconciliations=(
+            tuple(documents) if documents is not None else (_reconcile_document(_hydration(), sql_entities),)
+        ),
+    )
+
+
+def test_hybrid_trace_projection_references_sql_finance_without_duplicating_it(tmp_path):
+    projection = _build_trace_projection()
+
+    assert projection.candidate_projection_eligible is True
+    assert projection.production_publication_eligible is False
+    assert projection.production_cursor_advanced is False
+    assert projection.duplicate_financial_projection is False
+    assert projection.native_odoo_accounting_writes is False
+    assert projection.financial_source == "authoritative_sql_mirror"
+    assert projection.online_projection == "trace_only"
+    assert projection.document_count == projection.exact_trace_count == 1
+    assert projection.line_link_count == 2
+
+    root = tmp_path / "trace"
+    root.mkdir(mode=0o700)
+    repository = HybridTraceProjectionRepository(root / "trace.sqlite3")
+    first = repository.record_candidate(projection, created_at="2026-07-22T12:00:00Z")
+    replay = repository.record_candidate(projection, created_at="2026-07-22T12:05:00Z")
+
+    assert first.created is True
+    assert replay.created is False
+    assert first.candidate_id == replay.candidate_id
+    assert repository.status(PROFILE_ID)["candidate_trace_cursor"] == "2026-04-10"
+    assert repository.status(PROFILE_ID)["production_cursor_present"] is False
+    trace = repository.trace_document(PROFILE_ID, document_isn=DOCUMENT_ISN, document_type="42")
+    assert trace is not None
+    assert trace["document_entity_key"] == f"document:{DOCUMENT_ISN_UPPER}"
+    assert trace["line_entity_keys"] == [
+        f"material_receipt:{DOCUMENT_ISN_UPPER}:91",
+        f"material_receipt:{DOCUMENT_ISN_UPPER}:92",
+    ]
+    assert repository.unmapped_records(PROFILE_ID)["total"] == 0
+
+
+def test_hybrid_trace_policy_binds_rest_and_sql_product_labels_independently():
+    profile = _trace_profile()
+    policy = replace(
+        _trace_policy(profile),
+        sql_source_product="Armsoft Accountant SQL mirror",
+        sql_source_version="9.0.0-sql-schema-1",
+    )
+    sql_publication = replace(
+        _trace_sql_publication(_sql_entities()),
+        source_product=policy.sql_source_product,
+        source_version=policy.sql_source_version,
+    )
+    bundle = replace(_transaction_bundle(), profile_sha256=profile.digest)
+    transaction = reconcile_hybrid_transaction_controls(
+        bundle,
+        sql_publication.entities,
+        sql_profile_id=PROFILE_ID,
+        sql_source_company_code=COMPANY_CODE,
+    )
+
+    projection = build_hybrid_trace_projection(
+        profile=profile,
+        policy=policy,
+        application=_trace_application(profile, bundle),
+        sql_publication=sql_publication,
+        transactions_bundle=bundle,
+        transaction_reconciliation=transaction,
+        document_reconciliations=(_reconcile_document(_hydration(), sql_publication.entities),),
+    )
+
+    assert projection.document_count == 1
+    with pytest.raises(ContractError, match="SQL publication differs"):
+        build_hybrid_trace_projection(
+            profile=profile,
+            policy=replace(policy, sql_source_version="9.0.0-other"),
+            application=_trace_application(profile, bundle),
+            sql_publication=sql_publication,
+            transactions_bundle=bundle,
+            transaction_reconciliation=transaction,
+            document_reconciliations=(_reconcile_document(_hydration(), sql_publication.entities),),
+        )
+
+
+def test_hybrid_trace_projection_refuses_silent_or_unresolved_document_coverage():
+    profile = _trace_profile()
+    unrelated = HybridDocumentTypeControl(
+        document_type="99",
+        disposition="sql-journal-only",
+        route=None,
+        reason="Synthetic unrelated customer disposition.",
+        evidence_sha256="9" * 64,
+        route_authority_sha256=None,
+    )
+    policy = replace(_trace_policy(profile), document_types=MappingProxyType({"99": unrelated}))
+    with pytest.raises(ContractError, match="no explicit disposition"):
+        _build_trace_projection(policy=policy)
+
+    with pytest.raises(ContractError, match="issue cardinality|another unresolved dataset"):
+        bundle = replace(_transaction_bundle(), profile_sha256=profile.digest)
+        _build_trace_projection(application=_trace_application(profile, bundle, extra_issue=True), bundle=bundle)
+
+    with pytest.raises(ContractError, match="reconciliation is missing"):
+        _build_trace_projection(documents=())
+
+
+def test_hybrid_trace_projection_rejects_stale_sql_target_and_failed_transaction_control():
+    entities = list(_sql_entities())
+    line = entities[1]
+    changed_payload = dict(line.payload)
+    changed_payload["amount"] = "191999"
+    entities[1] = _entity(line.entity_type, line.entity_key, changed_payload)
+    with pytest.raises(ContractError, match="exact document trace is incomplete|target changed"):
+        _build_trace_projection(entities=tuple(entities))
+
+    duplicate = _transaction_bundle(duplicate=True)
+    with pytest.raises(ContractError, match="transaction reconciliation is not publishable"):
+        _build_trace_projection(bundle=duplicate)
+
+
+def test_hybrid_trace_journal_only_disposition_is_explicit_and_visible(tmp_path):
+    profile = _trace_profile()
+    projection = _build_trace_projection(policy=_trace_policy(profile, journal_only=True), documents=())
+
+    assert projection.exact_trace_count == 0
+    assert projection.journal_only_count == 1
+    root = tmp_path / "journal-only"
+    root.mkdir(mode=0o700)
+    repository = HybridTraceProjectionRepository(root / "trace.sqlite3")
+    repository.record_candidate(projection, created_at="2026-07-22T12:00:00Z")
+    unmapped = repository.unmapped_records(PROFILE_ID)
+    assert unmapped["total"] == 1
+    assert unmapped["records"][0]["disposition"] == "sql-journal-only"
+    assert unmapped["records"][0]["evidence_sha256"] == "e" * 64
+
+    wrong_type_entities = list(_sql_entities())
+    wrong_document = wrong_type_entities[0]
+    wrong_payload = dict(wrong_document.payload)
+    wrong_payload["document_type"] = 99
+    wrong_type_entities[0] = _entity("document", wrong_document.entity_key, wrong_payload)
+    with pytest.raises(ContractError, match="transaction reconciliation|lacks exact SQL document"):
+        _build_trace_projection(
+            policy=_trace_policy(profile, journal_only=True),
+            documents=(),
+            entities=tuple(wrong_type_entities),
+        )
+
+
+def test_hybrid_trace_backdated_candidate_never_regresses_cursor_and_correction_supersedes(tmp_path):
+    root = tmp_path / "corrections"
+    root.mkdir(mode=0o700)
+    repository = HybridTraceProjectionRepository(root / "trace.sqlite3")
+    current = _build_trace_projection()
+    first = repository.record_candidate(current, created_at="2026-07-22T12:00:00Z")
+
+    backdated = replace(current, window_start="2026-04-09", window_end="2026-04-09")
+    backdated_receipt = repository.record_candidate(backdated, created_at="2026-07-22T12:01:00Z")
+    assert repository.status(PROFILE_ID)["candidate_trace_cursor"] == "2026-04-10"
+    assert (
+        repository.trace_document(PROFILE_ID, document_isn=DOCUMENT_ISN, document_type="42")["candidate_id"]
+        == backdated_receipt.candidate_id
+    )
+
+    corrected = replace(current, policy_sha256="f" * 64)
+    correction = repository.record_candidate(corrected, created_at="2026-07-22T12:02:00Z")
+    assert correction.supersedes_candidate_id == first.candidate_id
+    assert repository.status(PROFILE_ID)["latest_candidate"]["candidate_id"] == correction.candidate_id
+    assert (
+        repository.trace_document(PROFILE_ID, document_isn=DOCUMENT_ISN, document_type="42")["candidate_id"]
+        == correction.candidate_id
+    )

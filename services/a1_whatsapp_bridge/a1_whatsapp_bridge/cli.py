@@ -8,7 +8,13 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from .activation import ActivationError, load_activation, trusted_file_sha256
+from .activation import (
+    MAX_COMPONENT_BUNDLE_BYTES,
+    ActivationError,
+    load_activation,
+    release_binding_from_tuple,
+    trusted_file_sha256,
+)
 from .linux_certification import LinuxCertificationError
 from .registry import RegistryError, load_registry, read_private_file
 from .sender import PermanentSendError, load_access_token
@@ -47,6 +53,10 @@ def _common(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--activation", required=True, type=_path)
     parser.add_argument("--activation-public-key", required=True, type=_path)
     parser.add_argument("--contract", required=True, type=_path)
+    parser.add_argument("--release-tuple", required=True, type=_path)
+    parser.add_argument("--evidence-dir", required=True, type=_path)
+    parser.add_argument("--customer-profile-id", required=True)
+    parser.add_argument("--peer-uid", required=True, type=int)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -56,6 +66,8 @@ def build_parser() -> argparse.ArgumentParser:
     check = subparsers.add_parser("check", help="validate configuration without opening a socket or provider")
     _common(check)
     check.add_argument("--scope", choices=("registration", "production"), default="registration")
+    check.add_argument("--component-bundle", type=_path)
+    check.add_argument("--gateway-socket")
 
     registration = subparsers.add_parser("serve-registration", help="serve only Meta's GET challenge")
     _common(registration)
@@ -68,16 +80,21 @@ def build_parser() -> argparse.ArgumentParser:
     webhook.add_argument("--verify-token-file", required=True, type=_path)
     webhook.add_argument("--app-secret-file", required=True, type=_path)
     webhook.add_argument("--database", required=True, type=_path)
+    webhook.add_argument("--component-bundle", required=True, type=_path)
+    webhook.add_argument("--gateway-socket", required=True)
 
     worker = subparsers.add_parser("worker-once", help="process at most one inbound and one outbound message")
     _common(worker)
     worker.add_argument("--database", required=True, type=_path)
     worker.add_argument("--access-token-file", required=True, type=_path)
     worker.add_argument("--gateway-socket", required=True, type=_path)
+    worker.add_argument("--component-bundle", required=True, type=_path)
 
     status = subparsers.add_parser("status", help="print non-sensitive local evidence counts")
     _common(status)
     status.add_argument("--database", required=True, type=_path)
+    status.add_argument("--component-bundle", required=True, type=_path)
+    status.add_argument("--gateway-socket", required=True)
 
     runtime = subparsers.add_parser("emit-linux-runtime-receipt", help=argparse.SUPPRESS)
     runtime.add_argument("--bridge-root", required=True, type=_path)
@@ -91,6 +108,21 @@ def build_parser() -> argparse.ArgumentParser:
 def _load_common(args: argparse.Namespace, *, scope: str):  # noqa: ANN202
     registry = load_registry(args.registry)
     contract_sha256 = trusted_file_sha256(args.contract, label="WhatsApp API contract")
+    release = release_binding_from_tuple(args.release_tuple)
+    component_path = getattr(args, "component_bundle", None)
+    gateway_socket = getattr(args, "gateway_socket", None)
+    if scope == "registration":
+        if component_path is not None or gateway_socket is not None:
+            raise ActivationError("WhatsApp registration cannot bind production component or gateway inputs")
+        component_sha256 = None
+    else:
+        if component_path is None or gateway_socket is None:
+            raise ActivationError("WhatsApp production component and gateway inputs are required")
+        component_sha256 = trusted_file_sha256(
+            component_path,
+            label="WhatsApp signed component bundle",
+            maximum=MAX_COMPONENT_BUNDLE_BYTES,
+        )
     activation = load_activation(
         args.activation,
         args.activation_public_key,
@@ -98,6 +130,12 @@ def _load_common(args: argparse.Namespace, *, scope: str):  # noqa: ANN202
         contract_sha256=contract_sha256,
         bridge_version=__version__,
         required_scope=scope,
+        customer_profile_id=args.customer_profile_id,
+        release=release,
+        evidence_dir=args.evidence_dir,
+        expected_peer_uid=args.peer_uid,
+        gateway_socket=str(gateway_socket) if gateway_socket is not None else None,
+        component_bundle_sha256=component_sha256,
     )
     return registry, activation
 

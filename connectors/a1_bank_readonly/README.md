@@ -1,13 +1,24 @@
 # A1 Read-Only Bank Connector
 
 This independently versioned connector provides the deterministic data plane
-for an exact bank-supplied contract. Version 0.4.0 adds a separate signed,
-customer/profile/release-bound production activation receipt to the existing
+for an exact bank-supplied contract. Version 0.5.0 adds an explicit,
+network-capable but sandbox-only certification runner to the separate signed,
+customer/profile/release-bound production activation receipt and existing
 GET-only sandbox client, canonical Ed25519-signed normalized projection,
 bounded retry/rate controls, overlap-window incremental synchronization,
 owner-only SQLite cursor/read model, expiring run leases with attempt fencing,
 atomic signed raw-page bundles, immutable account and transaction versions, and
 source-control reconciliation.
+
+The runner is intentionally not a guessed production adapter. It accepts only
+the exact, already certified sandbox profile and response contract; requires an
+explicit network approval flag; reads OAuth bearer and optional mTLS material
+from owner-only files or systemd credentials; hash-binds the mTLS certificate;
+appends value-free launcher audit events; and still publishes only after the
+existing source reconciliation passes. The packaged systemd unit denies all
+non-local network destinations until a customer-specific drop-in admits the
+exact approved bank and DNS IPs. It has no `[Install]` section and cannot become
+a recurring production scheduler.
 
 The exact connector runtime also passes a provider-off native-Linux matrix on
 `linux/amd64` and `linux/arm64`. The locked containers run non-root with a
@@ -95,10 +106,37 @@ the bundle and normalized versions immutable, quarantines any contract,
 currency, chronology, or reconciliation failure, and never creates native
 accounting, payment, or bank-statement rows.
 
-There is intentionally no generic live-sync CLI that accepts a token on the
-command line. The separately signed launcher must inject authentication headers
-from Docker secrets or systemd credentials after the real bank sandbox contract
-is certified. Production stays disabled until that evidence exists.
+There is intentionally no generic production CLI that accepts a token on the
+command line. `sync-sandbox` accepts only a credential-file path or systemd
+credential directory and requires `--approve-networked-sandbox-sync`. It never
+prints the credential, endpoint, account, or transaction content. This command
+is for provider certification only; production stays disabled until the exact
+private contract, customer evidence, network-enabled Linux receipts, and signed
+provider tuple exist.
+
+Run a reviewed sandbox profile manually with:
+
+```bash
+PYTHONPATH=connectors/a1_bank_readonly \
+  python3 -m a1_bank_readonly sync-sandbox \
+  --onboarding /absolute/private/sandbox-onboarding.json \
+  --contract /absolute/private/sandbox-contract.json \
+  --state /absolute/private/state/bank.sqlite3 \
+  --inbox /absolute/private/inbox \
+  --signing-key /absolute/private/inbox-signing-key.pem \
+  --credential-file /absolute/private/runtime-credential.json \
+  --audit-log /absolute/private/launcher-audit.jsonl \
+  --through-date 2026-07-22 \
+  --initial-start-date 2026-01-01 \
+  --approve-networked-sandbox-sync
+```
+
+For mTLS, add `--client-certificate` and `--client-private-key`. The certificate
+must match the SHA-256 in the signed profile and every credential/key file must
+be an owner-only mode `0400` or `0600` regular file. The credential JSON is
+canonical and exact-profile-bound; OAuth profiles accept only a bearer
+`Authorization` header. Systemd uses `LoadCredential` instead of command-line
+secret values.
 
 ## Signed customer/provider activation
 
@@ -149,7 +187,7 @@ PYTHONPATH=.:connectors/a1_bank_readonly \
 ```
 
 The command is deliberately unusable with the current provider-off evidence.
-No production receipt is stored in this repository, and version 0.4.0 still
+No production receipt is stored in this repository, and version 0.5.0 still
 opens no live network path by itself.
 
 Validate the provider-off Linux lock and its adversarial tests with:

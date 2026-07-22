@@ -34,6 +34,13 @@ from .projection_contract import (
 )
 from .reconciliation import BankReconciliation, reconcile
 from .repository import BankSyncRepository, RunLease
+from .runtime import (
+    BankRuntimeCredential,
+    RuntimeAuditLog,
+    SandboxLaunchResult,
+    load_runtime_credential,
+    run_certified_sandbox_sync,
+)
 from .sync import BankSyncEngine, BankSyncResult
 
 __all__ = [
@@ -49,6 +56,7 @@ __all__ = [
     "BankOnboardingError",
     "BankProjectionReceipt",
     "BankReconciliation",
+    "BankRuntimeCredential",
     "BankSyncError",
     "BankSyncEngine",
     "BankSyncRepository",
@@ -62,13 +70,17 @@ __all__ = [
     "ReleaseBinding",
     "RunLease",
     "RuntimeOnboardingProfile",
+    "RuntimeAuditLog",
+    "SandboxLaunchResult",
     "UrllibGetTransport",
     "VerifiedProjectionBundle",
     "build_projection_bundle",
     "canonical_json",
     "load_onboarding_receipt",
     "load_runtime_profile",
+    "load_runtime_credential",
     "reconcile",
+    "run_certified_sandbox_sync",
     "export_projection",
     "generate_activation_keypair",
     "issue_activation_receipt",

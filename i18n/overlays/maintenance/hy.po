@@ -75,25 +75,25 @@ msgid "Activities"
 msgstr "Գործողություններ"
 
 #. module: maintenance
-#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:maintenance.field_maintenance_equipment__activity_exception_decoration model:ir.model.fields,field_description:maintenance.field_maintenance_request__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr "Գործողության բացառության ձևավորում"
+msgstr "Գործունեության բացառության ձևավորում"
 
 #. module: maintenance
-#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:maintenance.field_maintenance_equipment__activity_state model:ir.model.fields,field_description:maintenance.field_maintenance_request__activity_state
 msgid "Activity State"
-msgstr "Գործողության կարգավիճակ"
+msgstr "Գործունեության կարգավիճակ"
 
 #. module: maintenance
-#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:maintenance.field_maintenance_equipment__activity_type_icon model:ir.model.fields,field_description:maintenance.field_maintenance_request__activity_type_icon
 msgid "Activity Type Icon"
-msgstr "Գործողության տեսակի պատկերանշան"
+msgstr "Գործունեության տեսակի պատկերակ"
 
 #. module: maintenance
 #. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
@@ -222,11 +222,11 @@ msgid "Archive"
 msgstr "Արխիվացնել"
 
 #. module: maintenance
-#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:maintenance.hr_equipment_view_form model_terms:ir.ui.view,arch_db:maintenance.hr_equipment_view_search model_terms:ir.ui.view,arch_db:maintenance.maintenance_team_view_form model_terms:ir.ui.view,arch_db:maintenance.maintenance_team_view_search
 msgid "Archived"
-msgstr "Վերացված"
+msgstr "Արխիվացված"
 
 #. module: maintenance
 #. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
@@ -1779,11 +1779,11 @@ msgid "Website Messages"
 msgstr "Վեբկայքի հաղորդագրություններ"
 
 #. module: maintenance
-#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:maintenance.field_maintenance_equipment__website_message_ids model:ir.model.fields,help:maintenance.field_maintenance_request__website_message_ids model:ir.model.fields,help:maintenance.field_maintenance_team__website_message_ids
 msgid "Website communication history"
-msgstr "Վեբկայքի կոմունիկացիաների պատմություն"
+msgstr "Կայքի հաղորդակցության պատմություն"
 
 #. module: maintenance
 #. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0

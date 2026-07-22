@@ -1,4 +1,4 @@
-# A1 Armsoft Source Mirror 0.6.0
+# A1 Armsoft Source Mirror 0.11.0
 
 **Status:** optional post-v1.0.0 development candidate; not production approved
 
@@ -33,11 +33,16 @@ request, row, cursor, projection, and bundle digest, and classify all 13 REST
 datasets. Five exact-identity datasets enter source-neutral candidate staging,
 four summary datasets remain analytics-only controls, and four journal/line
 datasets are quarantined because the API omits exact linkage keys. In hybrid
-mode, `online_hybrid_reconciliation_lock.json` permits three explicit line
-bindings only: customer-profile-mapped outbound invoice `rowId` to
+mode, `online_hybrid_reconciliation_lock.json` permits three globally proven
+line bindings: customer-profile-mapped outbound invoice `rowId` to
 `MTINVOICELIST.fROWID`, storage-input `rowId` to `MTINCOMELIST.fROWID`, and
 material-movement `rowId` to `MTMOVELIST.fROWID`, all under the exact document
-ISN.
+ISN. Retail-sale and transfer-invoice routes are additionally
+profile-certifiable, but remain quarantined unless an owner-only mode-`0600`
+route authority binds the exact customer product, edition, version, build,
+numeric document type, admitted base/document profiles, hybrid and SQL
+contracts, target table, and independent route-to-table evidence. This avoids
+turning one customer's schema fact into a global Armsoft assumption.
 The authoritative SQL graph must also supply at least one complete journal pair
 identified by `(fBASE, fTRANS, fDBCR)`. A separate unfiltered REST transaction-
 window multiset checks SQL journal controls without claiming REST row identity.
@@ -45,6 +50,51 @@ The current publication worker remains SQL-only until full source
 reconciliation, runtime proof, and separate activation are certified. See
 `docs/armsoft_connection_modes.md` and
 `data/governance/armsoft_source_modes_v1.json`.
+
+Version 0.10.0 added a separate, append-only hybrid trace candidate ledger. It
+accepts no balances, journal amounts, or P&L projection from REST. A candidate
+is created only after the complete unfiltered transaction window matches the
+authoritative SQL entity set, the latest SQL publication and every SQL
+reconciliation gate pass, the application cycle and all deterministic issues
+re-verify, and every observed numeric document type has an explicit
+customer-evidenced disposition. `exact-trace-required` types must resolve to
+the exact SQL document, journal pair, and item-line identities;
+`sql-journal-only` types remain visible in `unmapped_records` and require an
+independent evidence hash. REST and SQL product/version labels are separately
+bound in the owner-only policy so interface naming differences cannot weaken
+exact customer identity. The mode-`0600` SQLite store is append-only and has a
+candidate date cursor only. A later-certified backdated correction becomes the
+active trace for that document while the profile cursor remains monotonic.
+`sync_status`, `trace_document`, and `unmapped_records` expose bounded
+owner-only diagnostics when `A1_ARMSOFT_HYBRID_TRACE_DB` is configured.
+
+Version 0.11.0 adds the separate production trace handoff without weakening
+that candidate boundary. A short-lived Ed25519 activation must bind the exact
+current candidate, customer/company profile, A1 release tuple, connector
+tuple, SQL and online activation receipts, document-type policy, complete
+dual-source reconciliation, recovery proof, and scoped owner activation. Four
+distinct mode-0600 gate files are semantically revalidated before signing and
+again before use. The publisher shares the candidate SQLite database so it can
+atomically reject a superseded candidate, append the trace publication, and
+append a monotonic cursor event in one transaction. Backdated corrections are
+publishable but cannot move the cursor backwards. Published documents contain
+only the candidate's exact document, journal, and item-line keys and hashes;
+the SQL mirror remains the sole financial source. No production receipt is
+shipped, so the development package remains fail-closed until a customer
+supplies every bound gate.
+
+New customer profiles also pass the hash-locked
+`profile_admission_policy.json` before source selection or activation. The
+policy admits exact vendor-supported builds released within the rolling prior
+two calendar years, or an explicit customer-specific legacy exception. Legacy
+Accountant profiles are file/SQL only; they cannot use online or hybrid mode.
+The resulting owner-only receipt is a short-lived certification candidate and
+hard-codes production, publication, scheduling, source writes, and native Odoo
+accounting writes to false. Source-selection schema v2 binds its policy,
+request, canonical receipt, source identity, and exact adapter profile hashes;
+SQL and online signed activation revalidate and sign that binding. Legacy v1 or
+inferred selections cannot activate a production worker. See
+`docs/runbooks/armsoft_profile_admission.md`.
 
 The REST lock covers 13 vendor-documented read datasets: materials, services,
 partners, storages, documents, transactions, account balances/turnover,
@@ -110,9 +160,11 @@ scheduler still cannot create a production projection, advance a production
 cursor, or mark data publication-eligible.
 `scripts/armsoft_online_activation.py readiness` reports stable production
 blockers; API-only publication remains blocked on exact journal and line
-identities. Hybrid has document-level exact linkage for three routes, but full
-customer source-to-A1 reconciliation, the production cursor, and reporting
-activation remain blocked.
+identities. Hybrid has document-level exact linkage for three globally proven
+routes and an exact-version authority mechanism for retail sale and transfer
+invoice. No packaged customer authority is enabled, and full customer
+source-to-A1 reconciliation, the production cursor, and reporting activation
+remain blocked.
 
 `VerifiedApiInboxStager` accepts only a signature-verified bundle with all raw
 pages present and an exact customer profile binding. It independently verifies
@@ -259,8 +311,9 @@ revalidates that baseline and the latest publication before every enqueue.
 
 The production worker also fails closed. Before the first publication it runs
 only under the one-time `A1_ARMSOFT_INITIAL_RECONCILIATION_APPROVED=true`
-control with all seven gate-evidence files, the trusted connector-release public
-key, exact distribution root, and a valid principal receipt. After
+control with all nine gate-evidence files, including the exact profile-admission
+request and receipt, the trusted connector-release public key, exact
+distribution root, and a valid principal receipt. After
 that publication, scheduled and manually enqueued requests both require the
 signed activation receipt. Restore-lab work uses direct controlled lab tooling,
 not the production worker entry point.

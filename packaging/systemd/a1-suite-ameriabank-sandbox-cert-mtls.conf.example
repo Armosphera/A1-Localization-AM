@@ -1,0 +1,8 @@
+# Install as an owner-reviewed systemd drop-in only when the signed profile requires mTLS.
+[Service]
+LoadCredential=client-certificate:/etc/a1-suite/private/ameriabank/client-certificate.pem
+LoadCredential=client-private-key:/etc/a1-suite/private/ameriabank/client-private-key.pem
+
+# Add one IPAddressAllow= line per exact bank/DNS destination approved in the
+# customer network receipt. The base unit denies every non-local destination.
+# IPAddressAllow=203.0.113.10/32

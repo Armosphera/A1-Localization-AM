@@ -231,9 +231,13 @@ def test_systemd_profile_is_local_only_nonroot_and_fail_closed():
         "IPAddressDeny=any",
         "CapabilityBoundingSet=",
         "MemoryDenyWriteExecute=true",
+        "ExecStartPre=/usr/bin/python3 scripts/copilot_activation.py validate-env",
     ):
         assert control in unit
     assert "A1_COPILOT_ENABLED_CHANNELS=odoo" in environment
     assert "A1_COPILOT_ALLOWED_COMPANY_IDS=\n" in environment
     assert "A1_COPILOT_PEER_UIDS=\n" in environment
+    assert "A1_COPILOT_ACTIVATION_RECEIPT=\n" in environment
+    assert "A1_COPILOT_RELEASE_PUBLIC_KEY=\n" in environment
+    assert "A1_LEGAL_RAG_PRODUCTION_EVALUATION=\n" in environment
     assert not any(token in environment.casefold() for token in ("password=", "secret=", "token="))

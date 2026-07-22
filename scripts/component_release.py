@@ -1376,11 +1376,15 @@ def validate_bundle(
         "bundle_sha256": bundle_sha256,
         "component": manifest["component"],
         "component_distribution_ready": manifest["component_distribution_ready"],
+        "component_version": manifest["component_version"],
         "customer_activation_approved": False,
         "file_count": len(files),
         "holds": manifest["holds"],
         "provider_enabled": False,
+        "release_status": manifest["release_status"],
+        "signed_tuple_sha256": manifest["signed_tuple_sha256"],
         "source_manifest_sha256": manifest["source_manifest_sha256"],
+        "source_revision": manifest["source_revision"],
         "status": "PASS_COMPONENT_BUNDLE",
     }
 

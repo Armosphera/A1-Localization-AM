@@ -1,0 +1,584 @@
+# Russian translation catalog for the exact A1 Suite installed graph.
+# Module: a1_l10n_am_coa_reference
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"PO-Revision-Date: 2026-07-22 00:00+0000\n"
+"Last-Translator: A1 Suite local translation pipeline\n"
+"Language-Team: A1 Suite Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-A1-Module: a1_l10n_am_coa_reference\n"
+"X-A1-Source-POT-SHA256: 2f0143c1d6e96982ef4a95c8e946b176d2751b890a45b27b8d6f03022c3e2eec\n"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model,name:a1_l10n_am_coa_reference.model_a1_coa_account
+msgid "A1 COA Account Reference"
+msgstr "Ссылка на счет A1 COA"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_l10n_am_coa_reference.a1_coa_account_tree
+msgid "A1 COA Accounts"
+msgstr "Счета A1 COA"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model,name:a1_l10n_am_coa_reference.model_a1_coa_mapping
+msgid "A1 COA Mapping"
+msgstr "Маппинг A1 COA"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model,name:a1_l10n_am_coa_reference.model_a1_coa_source
+msgid "A1 COA Source"
+msgstr "Источник A1 COA"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model,name:a1_l10n_am_coa_reference.model_a1_coa_version
+msgid "A1 COA Version"
+msgstr "Версия плана счетов A1"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.ui.menu,name:a1_l10n_am_coa_reference.a1_finance_menu
+msgid "A1 Finance"
+msgstr "Финансы A1"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.actions.act_window,name:a1_l10n_am_coa_reference.a1_coa_account_action
+msgid "A1 Official COA Reference"
+msgstr "Официальная справочная версия плана счетов A1"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__a1_reporting_account_code
+msgid "A1 Reporting Account Code"
+msgstr "Код отчета по счету A1"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.ui.menu,name:a1_l10n_am_coa_reference.a1_suite_root_menu
+msgid "A1 Suite"
+msgstr "A1 Suite"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__account_ids
+msgid "Account"
+msgstr "Счет"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__account_code
+msgid "Account Code"
+msgstr "Код счета"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__account_name_en
+msgid "Account Name En"
+msgstr "Название счета (EN)"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__account_name_hy
+msgid "Account Name Hy"
+msgstr "Название счета (HY)"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__account_name_ru
+msgid "Account Name Ru"
+msgstr "Название счета (RU)"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: exact-russian-reference:26d9ba789c7d7af8ed508f2847ef608219188eb5f90e8e9a15692e497bc5f3dc
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__account_type
+msgid "Account Type"
+msgstr "Тип счёта"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.constraint,message:a1_l10n_am_coa_reference.constraint_a1_coa_account_version_account_unique
+msgid "Account code must be unique per COA version."
+msgstr "Код счета должен быть уникальным для каждой версии плана счетов."
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_needaction model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_needaction
+msgid "Action Needed"
+msgstr "Требуется действие"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__active_from
+msgid "Active From"
+msgstr "Действителен с"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__active_to
+msgid "Active To"
+msgstr "Действителен по"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__adopted_date
+msgid "Adopted Date"
+msgstr "Дата принятия"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__applicability
+msgid "Applicability"
+msgstr "Применимость"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: exact-russian-reference:707296d5975e0a58b4f8aafe0133624cb3850ac614c9c7b47574c0b4c4ed7221
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__approved_by
+msgid "Approved By"
+msgstr "Кто утвердил"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__arlis_act_number
+msgid "Arlis Act Number"
+msgstr "Номер закона Арлис"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__source_system__armsoft
+msgid "Armenian Software / Armsoft"
+msgstr "Армянское программное обеспечение / Armsoft"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: exact-russian-reference:e29cab8cf24a2a77d6541f0da1beaa769b75d4198ba022906a4c9dccfae4903b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_attachment_count model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_attachment_count
+msgid "Attachment Count"
+msgstr "Количество вложений"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_account__normal_balance__both
+msgid "Both"
+msgstr "Оба"
+
+#. module: a1_l10n_am_coa_reference
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_l10n_am_coa_reference/models/coa.py:0
+msgid "COA mappings cannot be overwritten without approval context."
+msgstr "Маппинги плана счетов не могут быть перезаписаны без контекста утверждения."
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.constraint,message:a1_l10n_am_coa_reference.constraint_a1_coa_version_version_code_unique
+msgid "COA version code must be unique."
+msgstr "Код версии плана счетов должен быть уникальным."
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__class_code
+msgid "Class Code"
+msgstr "Код класса"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__create_uid model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__create_uid model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__create_uid model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__create_uid
+msgid "Created by"
+msgstr "Создано"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__create_date model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__create_date model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__create_date model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__create_date
+msgid "Created on"
+msgstr "Дата создания"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: exact-russian-reference:918631c6068a4b6c0e0a5cfb16eb5ce8b6821e4b04297c26d7507df17961270a
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_account__normal_balance__credit
+msgid "Credit"
+msgstr "Кредит"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: exact-russian-reference:918631c6068a4b6c0e0a5cfb16eb5ce8b6821e4b04297c26d7507df17961270a
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_account__normal_balance__debit
+msgid "Debit"
+msgstr "Дебет"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__display_name model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__display_name model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__display_name model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__document_hash
+msgid "Document Hash"
+msgstr "Хэш документа"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__effective_date
+msgid "Effective Date"
+msgstr "Дата вступления в силу"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: exact-russian-reference:e29cab8cf24a2a77d6541f0da1beaa769b75d4198ba022906a4c9dccfae4903b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_follower_ids model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_follower_ids
+msgid "Followers"
+msgstr "Подписчики"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_partner_ids model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Подписчики (партнеры)"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__has_message model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__has_message
+msgid "Has Message"
+msgstr "Есть сообщение"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: exact-russian-reference:040ef530a56ee4e0141a64d6298921c00ff4e8f76dbfb11b4709d959d02c8b10
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__mapping_confidence__high
+msgid "High"
+msgstr "Высокий"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__id model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__id model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__id model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__id
+msgid "ID"
+msgstr "ID"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_needaction model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_source__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Если отмечено, новые сообщения требуют вашего внимания."
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_has_error model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_source__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Если отмечено, некоторые сообщения имеют ошибку доставки."
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__is_active
+msgid "Is Active"
+msgstr "Активен"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_is_follower model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_is_follower
+msgid "Is Follower"
+msgstr "Подписчик"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__write_uid model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__write_uid model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__write_uid model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__write_uid
+msgid "Last Updated by"
+msgstr "Обновлено кем"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__write_date model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__write_date model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__write_date model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__write_date
+msgid "Last Updated on"
+msgstr "Обновлено когда"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__source_system__legacy_erp
+msgid "Legacy ERP/CRM"
+msgstr "Унаследованная ERP/CRM"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: exact-russian-reference:d67a42249ee65d09a81c813c59c5873065e62a731cddf1edea8c84fbfd7fbe07
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__level
+msgid "Level"
+msgstr "Уровень"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: exact-russian-reference:8f5113cae48b7efb4122b8440ec920ecf743000ee927498d8e86102932bb9774
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__mapping_confidence__low
+msgid "Low"
+msgstr "Низкий"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__mapping_confidence__manual_approved
+msgid "Manual approved"
+msgstr "Ручное утверждение"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__mapping_confidence
+msgid "Mapping Confidence"
+msgstr "Уверенность маппинга"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.constraint,message:a1_l10n_am_coa_reference.constraint_a1_coa_mapping_mapping_unique
+msgid "Mapping already exists for this system, account and start date."
+msgstr "Маппинг уже существует для этой системы, счета и начальной даты."
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__mapping_confidence__medium
+msgid "Medium"
+msgstr "Средний"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: exact-russian-reference:e29cab8cf24a2a77d6541f0da1beaa769b75d4198ba022906a4c9dccfae4903b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_has_error model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_has_error
+msgid "Message Delivery error"
+msgstr "Ошибка доставки сообщения"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: exact-russian-reference:96e1fb07c91b735dab21b057c7452882ef7ec883b21e611647d59e7e026e46c7
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_ids model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_ids
+msgid "Messages"
+msgstr "Сообщения"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__ministry
+msgid "Ministry"
+msgstr "Министерство"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__normal_balance
+msgid "Normal Balance"
+msgstr "Нормальное сальдо"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__notes
+msgid "Notes"
+msgstr "Примечания"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_needaction_counter model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Количество действий"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_has_error_counter model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_has_error_counter
+msgid "Number of errors"
+msgstr "Количество ошибок"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_needaction_counter model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_source__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Количество сообщений, требующих действия"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_has_error_counter model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_source__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Количество сообщений с ошибкой доставки"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__source_system__odoo_reporting
+msgid "Odoo Reporting Ledger"
+msgstr "Регистр отчетности Odoo"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_account__normal_balance__off_balance
+msgid "Off-balance"
+msgstr "Внебалансовый"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.ui.menu,name:a1_l10n_am_coa_reference.a1_coa_account_menu
+msgid "Official COA Reference"
+msgstr "Официальная ссылка на план счетов"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__official_coa_account_code
+msgid "Official Coa Account Code"
+msgstr "Официальный код счета плана счетов"
+
+#. module: a1_l10n_am_coa_reference
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_l10n_am_coa_reference/models/coa.py:0
+msgid "Only one official COA version may be active at a time."
+msgstr "В один момент времени может быть активна только одна официальная версия плана счетов."
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__source_system__other
+msgid "Other"
+msgstr "Прочие"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__parent_code
+msgid "Parent Code"
+msgstr "Код родителя"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: exact-russian-reference:350b4a76bf2eda4680ea6282a14c668d31bce82c40ac2d42b1c221d1a2f6e66e
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__source_id
+msgid "Source"
+msgstr "Источник"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__source_account_code
+msgid "Source Account Code"
+msgstr "Исходный код счета"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: exact-russian-reference:9b3eab17c28a00f1ae53c29d56433f040b76607708389f367cb1a9cceb38cdf2
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__source_name
+msgid "Source Name"
+msgstr "Имя источника"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__source_system
+msgid "Source System"
+msgstr "Источник системы"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__source_url
+msgid "Source Url"
+msgstr "Исходный URL"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__statement_section
+msgid "Statement Section"
+msgstr "Раздел отчета"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: exact-russian-reference:38b78cee1482093569030cc258eba873303693936822c3faa0282131ce4cf0ac
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__status
+msgid "Status"
+msgstr "Статус"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: exact-russian-reference:bae15ff6cd9315107a66f492b0ed872996dd26b70b0faa3701a7d878ba8d115b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__valid_from
+msgid "Valid From"
+msgstr "Действительно с"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__valid_to
+msgid "Valid To"
+msgstr "Действителен до"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: exact-russian-reference:834ad64326f67bcab54da7bde50c5a01b74f023ee9e1776881de69a0cb681659
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__version_id model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__version_ids
+msgid "Version"
+msgstr "Версия"
+
+#. module: a1_l10n_am_coa_reference
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__version_code
+msgid "Version Code"
+msgstr "Код версии"

@@ -7,6 +7,8 @@ from collections.abc import Callable
 from typing import Any
 
 from a1_armsoft_mirror import (
+    HybridTraceProjectionRepository,
+    HybridTracePublicationRepository,
     MirrorRepository,
     OnlineApplicationQueueRepository,
     OnlineApplicationRepository,
@@ -35,6 +37,8 @@ class ArmsoftMirrorService:
         repository: MirrorRepository | None = None,
         online_application_repository: OnlineApplicationRepository | None = None,
         online_application_queue_repository: OnlineApplicationQueueRepository | None = None,
+        hybrid_trace_repository: HybridTraceProjectionRepository | None = None,
+        hybrid_publication_repository: HybridTracePublicationRepository | None = None,
         labels: DisplayLabelCatalog | None = None,
     ) -> None:
         self.policy = policy
@@ -54,6 +58,24 @@ class ArmsoftMirrorService:
             else (
                 OnlineApplicationQueueRepository(policy.online_application_queue_database, create=False)
                 if policy.online_application_queue_database is not None
+                else None
+            )
+        )
+        self.hybrid_trace_repository = (
+            hybrid_trace_repository
+            if hybrid_trace_repository is not None
+            else (
+                HybridTraceProjectionRepository(policy.hybrid_trace_database, create=False)
+                if policy.hybrid_trace_database is not None
+                else None
+            )
+        )
+        self.hybrid_publication_repository = (
+            hybrid_publication_repository
+            if hybrid_publication_repository is not None
+            else (
+                HybridTracePublicationRepository(policy.hybrid_publication_database, create=False)
+                if policy.hybrid_publication_database is not None
                 else None
             )
         )
@@ -102,6 +124,16 @@ class ArmsoftMirrorService:
             result["online_application_queue"] = (
                 dict(self.online_application_queue_repository.status(profile_id=self.policy.profile_id))
                 if self.online_application_queue_repository is not None
+                else None
+            )
+            result["hybrid_trace_projection"] = (
+                self.hybrid_trace_repository.status(self.policy.profile_id)
+                if self.hybrid_trace_repository is not None
+                else None
+            )
+            result["hybrid_trace_publication"] = (
+                self.hybrid_publication_repository.status(self.policy.profile_id)
+                if self.hybrid_publication_repository is not None
                 else None
             )
             return result
@@ -274,6 +306,41 @@ class ArmsoftMirrorService:
         locale: str | None = None,
     ) -> dict[str, Any]:
         tool = "a1.armsoft.trace_document"
+        def execute() -> dict[str, Any]:
+            result = self.repository.trace_document(
+                self.policy.profile_id,
+                document_number,
+                source_isn=source_isn,
+                limit=limit,
+            )
+            selected_isn = source_isn
+            if selected_isn is None:
+                document_isns = {
+                    item["payload"].get("source_isn")
+                    for item in result["records"]
+                    if item.get("entity_type") == "document"
+                    and isinstance(item.get("payload", {}).get("source_isn"), str)
+                }
+                if len(document_isns) == 1:
+                    selected_isn = document_isns.pop()
+            result["hybrid_trace"] = (
+                self.hybrid_trace_repository.trace_document(
+                    self.policy.profile_id,
+                    document_isn=selected_isn,
+                )
+                if self.hybrid_trace_repository is not None and selected_isn is not None
+                else None
+            )
+            result["hybrid_trace_publication"] = (
+                self.hybrid_publication_repository.trace_document(
+                    self.policy.profile_id,
+                    document_isn=selected_isn,
+                )
+                if self.hybrid_publication_repository is not None and selected_isn is not None
+                else None
+            )
+            return self.labels.enrich(result, locale=locale)
+
         return self._call(
             tool,
             {
@@ -282,15 +349,7 @@ class ArmsoftMirrorService:
                 "limit": limit,
                 "locale": locale,
             },
-            lambda: self.labels.enrich(
-                self.repository.trace_document(
-                    self.policy.profile_id,
-                    document_number,
-                    source_isn=source_isn,
-                    limit=limit,
-                ),
-                locale=locale,
-            ),
+            execute,
         )
 
     def reconcile(self, *, run_id: str | None = None) -> dict[str, Any]:
@@ -329,6 +388,11 @@ class ArmsoftMirrorService:
                     limit=limit,
                 )
                 if self.online_application_repository is not None
+                else None
+            )
+            result["hybrid_trace_projection"] = (
+                self.hybrid_trace_repository.unmapped_records(self.policy.profile_id, limit=limit)
+                if self.hybrid_trace_repository is not None
                 else None
             )
             return result
@@ -401,4 +465,20 @@ class ArmsoftMirrorService:
         online_staging = result.get("online_application_staging")
         if isinstance(online_staging, dict) and isinstance(online_staging.get("cycle_id"), str):
             values.append(online_staging["cycle_id"])
+        hybrid_trace = result.get("hybrid_trace_projection") or result.get("hybrid_trace")
+        if isinstance(hybrid_trace, dict):
+            candidate_id = hybrid_trace.get("candidate_id")
+            latest_candidate = hybrid_trace.get("latest_candidate")
+            if not isinstance(candidate_id, str) and isinstance(latest_candidate, dict):
+                candidate_id = latest_candidate.get("candidate_id")
+            if isinstance(candidate_id, str):
+                values.append(candidate_id)
+        hybrid_publication = result.get("hybrid_trace_publication")
+        if isinstance(hybrid_publication, dict):
+            publication_id = hybrid_publication.get("publication_id")
+            latest_publication = hybrid_publication.get("latest_publication")
+            if not isinstance(publication_id, str) and isinstance(latest_publication, dict):
+                publication_id = latest_publication.get("publication_id")
+            if isinstance(publication_id, str):
+                values.append(publication_id)
         return tuple(values[:20])

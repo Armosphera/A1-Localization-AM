@@ -1,7 +1,7 @@
 # Independently versioned post-v1.0.0 development lock. This file does not
 # rewrite the signed v1.0.0 tag, images, or owner decision.
 schema_version: 1
-recorded: "2026-07-21"
+recorded: "2026-07-22"
 release_boundary:
   base_tag: v1.0.0
   base_graph_changed: false
@@ -11,7 +11,7 @@ release_boundary:
 
 connector:
   name: a1_armsoft_mirror
-  version: 0.6.0
+  version: 0.11.0
   license: LGPL-3.0-only
   status: optional_development
   source_family: armsoft-accountant-onprem-source-mirror
@@ -30,7 +30,7 @@ connector:
   database_role_memberships_permitted: false
   customer_principal_proof_present: false
   source_mode_selection:
-    schema_version: 1
+    schema_version: 2
     registry: data/governance/armsoft_source_modes_v1.json
     secret_free_profile_binding: sha256
     legacy_sql_compatibility: true
@@ -39,6 +39,15 @@ connector:
     automatic_mode_switch: false
     mode_change_requires_new_profile: true
     mode_change_requires_full_reconciliation: true
+    exact_profile_admission_required_for_new_profiles: true
+    profile_admission_policy: connectors/a1_armsoft_mirror/profile_admission_policy.json
+    profile_admission_policy_sha256: db8a251f072bce03b0af41b28012fb1a39ece416053dd4f6d492ad4133130979
+    rolling_recent_version_window_years: 2
+    legacy_online_and_hybrid_admission: false
+    profile_admission_enables_production: false
+    admission_binding_required_for_signed_activation: true
+    legacy_v1_signed_activation: false
+    activation_binding_status: implemented_fail_closed
   online_api_candidate:
     contract: connectors/a1_armsoft_mirror/online_contract_lock.json
     contract_sha256: 5dd3fe14fe5e2e106c575127adfff8d6eb96e079ba1ed7f338f69fa4d7e6ff6d
@@ -93,10 +102,36 @@ connector:
     document_detail_mirror_projection_present: false
     document_detail_journal_linkage_certified: false
     hybrid_reconciliation_contract: connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json
-    hybrid_reconciliation_contract_sha256: f1df4e9168fb0a9df0a89a36c8d5968845704a7ff53278888c23077b5e5d0ae3
+    hybrid_reconciliation_contract_sha256: a052267e6736c4d7b87d5329b44d0f76edb28920d6490d8e0521c18b99cc86c3
     exact_hybrid_route_count: 3
+    profile_certifiable_hybrid_route_count: 2
+    hybrid_route_authority_runtime: a1_armsoft_mirror.HybridRouteAuthority
+    hybrid_route_authority_owner_only: true
+    hybrid_route_authority_publication_eligible: false
     exact_hybrid_document_linkage_candidate_present: true
     exact_hybrid_transaction_multiset_control_present: true
+    hybrid_trace_projection_contract: connectors/a1_armsoft_mirror/hybrid_trace_projection_lock.json
+    hybrid_trace_projection_contract_sha256: c440bb57dd88c9c9dcb6b45e7212316a330cd9c0489d9ad6d649451194f71288
+    hybrid_trace_projection_runtime: a1_armsoft_mirror.build_hybrid_trace_projection
+    hybrid_trace_repository_runtime: a1_armsoft_mirror.HybridTraceProjectionRepository
+    hybrid_trace_publication_contract: connectors/a1_armsoft_mirror/hybrid_trace_publication_lock.json
+    hybrid_trace_publication_contract_sha256: 1792db872081ba0542db7374082103e4d9b9f60ab246c931e5f0893d15a34b91
+    hybrid_trace_publication_runtime: a1_armsoft_mirror.HybridTracePublicationRepository
+    hybrid_trace_publication_activation_runtime: a1_armsoft_mirror.load_hybrid_publication_activation
+    hybrid_trace_signed_activation_supported: true
+    hybrid_trace_customer_activation_receipt_present: false
+    hybrid_trace_candidate_cursor_present: true
+    hybrid_trace_production_cursor_present: false
+    hybrid_trace_production_cursor_repository_present: true
+    hybrid_trace_complete_document_dispositions_required: true
+    hybrid_trace_customer_policy_required: true
+    hybrid_trace_application_cycle_integrity_required: true
+    hybrid_trace_latest_sql_publication_required: true
+    hybrid_trace_sql_reconciliation_required: true
+    hybrid_trace_financial_source: authoritative_sql_mirror
+    hybrid_trace_online_projection: trace_only
+    hybrid_trace_mcp_diagnostics_present: true
+    hybrid_trace_production_publication_eligible: false
     financial_reconciliation_present: false
     orchestration_runtime: a1_armsoft_mirror.OnlineSyncRunner
     acquisition_state_repository_present: true
@@ -117,26 +152,52 @@ connector:
     scheduler_acquisition_and_nonpublishing_staging_only: true
     scheduler_secret_free_enqueue: true
     scheduler_worker_secret_isolated: true
-    production_cursor_repository_present: false
+    production_cursor_repository_present: true
+    candidate_trace_repository_present: true
     publication_eligible: false
     live_customer_tested: false
-    cursor_repository_present: false
+    cursor_repository_present: true
     mirror_projection_present: false
     production_readiness_report_present: true
-    production_activation_supported: false
+    production_activation_supported: true
   hybrid_candidate:
     runtime: a1_armsoft_mirror.reconcile_hybrid_document
     transaction_control_runtime: a1_armsoft_mirror.reconcile_hybrid_transaction_controls
     contract: connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json
-    contract_sha256: f1df4e9168fb0a9df0a89a36c8d5968845704a7ff53278888c23077b5e5d0ae3
+    contract_sha256: a052267e6736c4d7b87d5329b44d0f76edb28920d6490d8e0521c18b99cc86c3
+    trace_projection_contract: connectors/a1_armsoft_mirror/hybrid_trace_projection_lock.json
+    trace_projection_contract_sha256: c440bb57dd88c9c9dcb6b45e7212316a330cd9c0489d9ad6d649451194f71288
+    trace_projection_runtime: a1_armsoft_mirror.build_hybrid_trace_projection
+    trace_repository_runtime: a1_armsoft_mirror.HybridTraceProjectionRepository
+    production_trace_contract: connectors/a1_armsoft_mirror/hybrid_trace_publication_lock.json
+    production_trace_contract_sha256: 1792db872081ba0542db7374082103e4d9b9f60ab246c931e5f0893d15a34b91
+    production_trace_repository_runtime: a1_armsoft_mirror.HybridTracePublicationRepository
+    production_trace_activation_runtime: a1_armsoft_mirror.load_hybrid_publication_activation
+    production_trace_signed_activation_supported: true
+    production_trace_activation_receipt_present: false
+    production_trace_cursor_repository_present: true
+    production_trace_cursor_present: false
+    customer_coverage_policy_runtime: a1_armsoft_mirror.HybridTraceCoveragePolicy
+    customer_coverage_policy_example: packaging/systemd/a1-suite-armsoft-hybrid-trace-policy.example.json
+    customer_coverage_policy_cli: scripts/armsoft_hybrid_trace_policy.py
     sql_journal_identity_authoritative: true
     api_transaction_identity_claim: control_multiset_only
     exact_document_isn_required: true
     exact_line_identity_required: true
     supported_exact_line_routes: [invoice, materials_movement, storage_input_order]
+    profile_certifiable_line_routes: [retail_sale, transfer_invoice]
+    profile_certifiable_route_authority_required: true
+    route_authority_exact_source_version_build_required: true
+    route_authority_profile_admission_receipt_required: true
+    route_authority_sql_schema_evidence_required: true
     unsupported_routes_quarantined: true
     source_lineage_required: true
     candidate_projection_only: true
+    candidate_cursor_only: true
+    backdated_document_corrections_visible_without_cursor_regression: true
+    every_document_type_disposition_required: true
+    journal_only_disposition_requires_customer_evidence: true
+    duplicate_financial_projection_permitted: false
     exact_control_keys: true
     row_coalescing: false
     automatic_failover: false
@@ -156,9 +217,9 @@ connector:
     matrix: [linux/amd64, linux/arm64]
     driver: FreeTDS
     status: pass_value_free_native_linux_matrix
-    lock_sha256: f4cfe78853b83fe84f7ce1c21301e373a97815eea18f62b473ed64cce649086f
-    connector_tree_sha256: 29ef36f30e8424e345335f50664c60fbbc6a6a10d1efb27d7b7d08f8b50c2275
-    matrix_receipt_sha256: 6706d3dfeb72733742178bd7afdb69bb3b605c40a21599c70565e3f044066a6c
+    lock_sha256: 2e72e151c3d18f49a3986fbf7aa6c482428ff359b34e21f9a76ee61f0c85536e
+    connector_tree_sha256: ce84f355e97e04fcff6c0bde77a7be97cd5dbaa5f4b738a8a98fd0f8316d1f8c
+    matrix_receipt_sha256: 817a0756ae0a1d5bc8c8e1b2a1dbcdcc93b64456b45c47882f7f0669539dd2d0
     generic_value_free_matrix_evidence_present: true
     source_connection_attempted: false
     private_data_emitted: false
@@ -176,6 +237,7 @@ service:
   raw_payload_tools: false
   model_access: false
   bulk_mcp_sync: false
+  hybrid_trace_status_source: optional_owner_only_sqlite
 
 addon:
   name: a1_suite_armsoft_trace
@@ -188,8 +250,8 @@ addon:
   translation_review: pending_h2
   translation_automated_qa: pass_automated_not_human
   h2_packet: data/review/armsoft_trace_h2_manifest.json
-  h2_packet_sha256: ae0b782020a42ff6b11a06a6f7a6ff45c457362cbcf3d76f4b27f1797aba6c8f
-  h2_catalog_set_sha256: 46df604ecf4d6e4f1c95e11ec3753bcbf59eedd5e58dd3567a8e856b2d6a3768
+  h2_packet_sha256: 5a78f53c9b12694009fee3f1a1a67185ad3c1090e62cccdc9a71a0fbdba6b0f4
+  h2_catalog_set_sha256: b1506a922bd321edd56b6a69d92acd0a96fefe742dd1b71bdce220dbe3c99baf
   h2_item_set_sha256: 96b90768ed51daea37b7d8b4d701a6c1c10b035c04f03707a839c65e74bd401d
 
 activation_gates:
@@ -201,8 +263,10 @@ activation_gates:
   native_linux_runtime: required
   signed_connector_tuple: required
   armenian_russian_h2: required
+  profile_admission_request_and_receipt: required
+  source_selection_schema: 2
   scheduler_control: ed25519_profile_evidence_baseline_receipt
-  activation_receipt_schema: 2
+  activation_receipt_schema: 3
   evidence_validation: semantic_profile_bound_exact_schema
   connector_tuple_signature: ed25519_trusted_release_key
   generic_linux_matrix_accepted_for_production: false
@@ -221,10 +285,35 @@ online_activation_gates:
   full_signed_inbox_baseline: required
   native_linux_runtime: required
   owner_activation: required
+  profile_admission_request_and_receipt: required
+  source_selection_schema: 2
+  activation_receipt_schema: 2
   hybrid_independent_control: required_for_hybrid
   exact_mapping_for_production: unresolved
   source_to_a1_reconciliation_for_production: unresolved
   production_cursor: absent
   normalized_mirror_projection: absent
   native_odoo_accounting_writes: false
+  production_publication_enabled: false
+
+hybrid_trace_publication_gates:
+  receipt_scope: publish_reconciled_hybrid_trace_only
+  signature_algorithm: Ed25519
+  activation_receipt_schema: 1
+  exact_candidate_binding: required
+  exact_a1_release_binding: required
+  sql_activation_receipt: required
+  online_activation_receipt: required
+  customer_policy: required
+  dual_source_reconciliation: required
+  recovery_and_rollback: required
+  owner_activation: required
+  candidate_must_be_current_for_window: true
+  production_cursor_repository: implemented_append_only_transactional
+  backdated_cursor_regression_permitted: false
+  financial_source: authoritative_sql_mirror
+  online_projection: trace_only
+  source_writes: false
+  native_odoo_accounting_writes: false
+  customer_activation_receipt_present: false
   production_publication_enabled: false

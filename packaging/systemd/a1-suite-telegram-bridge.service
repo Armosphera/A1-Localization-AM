@@ -1,0 +1,50 @@
+[Unit]
+Description=A1 Suite governed Telegram bridge
+After=network-online.target a1-suite-copilot-gateway.service
+Wants=network-online.target
+Requires=a1-suite-copilot-gateway.service
+ConditionPathIsDirectory=/opt/a1-suite/current
+
+[Service]
+Type=simple
+User=a1-telegram
+Group=a1-suite
+UMask=0077
+WorkingDirectory=/opt/a1-suite/current
+RuntimeDirectory=a1-telegram-bridge
+RuntimeDirectoryMode=0700
+StateDirectory=a1-telegram-bridge
+StateDirectoryMode=0700
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONPATH=/opt/a1-suite/current:/opt/a1-suite/current/services/a1_agent:/opt/a1-suite/current/services/a1_telegram_bridge
+EnvironmentFile=/etc/a1-suite/telegram-bridge.env
+ExecStartPre=/usr/bin/python3 scripts/telegram_activation.py validate-env --distribution-root /opt/a1-suite/current --extracted-source
+ExecStart=/usr/bin/python3 -m a1_telegram_bridge --runtime-mode production
+Restart=on-failure
+RestartSec=10s
+TimeoutStartSec=60s
+TimeoutStopSec=30s
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectClock=true
+ProtectControlGroups=true
+ProtectHome=true
+ProtectHostname=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectSystem=strict
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RemoveIPC=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+LimitNOFILE=1024
+TasksMax=64
+MemoryMax=1G

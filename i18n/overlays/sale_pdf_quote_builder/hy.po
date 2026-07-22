@@ -99,11 +99,11 @@ msgid "Allows you to share the document with your customers within a sale.\nLeav
 msgstr "Թույլ է տալիս ձեր հաճախորդներին կիսվել փաստաթղթով վաճառքի ընթացքում։\nԵթե չցանկանում եք, որ այս փաստաթուղթը կիսվի վաճառքային հաճախորդների հետ, թողնեք դատարկ։\nԱռաջարկի դեպքում․ փաստաթուղթը կուղարկվի և հասանելի կլինի հաճախորդների համար ցանկացած պահի։\nօր․ այս տարբերակը կարող է օգտակար լինել Ապրանքի նկարագրության ֆայլերը կիսելու համար։\nՊատվերի հաստատման դեպքում․ փաստաթուղթը կուղարկվի և հասանելի կլինի հաճախորդների համար։\nօր․ այս տարբերակը կարող է օգտակար լինել Օգտատիրոջ ուղեցույցը կամ էլեկտրոնային առևտրում գնված թվային բովանդակությունը կիսելու համար։\nԱռաջարկի ներսում․ փաստաթուղթը կներառվի առաջարկի և վաճառքի պատվերի PDF-ում՝ գլխամասի էջերի և առաջարկի աղյուսակի միջև։ "
 
 #. module: sale_pdf_quote_builder
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:sale_pdf_quote_builder.quotation_document_kanban model_terms:ir.ui.view,arch_db:sale_pdf_quote_builder.quotation_document_search_view
 msgid "Archived"
-msgstr "Պահպանված"
+msgstr "Արխիվացված"
 
 #. module: sale_pdf_quote_builder
 #. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0

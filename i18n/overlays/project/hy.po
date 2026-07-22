@@ -536,18 +536,18 @@ msgid "Activity Plans"
 msgstr "Գործունեության պլաններ"
 
 #. module: project
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:project.field_project_project__activity_state model:ir.model.fields,field_description:project.field_project_task__activity_state model:ir.model.fields,field_description:project.field_project_update__activity_state
 msgid "Activity State"
-msgstr "Գործունեության վիճակ"
+msgstr "Գործունեության կարգավիճակ"
 
 #. module: project
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:project.field_project_project__activity_type_icon model:ir.model.fields,field_description:project.field_project_task__activity_type_icon model:ir.model.fields,field_description:project.field_project_update__activity_type_icon
 msgid "Activity Type Icon"
-msgstr "Գործունեության տեսակի պատկերանշան"
+msgstr "Գործունեության տեսակի պատկերակ"
 
 #. module: project
 #. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
@@ -818,11 +818,11 @@ msgid "Archive Stages"
 msgstr "Փակել փուլերը"
 
 #. module: project
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:project.edit_project model_terms:ir.ui.view,arch_db:project.project_project_stage_view_form model_terms:ir.ui.view,arch_db:project.project_project_stage_view_search model_terms:ir.ui.view,arch_db:project.project_role_view_form model_terms:ir.ui.view,arch_db:project.project_role_view_search model_terms:ir.ui.view,arch_db:project.project_sharing_project_task_view_form model_terms:ir.ui.view,arch_db:project.task_type_edit model_terms:ir.ui.view,arch_db:project.task_type_search model_terms:ir.ui.view,arch_db:project.view_project_project_filter model_terms:ir.ui.view,arch_db:project.view_task_form2
 msgid "Archived"
-msgstr "Պահպանված"
+msgstr "Արխիվացված"
 
 #. module: project
 #. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
@@ -2256,11 +2256,11 @@ msgid "ID of the parent record holding the alias (example: project holding the t
 msgstr "Հայցի հասցեատիրոջ (օրինակ՝ նախագծի, որը պահում է խնդիր ստեղծման հասցեն) գլխավոր գրառման ID-ն"
 
 #. module: project
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:project.field_project_project__activity_exception_icon model:ir.model.fields,field_description:project.field_project_task__activity_exception_icon model:ir.model.fields,field_description:project.field_project_update__activity_exception_icon
 msgid "Icon"
-msgstr "Իկոն"
+msgstr "Պատկերակ"
 
 #. module: project
 #. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
@@ -5527,11 +5527,11 @@ msgid "Website Redesign"
 msgstr "Վեբ կայքի վերանախագծում"
 
 #. module: project
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: owner-authorized-linguistic-repair:2026-07-23
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:project.field_project_milestone__website_message_ids model:ir.model.fields,help:project.field_project_project__website_message_ids model:ir.model.fields,help:project.field_project_task__website_message_ids model:ir.model.fields,help:project.field_project_update__website_message_ids
 msgid "Website communication history"
-msgstr "Վեբկայքի հաղորդակցման պատմություն"
+msgstr "Կայքի հաղորդակցության պատմություն"
 
 #. module: project
 #. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0

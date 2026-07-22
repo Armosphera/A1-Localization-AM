@@ -1,0 +1,85 @@
+name: Native amd64 ATE-2 certification
+
+# This expensive, public-model-only lane is intentionally manual. It proves
+# exact-model execution on a native x86_64 Linux Docker engine and emits
+# value-free candidate evidence. It never approves a production corpus,
+# provider, customer, or release tuple.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ate2-native-amd64-certification-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  certify-native-amd64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ATE2_MODEL_DIR: /tmp/a1-ate2-private/model
+      ATE2_EVIDENCE_DIR: /tmp/a1-ate2-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned validation dependencies
+        run: python3 -m pip install --requirement requirements.txt
+      - name: Prove the runner and Docker engine are native amd64
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "x86_64"
+          test "$(docker version --format '{{.Server.Os}}')" = "linux"
+          test "$(docker version --format '{{.Server.Arch}}')" = "amd64"
+          docker buildx version
+      - name: Validate the exact certification inputs
+        run: |
+          python3 scripts/build_ate2_linux_certification_lock.py --check
+          python3 scripts/validate_ate2_semantic_retrieval.py
+      - name: Materialize the exact public ATE-2 snapshot outside the checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          install -d -m 0700 "$(dirname "$ATE2_MODEL_DIR")" "$ATE2_EVIDENCE_DIR"
+          python3 scripts/fetch_ate2_model_snapshot.py --destination "$ATE2_MODEL_DIR"
+      - name: Run the exact-model native amd64 certification
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/run_ate2_linux_certification.py \
+            --model-dir "$ATE2_MODEL_DIR" \
+            --platform linux/amd64 \
+            --evidence "$ATE2_EVIDENCE_DIR/native-amd64.json"
+      - name: Independently validate and bind the value-free receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/validate_ate2_linux_evidence.py \
+            "$ATE2_EVIDENCE_DIR/native-amd64.json" \
+            --require-native-platform linux/amd64 \
+            --bind-source \
+            --summary-output "$ATE2_EVIDENCE_DIR/native-amd64-summary.json"
+          sha256sum \
+            "$ATE2_EVIDENCE_DIR/native-amd64.json" \
+            "$ATE2_EVIDENCE_DIR/native-amd64-summary.json" \
+            > "$ATE2_EVIDENCE_DIR/SHA256SUMS"
+      - name: Upload value-free candidate evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: ate2-native-amd64-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            /tmp/a1-ate2-evidence/native-amd64.json
+            /tmp/a1-ate2-evidence/native-amd64-summary.json
+            /tmp/a1-ate2-evidence/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 30
+      - name: Remove model weights from the ephemeral runner
+        if: always()
+        shell: bash
+        run: rm -rf /tmp/a1-ate2-private

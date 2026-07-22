@@ -2,6 +2,84 @@
 
 ## Unreleased
 
+- Added a fail-closed customer certification readiness doctor. One bounded,
+  offline command now reuses the signed distribution, Armsoft, bank, Telegram,
+  WhatsApp, Copilot, and voice engineering validators and reports each exact
+  external gate and next action. The tracked contract can select only
+  hardcoded check identifiers, inherited credentials are removed, output and
+  runtime are bounded, and an engineering pass always remains a production
+  HOLD until the existing component certifier validates signed customer and
+  provider evidence.
+- Added bank connector 0.5.0 explicit sandbox certification runs. Exact
+  OAuth bearer and optional mTLS material now load only from owner-only files
+  or systemd credentials, mTLS certificates are profile-hash-bound, each run
+  requires an explicit operator flag and appends value-free audit evidence,
+  and existing immutable/reconciliation publication controls remain
+  authoritative. The hardened one-shot systemd unit denies non-local network
+  access until an exact customer IP drop-in is reviewed and cannot be enabled
+  as a recurring service. No production endpoint, credential, customer
+  activation, or provider certification is shipped.
+- Added Armsoft mirror connector 0.10.0 reconciliation-gated hybrid trace
+  candidates. The existing exact-version route authority is now joined by an
+  owner-only complete document-type policy, independently bound REST and SQL
+  product labels, latest-SQL-publication and full reconciliation checks, an
+  append-only trace ledger, idempotent replay, and correction-aware document
+  lookup that does not regress the candidate date cursor. Every document must
+  be exact-traced or explicitly retained as customer-evidenced SQL-journal-only;
+  the latter stays visible through owner diagnostics. SQL remains the sole
+  financial projection, while the new ledger has no balances, P&L, production
+  cursor, publication path, source write, or native Odoo accounting write.
+- Added a release-bound Armenian, English, and Russian product-language
+  baseline. Armenian remains the exact-graph H2-controlled default, English is
+  the source and explicit fallback, and all 1,814 A1-owned exact identities now
+  have validated Russian catalogs. A digest-pinned local generation pipeline
+  preserves source identity, placeholders, markup, component-reviewed extras,
+  per-entry provenance, and a resumable draft ledger; exact upstream Odoo/OCA
+  fallback coverage is measured rather than overstated. A disposable Odoo 19
+  runtime activates all three languages in order and passed the full A1 module
+  install test with provider and customer integrations disabled.
+- Added Telegram bridge 0.3.0 fail-closed production activation. The shipped
+  runtime is disabled; a short-lived Ed25519 receipt must bind the exact
+  customer, bot ID, identity registry, transport contract, signed A1 release,
+  enabled features, retention, Unix gateway, and nine distinct current
+  evidence gates, plus two voice gates when enabled. A hardened systemd unit
+  revalidates the full release and activation before startup. No customer
+  registry, provider credential, production receipt, or provider activation is
+  shipped, and owner approval cannot replace technical evidence.
+- Added WhatsApp bridge 0.3.0 exact-release activation. Registration and
+  production receipts now expire within 31 days, bind the signed A1 release,
+  customer registry, retention, Nginx peer, and canonical owner-only gate
+  packet; production additionally requires a semantically validated signed
+  component archive and exact copilot socket. Systemd performs a model-off,
+  provider-off preflight before every service start. No customer registry,
+  credential, signed activation, provider call, or production enablement is
+  shipped, and owner approval cannot replace provider or engineering evidence.
+- Hardened Telegram bridge 0.2.0 local privacy and secret handling. Identity
+  registries, bot/Odoo keys, audit keys, cursors, preferences, and audit logs
+  are now strict owner-only files; chat and message evidence uses customer-keyed
+  HMAC pseudonyms; cursor/preferences are atomic; retained legacy audit and
+  preference state migrates fail-closed; bounded logical retention is explicit;
+  oversized payloads, inherited proxies, redirects, malformed tokens, and
+  unapproved environment-secret fallbacks are rejected. Delivery failure now
+  stops the current update batch before any later cursor can skip the failed
+  message, and a value-free validator pins the provider-disabled privacy state.
+- Added Armsoft mirror connector 0.7.0 with a customer-neutral exact-profile
+  admission gate. Every new
+  profile binds product, edition, version/build, source release and support
+  evidence, selected mode, adapter, and contract hash before certification.
+  Vendor-supported releases use a rolling prior-two-calendar-year window;
+  older profiles require an explicit legacy exception and remain file/SQL
+  only. Owner-only, value-free receipts never enable production, scheduling,
+  publication, source writes, or native Odoo accounting.
+- Hardened the Community Copilot gateway 0.4.0 with fail-closed, customer-bound
+  production activation. Direct approval booleans are rejected; a short-lived
+  Ed25519 receipt now binds the exact customer identities and retention policy,
+  signed A1 release, reviewed production corpus and indexes, lexical or ATE-2
+  provider artifacts, production evaluation, and nine distinct evidence gates.
+  The systemd unit revalidates the full binding before startup, adversarial
+  tests cover tampering, expiry, cross-customer reuse, drift, weak evaluations,
+  and pending evidence, and a fresh value-free Linux amd64/arm64 matrix passes.
+  No production receipt or production corpus is shipped or enabled.
 - Sealed the complete Armsoft file-import evidence boundary. Source attachments,
   normalized raw rows, deterministic validation issues, source identity, and
   lifecycle fields are now ORM-immutable even under `sudo`; an unforgeable

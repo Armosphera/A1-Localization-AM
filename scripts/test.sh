@@ -29,6 +29,8 @@ python3 -m py_compile \
   scripts/project_journal_file_to_ledger.py \
   scripts/validate_translations.py \
   scripts/exact_translation_graph.py \
+  scripts/armenian_linguistic_qa.py \
+  scripts/apply_armenian_linguistic_repairs.py \
   scripts/translation_h2_carryforward.py \
   scripts/build_translation_h2_packet.py \
   scripts/translation_h2_review_assistant.py \
@@ -36,6 +38,8 @@ python3 -m py_compile \
   scripts/apply_translation_placeholder_repairs.py \
   scripts/a1_release_tuple.py \
   scripts/translate_graph_ollama.py \
+  scripts/product_language_baseline.py \
+  scripts/translate_a1_russian.py \
   scripts/mirror_translation_overlays.py \
   scripts/install_translation_overlays.py \
   scripts/verify_odoo_code_translations.py \
@@ -96,11 +100,14 @@ python3 -m py_compile \
   scripts/armsoft_sql_principal.py \
   scripts/run_armsoft_linux_certification.py \
   scripts/run_copilot_linux_certification.py \
+  scripts/build_copilot_linux_certification_lock.py \
+  scripts/copilot_activation.py \
   scripts/ate2_linux_runtime_probe.py \
   scripts/build_ate2_linux_certification_lock.py \
   scripts/fetch_ate2_model_snapshot.py \
   scripts/lock_ate2_semantic_dependencies.py \
   scripts/run_ate2_linux_certification.py \
+  scripts/validate_ate2_linux_evidence.py \
   scripts/run_voice_receptionist_linux_certification.py \
   scripts/lock_voice_receptionist_dependencies.py \
   scripts/validate_copilot_linux.py \
@@ -109,6 +116,8 @@ python3 -m py_compile \
   scripts/extract_arlis_profiled_act.py \
   scripts/build_legal_rag_domain_corpus.py \
   scripts/evaluate_ate2_domain_benchmark.py \
+  scripts/telegram_activation.py \
+  scripts/validate_telegram_bridge.py \
   scripts/validate_whatsapp_bridge.py \
   scripts/validate_whatsapp_linux.py \
   scripts/run_whatsapp_linux_certification.py \
@@ -171,11 +180,15 @@ echo "[A1] Exact Armenian TTS dual-architecture development lock OK"
 python3 scripts/validate_voice_receptionist_selection.py >/tmp/a1_voice_receptionist_validate.log
 echo "[A1] Four-language voice receptionist provider and transport selection OK"
 
+python3 scripts/build_copilot_linux_certification_lock.py --check >/tmp/a1_copilot_linux_lock.log
 python3 scripts/validate_copilot_linux.py >/tmp/a1_copilot_linux_validate.log
 echo "[A1] Copilot model-off native-Linux launcher and matrix lock OK"
 
 python3 scripts/validate_ate2_semantic_retrieval.py >/tmp/a1_ate2_semantic_validate.log
 echo "[A1] Exact ATE-2 retrieval-only semantic candidate OK"
+
+python3 scripts/validate_telegram_bridge.py >/tmp/a1_telegram_bridge_validate.log
+echo "[A1] Telegram provider-disabled local privacy and state boundary OK"
 
 python3 scripts/validate_whatsapp_bridge.py >/tmp/a1_whatsapp_bridge_validate.log
 echo "[A1] WhatsApp signed-webhook, model-off worker, and provider-disabled release boundary OK"
@@ -287,6 +300,7 @@ echo "[A1] v0.7 developer workbench validator OK"
 
 python3 scripts/sync_a1_hy_catalogs.py >/tmp/a1_hy_catalog_sync.log 2>&1 || { echo "A1 Armenian catalog sync failed" >&2; tail -40 /tmp/a1_hy_catalog_sync.log >&2; exit 1; }
 python3 scripts/validate_translations.py addons_a1 --strict-empty >/tmp/a1_hy_translation_qa.log 2>&1 || { echo "A1 Armenian translation QA failed" >&2; tail -40 /tmp/a1_hy_translation_qa.log >&2; exit 1; }
+python3 scripts/armenian_linguistic_qa.py check >/tmp/a1_hy_linguistic_qa.log 2>&1 || { echo "A1 Armenian linguistic QA failed" >&2; tail -40 /tmp/a1_hy_linguistic_qa.log >&2; exit 1; }
 python3 scripts/translation_h2_carryforward.py check >/tmp/a1_translation_h2_carryforward.log 2>&1 || { echo "Armenian translation H2 carry-forward drifted" >&2; tail -40 /tmp/a1_translation_h2_carryforward.log >&2; exit 1; }
 python3 scripts/build_translation_h2_packet.py check >/tmp/a1_translation_h2_packet.log 2>&1 || { echo "Armenian translation H2 packet drifted" >&2; tail -40 /tmp/a1_translation_h2_packet.log >&2; exit 1; }
 python3 scripts/translation_h2_review_assistant.py check >/tmp/a1_translation_h2_reviewer.log 2>&1 || { echo "Armenian translation H2 reviewer contract failed" >&2; tail -40 /tmp/a1_translation_h2_reviewer.log >&2; exit 1; }
@@ -360,17 +374,22 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_legal_rag_engine.py \
     tests/test_ate2_semantic_retrieval.py \
     tests/test_ate2_linux_certification.py \
+    tests/test_validate_ate2_linux_evidence.py \
     tests/test_extract_arlis_profiled_act.py \
     tests/test_build_legal_rag_domain_corpus.py \
     tests/test_evaluate_ate2_domain_benchmark.py \
     tests/test_validate_ate2_semantic_retrieval.py \
     tests/test_odoo_json2_client.py \
+    tests/test_telegram_activation.py \
     tests/test_telegram_bridge.py \
+    tests/test_telegram_bridge_validator.py \
     tests/test_dictation_remote_stt.py \
     tests/test_validate_armsoft_journal.py \
     tests/test_validate_translations.py \
     tests/test_exact_translation_graph.py \
+    tests/test_armenian_linguistic_qa.py \
     tests/test_translate_graph_ollama.py \
+    tests/test_translate_a1_russian.py \
     tests/test_translation_layer.py \
     tests/test_install_translation_overlays.py \
     tests/test_translation_roundtrip.py \
@@ -399,10 +418,12 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_v10_release_candidate_pack.py \
     tests/test_release_package_reproducibility.py \
     tests/test_a1_linux_release_certification.py \
+    tests/test_customer_readiness.py \
     tests/test_dev_stack_packaging.py \
     tests/test_distribution_bundle.py \
     tests/test_rc1_operator_helpers.py \
     tests/test_armsoft_source_modes.py \
+    tests/test_armsoft_profile_admission.py \
     tests/test_armsoft_online_api.py \
     tests/test_armsoft_online_inbox.py \
     tests/test_armsoft_online_staging.py \
@@ -416,6 +437,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_armsoft_activation.py \
     tests/test_armsoft_source.py \
     tests/test_armsoft_mcp.py \
+    tests/test_copilot_activation.py \
     tests/test_copilot_gateway.py \
     tests/test_bridge_stack_health.py \
     tests/test_a1_agent.py \
@@ -443,6 +465,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_voice_receptionist_linux.py \
     tests/test_component_install.py \
     tests/test_component_release.py \
+    tests/test_whatsapp_activation.py \
     tests/test_whatsapp_bridge.py \
     tests/test_whatsapp_bridge_validator.py \
     tests/test_whatsapp_linux_certification.py \
@@ -451,6 +474,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_acquire_legal_source_metadata.py \
     tests/test_armsoft_connection_mode_onboarding.py \
     tests/test_armsoft_online_hybrid_reconciliation.py \
+    tests/test_armsoft_hybrid_trace_publication.py \
     tests/test_assemble_default_addons.py \
     tests/test_backup_restore.py \
     tests/test_bank_linux_certification.py \
@@ -488,17 +512,22 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_legal_rag_engine.py \
     tests/test_ate2_semantic_retrieval.py \
     tests/test_ate2_linux_certification.py \
+    tests/test_validate_ate2_linux_evidence.py \
     tests/test_extract_arlis_profiled_act.py \
     tests/test_build_legal_rag_domain_corpus.py \
     tests/test_evaluate_ate2_domain_benchmark.py \
     tests/test_validate_ate2_semantic_retrieval.py \
     tests/test_odoo_json2_client.py \
+    tests/test_telegram_activation.py \
     tests/test_telegram_bridge.py \
+    tests/test_telegram_bridge_validator.py \
     tests/test_dictation_remote_stt.py \
     tests/test_validate_armsoft_journal.py \
     tests/test_validate_translations.py \
     tests/test_exact_translation_graph.py \
+    tests/test_armenian_linguistic_qa.py \
     tests/test_translate_graph_ollama.py \
+    tests/test_translate_a1_russian.py \
     tests/test_translation_layer.py \
     tests/test_install_translation_overlays.py \
     tests/test_translation_roundtrip.py \
@@ -527,10 +556,12 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_v10_release_candidate_pack.py \
     tests/test_release_package_reproducibility.py \
     tests/test_a1_linux_release_certification.py \
+    tests/test_customer_readiness.py \
     tests/test_dev_stack_packaging.py \
     tests/test_distribution_bundle.py \
     tests/test_rc1_operator_helpers.py \
     tests/test_armsoft_source_modes.py \
+    tests/test_armsoft_profile_admission.py \
     tests/test_armsoft_online_api.py \
     tests/test_armsoft_online_inbox.py \
     tests/test_armsoft_online_staging.py \
@@ -544,6 +575,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_armsoft_activation.py \
     tests/test_armsoft_source.py \
     tests/test_armsoft_mcp.py \
+    tests/test_copilot_activation.py \
     tests/test_copilot_gateway.py \
     tests/test_bridge_stack_health.py \
     tests/test_a1_agent.py \
@@ -571,6 +603,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_voice_receptionist_linux.py \
     tests/test_component_install.py \
     tests/test_component_release.py \
+    tests/test_whatsapp_activation.py \
     tests/test_whatsapp_bridge.py \
     tests/test_whatsapp_bridge_validator.py \
     tests/test_whatsapp_linux_certification.py \
@@ -579,6 +612,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_acquire_legal_source_metadata.py \
     tests/test_armsoft_connection_mode_onboarding.py \
     tests/test_armsoft_online_hybrid_reconciliation.py \
+    tests/test_armsoft_hybrid_trace_publication.py \
     tests/test_assemble_default_addons.py \
     tests/test_backup_restore.py \
     tests/test_bank_linux_certification.py \

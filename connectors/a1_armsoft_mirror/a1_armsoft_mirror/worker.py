@@ -542,6 +542,7 @@ def _require_signed_activation(
     values: Mapping[str, str],
     *,
     profile: SqlSourceProfile,
+    source_selection: ResolvedSourceSelection,
     repository: MirrorRepository,
     actor: str,
     action: str,
@@ -573,6 +574,7 @@ def _require_signed_activation(
             receipt_path,
             public_key_path=Path(public_key_value),
             profile=profile,
+            selection=source_selection,
             repository=repository,
             evidence=evidence,
         )
@@ -593,6 +595,7 @@ def _authorize_initial_reconciliation(
     values: Mapping[str, str],
     *,
     profile: SqlSourceProfile,
+    source_selection: ResolvedSourceSelection,
     repository: MirrorRepository,
     actor: str,
 ) -> None:
@@ -619,7 +622,11 @@ def _authorize_initial_reconciliation(
         raise ContractError("Armsoft initial reconciliation scope is invalid")
     try:
         evidence = ActivationEvidencePaths.from_env(values)
-        evidence_digests = validate_activation_evidence(profile=profile, evidence=evidence)
+        evidence_digests, _valid_until = validate_activation_evidence(
+            profile=profile,
+            selection=source_selection,
+            evidence=evidence,
+        )
     except ContractError as exc:
         _audit_activation_denial(
             repository=repository,
@@ -663,6 +670,7 @@ def worker_from_env(environment: Mapping[str, str] | None = None) -> SyncWorker:
         _require_signed_activation(
             values,
             profile=profile,
+            source_selection=source_selection,
             repository=repository,
             actor=actor,
             action="a1.armsoft.worker_activation",
@@ -671,6 +679,7 @@ def worker_from_env(environment: Mapping[str, str] | None = None) -> SyncWorker:
         _authorize_initial_reconciliation(
             values,
             profile=profile,
+            source_selection=source_selection,
             repository=repository,
             actor=actor,
         )
@@ -705,6 +714,7 @@ def enqueue_daily_from_env(environment: Mapping[str, str] | None = None) -> dict
     receipt_sha256 = _require_signed_activation(
         values,
         profile=profile,
+        source_selection=source_selection,
         repository=repository,
         actor=actor,
         action="a1.armsoft.schedule_daily",

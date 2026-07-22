@@ -1,17 +1,14 @@
-"""Telegram <-> A1 Agent bridge: model-off, identity-bound, DM-only.
+"""Telegram <-> A1 Agent bridge: identity-bound, DM-only, and governed.
 
-The bridge owns transport and identity; it owns no reasoning. Every message
-from a registered private chat is handed to the existing model-off A1 Agent,
-which plans deterministically and calls only governed gateway tools. No LLM
-sits on this path, so no answer can be invented: if the agent cannot serve a
-request, the bridge relays that refusal rather than improvising around it.
+The deterministic A1 Agent and governed data tools always precede the optional
+local conversational model. Model prose has no A1 data access and is never
+accepted as a financial tool result.
 """
 
 from __future__ import annotations
 
 import contextlib
-import hashlib
-import json
+import datetime as dt
 import secrets
 import time
 from dataclasses import dataclass
@@ -22,15 +19,26 @@ from a1_agent.planner import plan_message
 
 from . import engine, webtools
 from .registry import Identity
+from .secure_state import (
+    Pseudonymizer,
+    SecureStateError,
+    append_owner_line,
+    atomic_write_owner,
+    canonical_json,
+    ensure_owner_directory,
+    migrate_and_prune_audit,
+    read_owner_file,
+)
 from .transport import Incoming, TelegramTransport, TransportError, accept_update
 
-AUDIT_VERSION = 1
+AUDIT_VERSION = 2
 
 
 @dataclass(frozen=True)
 class BridgePaths:
     offset_path: Path
     audit_path: Path
+    audit_key_path: Path
 
 
 def render(response) -> str:
@@ -52,25 +60,53 @@ class Bridge:
         agent: A1Agent,
         registry: dict[int, Identity],
         paths: BridgePaths,
+        *,
+        audit_retention_days: int = 30,
+        voice_enabled: bool = True,
     ) -> None:
+        if not isinstance(voice_enabled, bool):
+            raise SecureStateError("Telegram voice feature flag must be boolean")
+        if paths.offset_path.parent != paths.audit_path.parent:
+            raise SecureStateError("Telegram cursor and audit must share one protected state directory")
+        ensure_owner_directory(paths.offset_path.parent)
         self._transport = transport
         self._agent = agent
         self._registry = registry
         self._paths = paths
+        self._pseudonymizer = Pseudonymizer.from_file(paths.audit_key_path)
+        migrate_and_prune_audit(
+            paths.audit_path,
+            pseudonymizer=self._pseudonymizer,
+            retention_days=audit_retention_days,
+        )
         self._offset = self._load_offset()
         self._odoo = engine.Odoo()
         self._prefs = engine.PrefStore(
-            self._paths.offset_path.parent / "prefs.json")
+            self._paths.offset_path.parent / "prefs.json",
+            self._pseudonymizer,
+        )
         self._pending: dict[str, dict] = {}
+        self._voice_enabled = voice_enabled
         self._reply_voice: str = ""  # per-turn: speak the reply in this lang
 
     # --- durable poll cursor -------------------------------------------------
 
     def _load_offset(self) -> int:
-        try:
-            return max(0, int(self._paths.offset_path.read_text(encoding="ascii").strip()))
-        except (OSError, ValueError):
+        if not self._paths.offset_path.exists():
             return 0
+        raw = read_owner_file(
+            self._paths.offset_path,
+            label="Telegram update cursor",
+            maximum=64,
+        )
+        try:
+            text = raw.decode("ascii")
+            value = int(text.strip())
+        except (UnicodeError, ValueError) as exc:
+            raise SecureStateError("Telegram update cursor is invalid") from exc
+        if value < 0 or raw != f"{value}\n".encode("ascii"):
+            raise SecureStateError("Telegram update cursor is not canonical")
+        return value
 
     def _save_offset(self, update_id: int) -> None:
         # Monotonic: a replayed or out-of-order update must never rewind the
@@ -79,8 +115,11 @@ class Bridge:
         if nxt == self._offset:
             return
         self._offset = nxt
-        self._paths.offset_path.parent.mkdir(parents=True, exist_ok=True)
-        self._paths.offset_path.write_text(f"{nxt}\n", encoding="ascii")
+        atomic_write_owner(
+            self._paths.offset_path,
+            f"{nxt}\n".encode("ascii"),
+            label="Telegram update cursor",
+        )
 
     # --- audit ---------------------------------------------------------------
 
@@ -90,16 +129,20 @@ class Bridge:
         Message bodies can carry counterparty names and amounts; the audit
         trail only needs to prove which identity was served and how it ended.
         """
+        if not isinstance(outcome, str) or not 1 <= len(outcome) <= 96:
+            raise SecureStateError("Telegram audit outcome is invalid")
         record = {
             "version": AUDIT_VERSION,
-            "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-            "chat_id": chat_id,
-            "message_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+            "ts": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+            "chat_id_hmac": self._pseudonymizer.chat(chat_id),
+            "message_hmac": self._pseudonymizer.message(text),
             "outcome": outcome,
         }
-        self._paths.audit_path.parent.mkdir(parents=True, exist_ok=True)
-        with self._paths.audit_path.open("a", encoding="utf-8") as handle:
-            handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+        append_owner_line(
+            self._paths.audit_path,
+            canonical_json(record),
+            label="Telegram audit trail",
+        )
 
     # --- one turn ------------------------------------------------------------
 
@@ -113,6 +156,10 @@ class Bridge:
             return "This chat is not registered for A1 Suite."
         text = incoming.text
         if incoming.is_voice:
+            if not self._voice_enabled:
+                self._audit(incoming.chat_id, "(voice)", "voice_disabled")
+                self._safe_send(incoming.chat_id, "Ձայնը միացված չէ։ Ուղարկեք տեքստային հաղորդագրություն։")
+                return ""
             text = self._voice_in(incoming, identity)
             if not text:
                 return ""  # the user was already told why
@@ -223,9 +270,12 @@ class Bridge:
         if command == "help":
             lines = ["Հասանելի հրամաններ / Your commands:",
                      "/ask <հարց> — հարցրու օգնականին",
-                     "/lang hy|ru|en|ar|auto — ձայնի լեզուն",
-                     "/stt auto|local|chirp — ձայնի մոդել / STT engine",
                      "/status — վիճակ"]
+            if self._voice_enabled:
+                lines[2:2] = [
+                    "/lang hy|ru|en|ar|auto — ձայնի լեզուն",
+                    "/stt auto|local|chirp — ձայնի մոդել / STT engine",
+                ]
             if "reporting" in roles:
                 lines[1:1] = ["/report — ֆինանսական ամփոփ",
                               "/partner <անուն> — գործընկերոջ մնացորդը"]
@@ -233,6 +283,8 @@ class Bridge:
                 lines.append("/task <տեքստ> · /confirm <կոդ> · /cancel <կոդ>")
             return "\n".join(lines)
         if command == "lang":
+            if not self._voice_enabled:
+                return "Ձայնային գործառույթը միացված չէ։ / Voice is not enabled."
             choice = argument.strip().lower()
             if choice not in engine.VOICE_LANGS:
                 return ("Ձայնի լեզուն / Voice language: "
@@ -241,6 +293,8 @@ class Bridge:
             self._prefs.set_voice_lang(chat_id, choice)
             return f"✅ Ձայնի լեզուն՝ {choice}"
         if command in {"stt", "engine"}:
+            if not self._voice_enabled:
+                return "Ձայնային գործառույթը միացված չէ։ / Voice is not enabled."
             choice = argument.strip().lower()
             if choice not in engine.STT_ENGINES:
                 current = self._prefs.stt_engine(chat_id)
@@ -314,7 +368,7 @@ class Bridge:
             if incoming is None:
                 # Still advance past ignored updates or they replay forever.
                 update_id = update.get("update_id") if isinstance(update, dict) else None
-                if isinstance(update_id, int):
+                if not isinstance(update_id, bool) and isinstance(update_id, int) and update_id >= 0:
                     self._save_offset(update_id)
                 continue
             reply = self.handle(incoming)
@@ -325,8 +379,9 @@ class Bridge:
                 self._transport.send_message(incoming.chat_id, reply)
             except TransportError:
                 # Do not advance: an unsent reply should be retried, and the
-                # agent path is read-only so replay is safe.
-                continue
+                # agent path is read-only so replay is safe. Stop this batch:
+                # advancing a later update would permanently skip this one.
+                break
             if self._reply_voice:
                 try:
                     spoken = engine.synth_opus(reply, self._reply_voice)

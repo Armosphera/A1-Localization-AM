@@ -98,6 +98,7 @@ CREDENTIAL_REFERENCE_BY_MODE = MappingProxyType(
 
 @dataclass(frozen=True)
 class ResolvedSourceSelection:
+    schema_version: int
     selection_id: str
     profile_id: str
     profile_generation: int
@@ -108,6 +109,11 @@ class ResolvedSourceSelection:
     selected_by: str
     credential_reference: str
     configuration_origin: str
+    selection_sha256: str | None
+    profile_admission_policy_sha256: str | None
+    profile_admission_request_sha256: str | None
+    profile_admission_receipt_sha256: str | None
+    profile_admission_source_identity_sha256: str | None
 
 
 def _strict_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -187,16 +193,17 @@ def _source_profile_sha256(path: Path) -> str:
 
 
 def load_source_selection(path: Path, *, adapter_profile_path: Path) -> ResolvedSourceSelection:
+    raw = _owner_file_bytes(path, label="Armsoft source selection")
     try:
         payload = json.loads(
-            _owner_file_bytes(path, label="Armsoft source selection").decode("utf-8"),
+            raw.decode("utf-8"),
             object_pairs_hook=_strict_object,
         )
     except ContractError:
         raise
     except (UnicodeError, json.JSONDecodeError, ValueError) as exc:
         raise ContractError("Armsoft source selection cannot be loaded") from exc
-    expected = {
+    base_fields = {
         "adapter_id",
         "approved_read_only",
         "automatic_failover",
@@ -213,7 +220,17 @@ def load_source_selection(path: Path, *, adapter_profile_path: Path) -> Resolved
         "source_profile_sha256",
         "source_writes",
     }
-    if not isinstance(payload, dict) or set(payload) != expected or payload.get("schema_version") != 1:
+    admission_fields = {
+        "profile_admission_policy_sha256",
+        "profile_admission_receipt_sha256",
+        "profile_admission_request_sha256",
+        "profile_admission_source_identity_sha256",
+    }
+    if not isinstance(payload, dict) or payload.get("schema_version") not in {1, 2}:
+        raise ContractError("Armsoft source selection shape is invalid")
+    schema_version = payload["schema_version"]
+    expected = base_fields | (admission_fields if schema_version == 2 else set())
+    if set(payload) != expected:
         raise ContractError("Armsoft source selection shape is invalid")
     for field in ("selection_id", "profile_id"):
         if not isinstance(payload.get(field), str) or not SAFE_ID.fullmatch(payload[field]):
@@ -249,7 +266,17 @@ def load_source_selection(path: Path, *, adapter_profile_path: Path) -> Resolved
     for key, expected_value in required_controls.items():
         if payload.get(key) is not expected_value:
             raise ContractError(f"Armsoft source selection safety control drifted: {key}")
+    admission: dict[str, str | None] = {field: None for field in admission_fields}
+    if schema_version == 2:
+        for field in admission_fields:
+            value = payload.get(field)
+            if not isinstance(value, str) or not SHA256_RE.fullmatch(value):
+                raise ContractError(f"Armsoft source selection {field} is invalid")
+            admission[field] = value
+        if len(set(admission.values())) != len(admission):
+            raise ContractError("Armsoft source selection admission bindings must be distinct")
     return ResolvedSourceSelection(
+        schema_version=schema_version,
         selection_id=payload["selection_id"],
         profile_id=payload["profile_id"],
         profile_generation=generation,
@@ -260,6 +287,8 @@ def load_source_selection(path: Path, *, adapter_profile_path: Path) -> Resolved
         selected_by="customer_owner",
         credential_reference=CREDENTIAL_REFERENCE_BY_MODE[capability.mode],
         configuration_origin="explicit_owner_selection",
+        selection_sha256=hashlib.sha256(raw).hexdigest(),
+        **admission,
     )
 
 
@@ -272,6 +301,7 @@ def resolve_source_selection(
     selection_path = environment.get(SOURCE_SELECTION_ENV, "").strip()
     if not selection_path:
         return ResolvedSourceSelection(
+            schema_version=0,
             selection_id=profile_id,
             profile_id=profile_id,
             profile_generation=1,
@@ -282,6 +312,11 @@ def resolve_source_selection(
             selected_by="legacy_compatible_inference",
             credential_reference=CREDENTIAL_REFERENCE_BY_MODE[DATABASE_MIRROR],
             configuration_origin="legacy_inferred_database_mirror",
+            selection_sha256=None,
+            profile_admission_policy_sha256=None,
+            profile_admission_request_sha256=None,
+            profile_admission_receipt_sha256=None,
+            profile_admission_source_identity_sha256=None,
         )
     selection = load_source_selection(Path(selection_path), adapter_profile_path=adapter_profile_path)
     if selection.profile_id != profile_id:
@@ -298,12 +333,60 @@ def require_mirror_worker_selection(selection: ResolvedSourceSelection) -> None:
         raise ContractError("Armsoft mirror worker requires the certified database-mirror adapter")
 
 
+def require_admitted_source_selection(selection: ResolvedSourceSelection) -> None:
+    """Reject migration-era selections at any signed activation boundary."""
+
+    if (
+        selection.schema_version != 2
+        or selection.configuration_origin != "explicit_owner_selection"
+        or selection.selected_at is None
+        or selection.selection_sha256 is None
+    ):
+        raise ContractError("Armsoft production activation requires an explicit admission-bound source selection")
+    digests = (
+        selection.selection_sha256,
+        selection.source_profile_sha256,
+        selection.profile_admission_policy_sha256,
+        selection.profile_admission_request_sha256,
+        selection.profile_admission_receipt_sha256,
+        selection.profile_admission_source_identity_sha256,
+    )
+    if any(not isinstance(value, str) or not SHA256_RE.fullmatch(value) for value in digests):
+        raise ContractError("Armsoft production source selection admission binding is incomplete")
+    if len(set(digests)) != len(digests):
+        raise ContractError("Armsoft production source selection bindings must be distinct")
+
+
+def source_selection_binding(selection: ResolvedSourceSelection) -> dict[str, Any]:
+    require_admitted_source_selection(selection)
+    return {
+        "adapter_id": selection.adapter_id,
+        "mode": selection.mode,
+        "profile_admission_policy_sha256": selection.profile_admission_policy_sha256,
+        "profile_admission_receipt_sha256": selection.profile_admission_receipt_sha256,
+        "profile_admission_request_sha256": selection.profile_admission_request_sha256,
+        "profile_admission_source_identity_sha256": selection.profile_admission_source_identity_sha256,
+        "profile_generation": selection.profile_generation,
+        "profile_id": selection.profile_id,
+        "schema_version": selection.schema_version,
+        "selection_id": selection.selection_id,
+        "selection_sha256": selection.selection_sha256,
+        "source_profile_sha256": selection.source_profile_sha256,
+    }
+
+
 def source_mode_status() -> dict[str, Any]:
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "selected_by": "customer_owner",
         "automatic_mode_switch": False,
         "mode_change_requires_new_profile": True,
         "mode_change_requires_full_reconciliation": True,
+        "profile_admission_required_for_new_profiles": True,
+        "signed_activation_requires_admission_bound_selection": True,
+        "legacy_selection_activation_allowed": False,
+        "rolling_recent_version_window_years": 2,
+        "legacy_online_and_hybrid_admission": False,
+        "profile_admission_enables_production": False,
         "modes": [asdict(item) for item in SOURCE_MODE_CAPABILITIES],
     }

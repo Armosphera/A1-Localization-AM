@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONNECTOR = ROOT / "connectors/a1_armsoft_mirror"
 PROFILE_EXAMPLE = ROOT / "packaging/systemd/a1-suite-armsoft-online-profile.example.json"
 DOCUMENT_PROFILE_EXAMPLE = ROOT / "packaging/systemd/a1-suite-armsoft-online-document-profile.example.json"
+ROUTE_AUTHORITY_EXAMPLE = ROOT / "packaging/systemd/a1-suite-armsoft-hybrid-route-authority.example.json"
 SCHEDULE_EXAMPLE = ROOT / "packaging/systemd/a1-suite-armsoft-online-schedule.example.json"
 SELECTION_EXAMPLE = ROOT / "packaging/systemd/a1-suite-armsoft-online-source-selection.example.json"
 ENQUEUE_SERVICE = ROOT / "packaging/systemd/a1-suite-armsoft-online-enqueue.service"
@@ -33,6 +34,7 @@ WORKER_MODULE = CONNECTOR / "a1_armsoft_mirror/online_worker.py"
 APPLICATION_WORKER_MODULE = CONNECTOR / "a1_armsoft_mirror/online_application_worker.py"
 ACTIVATION_MODULE = CONNECTOR / "a1_armsoft_mirror/online_activation.py"
 ACTIVATION_SCRIPT = ROOT / "scripts/armsoft_online_activation.py"
+ROUTE_AUTHORITY_SCRIPT = ROOT / "scripts/armsoft_hybrid_route_authority.py"
 sys.path.insert(0, str(CONNECTOR))
 
 from a1_armsoft_mirror import (  # noqa: E402
@@ -40,6 +42,7 @@ from a1_armsoft_mirror import (  # noqa: E402
     AccountantDocumentDetailClient,
     AccountantDocumentDetailContract,
     HybridReconciliationContract,
+    HybridRouteAuthority,
     ImmutableApiInbox,
     MirrorContract,
     OnlineAcquisitionSchedule,
@@ -119,11 +122,15 @@ def validate() -> list[str]:
         ):
             problems.append("Armsoft online document-detail contract or dispositions drifted")
     try:
-        hybrid_contract = HybridReconciliationContract.load(
-            online_contract=contract,
-            document_contract=document_contract,
-            mirror_contract=mirror_contract,
-        ) if document_contract is not None and mirror_contract is not None else None
+        hybrid_contract = (
+            HybridReconciliationContract.load(
+                online_contract=contract,
+                document_contract=document_contract,
+                mirror_contract=mirror_contract,
+            )
+            if document_contract is not None and mirror_contract is not None
+            else None
+        )
     except ContractError as exc:
         problems.append(str(exc))
         hybrid_contract = None
@@ -133,14 +140,17 @@ def validate() -> list[str]:
             for route, binding in hybrid_contract.routes.items()
             if binding.disposition == "exact-hybrid-candidate"
         }
+        profile_certifiable_routes = {
+            route
+            for route, binding in hybrid_contract.routes.items()
+            if binding.disposition == "profile-certification-required"
+        }
         if (
             exact_routes != {"invoice", "materials_movement", "storage_input_order"}
-            or hybrid_contract.routes["invoice"].target_entity_type
-            != "outbound_invoice_line"
-            or hybrid_contract.routes["storage_input_order"].target_entity_type
-            != "material_receipt"
-            or hybrid_contract.routes["materials_movement"].target_entity_type
-            != "material_movement"
+            or profile_certifiable_routes != {"retail_sale", "transfer_invoice"}
+            or hybrid_contract.routes["invoice"].target_entity_type != "outbound_invoice_line"
+            or hybrid_contract.routes["storage_input_order"].target_entity_type != "material_receipt"
+            or hybrid_contract.routes["materials_movement"].target_entity_type != "material_movement"
             or tuple(hybrid_contract.transaction_control_fields)
             != (
                 "isn",
@@ -200,6 +210,48 @@ def validate() -> list[str]:
     ):
         problems.append("Armsoft document-detail example profile safety boundary drifted")
     try:
+        route_authority_example = json.loads(ROUTE_AUTHORITY_EXAMPLE.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        problems.append(f"Armsoft hybrid route-authority example cannot be loaded: {exc}")
+        route_authority_example = {}
+    route_authority_keys = {
+        "amount_only_links_permitted",
+        "approved_read_only",
+        "authority_generation",
+        "authority_id",
+        "base_profile_sha256",
+        "document_profile_sha256",
+        "hybrid_contract_sha256",
+        "native_odoo_accounting_writes",
+        "profile_admission_receipt_sha256",
+        "profile_generation",
+        "profile_id",
+        "production_publication_permitted",
+        "route_bindings",
+        "schema_version",
+        "source_build",
+        "source_company_code",
+        "source_edition",
+        "source_product",
+        "source_version",
+        "source_writes",
+        "sql_mirror_contract_sha256",
+    }
+    route_example = route_authority_example.get("route_bindings", {}).get("retail_sale", {})
+    if (
+        set(route_authority_example) != route_authority_keys
+        or route_authority_example.get("schema_version") != 1
+        or route_authority_example.get("amount_only_links_permitted") is not False
+        or route_authority_example.get("approved_read_only") is not True
+        or route_authority_example.get("native_odoo_accounting_writes") is not False
+        or route_authority_example.get("production_publication_permitted") is not False
+        or route_authority_example.get("source_writes") is not False
+        or route_example.get("target_entity_type") != "outbound_invoice_line"
+        or route_example.get("source_table") != "MTINVOICELIST"
+        or "REQUIRED" not in str(route_example.get("evidence_sha256"))
+    ):
+        problems.append("Armsoft hybrid route-authority example safety boundary drifted")
+    try:
         schedule_example = json.loads(SCHEDULE_EXAMPLE.read_text(encoding="utf-8"))
         selection_example = json.loads(SELECTION_EXAMPLE.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
@@ -244,11 +296,9 @@ def validate() -> list[str]:
         or inbox.get("quarantined_dataset_count") != 4
         or inbox.get("online_target_table_inventory_count") != 18
         or inbox.get("cross_dataset_reference_controls") is not True
-        or inbox.get("application_staging_queue_runtime")
-        != "a1_armsoft_mirror.OnlineApplicationQueueRepository"
+        or inbox.get("application_staging_queue_runtime") != "a1_armsoft_mirror.OnlineApplicationQueueRepository"
         or inbox.get("application_staging_queue_schema_version") != 1
-        or inbox.get("application_staging_pipeline_runtime")
-        != "a1_armsoft_mirror.OnlineApplicationPipelineRunner"
+        or inbox.get("application_staging_pipeline_runtime") != "a1_armsoft_mirror.OnlineApplicationPipelineRunner"
         or inbox.get("application_staging_scheduler_wired") is not True
         or inbox.get("application_staging_exact_acquisition_request_binding") is not True
         or inbox.get("application_staging_signed_inbox_reverification") is not True
@@ -273,8 +323,25 @@ def validate() -> list[str]:
         != "connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json"
         or inbox.get("hybrid_reconciliation_contract_sha256") != hybrid_contract.digest
         or inbox.get("exact_hybrid_route_count") != 3
+        or inbox.get("profile_certifiable_hybrid_route_count") != 2
+        or inbox.get("hybrid_route_authority_runtime") != "a1_armsoft_mirror.HybridRouteAuthority"
+        or inbox.get("hybrid_route_authority_owner_only") is not True
+        or inbox.get("hybrid_route_authority_publication_eligible") is not False
         or inbox.get("exact_hybrid_document_linkage_candidate_present") is not True
         or inbox.get("exact_hybrid_transaction_multiset_control_present") is not True
+        or inbox.get("hybrid_trace_projection_runtime") != "a1_armsoft_mirror.build_hybrid_trace_projection"
+        or inbox.get("hybrid_trace_repository_runtime")
+        != "a1_armsoft_mirror.HybridTraceProjectionRepository"
+        or inbox.get("hybrid_trace_publication_contract")
+        != "connectors/a1_armsoft_mirror/hybrid_trace_publication_lock.json"
+        or inbox.get("hybrid_trace_publication_runtime")
+        != "a1_armsoft_mirror.HybridTracePublicationRepository"
+        or inbox.get("hybrid_trace_publication_activation_runtime")
+        != "a1_armsoft_mirror.load_hybrid_publication_activation"
+        or inbox.get("hybrid_trace_signed_activation_supported") is not True
+        or inbox.get("hybrid_trace_customer_activation_receipt_present") is not False
+        or inbox.get("hybrid_trace_production_cursor_repository_present") is not True
+        or inbox.get("hybrid_trace_production_cursor_present") is not False
         or inbox.get("financial_reconciliation_present") is not False
         or inbox.get("orchestration_runtime") != "a1_armsoft_mirror.OnlineSyncRunner"
         or inbox.get("acquisition_state_repository_present") is not True
@@ -282,8 +349,7 @@ def validate() -> list[str]:
         or inbox.get("acquisition_overlap_and_periodic_full_refresh") is not True
         or inbox.get("bounded_retry_and_lease_fencing") is not True
         or inbox.get("scheduler_present") is not True
-        or inbox.get("scheduler_runtime")
-        != "a1_armsoft_mirror.enqueue_daily_online_pipeline_from_env"
+        or inbox.get("scheduler_runtime") != "a1_armsoft_mirror.enqueue_daily_online_pipeline_from_env"
         or inbox.get("scheduler_enabled_by_default") is not False
         or inbox.get("scheduler_activation_marker_required") is not True
         or inbox.get("scheduler_signed_activation_required") is not True
@@ -297,11 +363,11 @@ def validate() -> list[str]:
         or inbox.get("scheduler_acquisition_and_nonpublishing_staging_only") is not True
         or inbox.get("scheduler_secret_free_enqueue") is not True
         or inbox.get("scheduler_worker_secret_isolated") is not True
-        or inbox.get("production_cursor_repository_present") is not False
-        or inbox.get("cursor_repository_present") is not False
+        or inbox.get("production_cursor_repository_present") is not True
+        or inbox.get("cursor_repository_present") is not True
         or inbox.get("mirror_projection_present") is not False
         or inbox.get("production_readiness_report_present") is not True
-        or inbox.get("production_activation_supported") is not False
+        or inbox.get("production_activation_supported") is not True
         or inbox.get("publication_eligible") is not False
     ):
         problems.append("Armsoft online inbox release boundary drifted")
@@ -320,12 +386,9 @@ def validate() -> list[str]:
     if VerifiedApiInboxStager.__module__ != "a1_armsoft_mirror.online_staging":
         problems.append("Armsoft online verified staging public runtime export drifted")
     if (
-        OnlineApplicationPipelineRunner.__module__
-        != "a1_armsoft_mirror.online_application_worker"
-        or OnlineApplicationQueueRepository.__module__
-        != "a1_armsoft_mirror.online_application_worker"
-        or enqueue_daily_online_pipeline_from_env.__module__
-        != "a1_armsoft_mirror.online_application_worker"
+        OnlineApplicationPipelineRunner.__module__ != "a1_armsoft_mirror.online_application_worker"
+        or OnlineApplicationQueueRepository.__module__ != "a1_armsoft_mirror.online_application_worker"
+        or enqueue_daily_online_pipeline_from_env.__module__ != "a1_armsoft_mirror.online_application_worker"
     ):
         problems.append("Armsoft online application pipeline public runtime export drifted")
     if (
@@ -335,10 +398,11 @@ def validate() -> list[str]:
         problems.append("Armsoft online document-detail public runtime export drifted")
     if (
         reconcile_hybrid_document.__module__ != "a1_armsoft_mirror.online_hybrid_reconciliation"
-        or reconcile_hybrid_transaction_controls.__module__
-        != "a1_armsoft_mirror.online_hybrid_reconciliation"
+        or reconcile_hybrid_transaction_controls.__module__ != "a1_armsoft_mirror.online_hybrid_reconciliation"
     ):
         problems.append("Armsoft online hybrid reconciliation public runtime export drifted")
+    if HybridRouteAuthority.__module__ != "a1_armsoft_mirror.online_hybrid_reconciliation":
+        problems.append("Armsoft hybrid route-authority public runtime export drifted")
     if (
         OnlineAcquisitionSchedule.__module__ != "a1_armsoft_mirror.online_worker"
         or enqueue_daily_online_from_env.__module__ != "a1_armsoft_mirror.online_worker"
@@ -446,6 +510,14 @@ def validate() -> list[str]:
         names = {node.name for node in ast.walk(activation_syntax) if isinstance(node, ast.FunctionDef)}
         if "main" not in names or "_release_binding" not in names or "_connector_binding" not in names:
             problems.append("Armsoft online activation CLI lacks exact release binding")
+    try:
+        route_authority_syntax = ast.parse(ROUTE_AUTHORITY_SCRIPT.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, SyntaxError) as exc:
+        problems.append(f"Armsoft hybrid route-authority CLI cannot be inspected: {exc}")
+    else:
+        names = {node.name for node in ast.walk(route_authority_syntax) if isinstance(node, ast.FunctionDef)}
+        if {"main", "validate_authority"} - names:
+            problems.append("Armsoft hybrid route-authority CLI lacks deterministic validation")
     status = {item["mode"]: item for item in source_mode_status()["modes"]}
     online = status.get(ONLINE_API, {})
     hybrid = status.get(HYBRID, {})

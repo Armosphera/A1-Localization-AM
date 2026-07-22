@@ -15,8 +15,11 @@ import zipfile
 from pathlib import Path
 
 import pytest
-from cryptography.hazmat.primitives import serialization
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.x509.oid import NameOID
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE_ROOT = ROOT / "connectors" / "a1_bank_readonly"
@@ -32,11 +35,15 @@ from a1_bank_readonly import (  # noqa: E402
     BankTransportError,
     ImmutableBankInbox,
     ProjectionContractError,
+    UrllibGetTransport,
     canonical_json,
     export_projection,
+    load_runtime_credential,
     load_runtime_profile,
+    run_certified_sandbox_sync,
     verify_projection_bundle,
 )
+from a1_bank_readonly.__main__ import main as bank_cli_main  # noqa: E402
 
 NOW = dt.datetime(2026, 7, 19, 5, 0, tzinfo=dt.timezone.utc)
 THROUGH = "2026-07-18"
@@ -298,9 +305,13 @@ def _stack(
     *,
     failures: int = 0,
     maximum_retries: int = 0,
+    onboarding_payload: dict | None = None,
 ):
     tmp_path.chmod(0o700)
-    onboarding_path = _owner_json(tmp_path / "onboarding.json", _onboarding_payload())
+    onboarding_path = _owner_json(
+        tmp_path / "onboarding.json",
+        onboarding_payload or _onboarding_payload(),
+    )
     profile = load_runtime_profile(onboarding_path, now=NOW)
     contract_path = _owner_json(
         tmp_path / "contract.json", _contract_payload(profile.profile_binding_sha256)
@@ -857,3 +868,284 @@ def test_connector_and_odoo_addon_share_the_exact_projection_protocol():
     connector = ROOT / "connectors" / "a1_bank_readonly" / "a1_bank_readonly" / "projection_contract.py"
     addon = ROOT / "addons_a1" / "a1_suite_dynamic_cashflow" / "lib" / "projection_contract.py"
     assert connector.read_bytes() == addon.read_bytes()
+
+
+def _runtime_credential(profile, *, token: str = "synthetic-test-value") -> dict:
+    return {
+        "authentication_method": profile.authentication_method,
+        "credential_reference": profile.secret_reference,
+        "headers": {"Authorization": f"Bearer {token}"},
+        "profile_binding_sha256": profile.profile_binding_sha256,
+        "schema_version": 1,
+    }
+
+
+def test_explicit_sandbox_launcher_is_reconciled_audited_and_value_free(tmp_path):
+    certificate = b"synthetic-certificate-for-path-binding\n"
+    private_key = b"synthetic-private-key-for-path-binding\n"
+    onboarding = _onboarding_payload()
+    onboarding["network"]["mtls_client_certificate_sha256"] = hashlib.sha256(certificate).hexdigest()
+    _engine, _transport, _repository, _inbox, profile, _contract = _stack(
+        tmp_path,
+        onboarding_payload=onboarding,
+    )
+    credential_path = _owner_json(tmp_path / "runtime-credential.json", _runtime_credential(profile))
+    certificate_path = tmp_path / "client-certificate.pem"
+    certificate_path.write_bytes(certificate)
+    certificate_path.chmod(0o400)
+    private_key_path = tmp_path / "client-private-key.pem"
+    private_key_path.write_bytes(private_key)
+    private_key_path.chmod(0o400)
+    audit_dir = tmp_path / "audit"
+    audit_dir.mkdir(mode=0o700)
+    transport = FakeTransport(_scenario())
+
+    result = run_certified_sandbox_sync(
+        onboarding_path=tmp_path / "onboarding.json",
+        contract_path=tmp_path / "contract.json",
+        state_path=tmp_path / "state" / "bank.sqlite3",
+        inbox_path=tmp_path / "inbox",
+        signing_key_path=tmp_path / "inbox-key.pem",
+        credential_path=credential_path,
+        audit_log_path=audit_dir / "launcher.jsonl",
+        through_date=THROUGH,
+        initial_start_date="2026-07-01",
+        client_certificate_path=certificate_path,
+        client_private_key_path=private_key_path,
+        transport=transport,
+        now=NOW,
+    )
+
+    assert result.status == "PASS_BANK_SANDBOX_SYNC_COMPLETE"
+    assert result.account_versions_inserted == 1
+    assert result.transaction_versions_inserted == 2
+    assert result.production_enabled is False
+    assert result.source_write_capability is False
+    assert result.credential_values_emitted is False
+    audit_lines = (audit_dir / "launcher.jsonl").read_text(encoding="ascii").splitlines()
+    assert [json.loads(line)["outcome"] for line in audit_lines] == ["started", "complete"]
+    for path in (audit_dir / "launcher.jsonl", tmp_path / "state" / "bank.sqlite3"):
+        assert b"synthetic-test-value" not in path.read_bytes()
+    assert not any(
+        b"synthetic-test-value" in path.read_bytes()
+        for path in (tmp_path / "inbox").rglob("*")
+        if path.is_file()
+    )
+    assert transport.calls
+    assert all(call["path"] in {"/bank/v1/accounts", "/bank/v1/transactions"} for call in transport.calls)
+
+
+def test_runtime_credential_is_redacted_and_exact_profile_bound(tmp_path):
+    certificate = b"certificate\n"
+    onboarding = _onboarding_payload()
+    onboarding["network"]["mtls_client_certificate_sha256"] = hashlib.sha256(certificate).hexdigest()
+    _engine, _transport, _repository, _inbox, profile, _contract = _stack(
+        tmp_path,
+        onboarding_payload=onboarding,
+    )
+    credential_path = _owner_json(tmp_path / "runtime-credential.json", _runtime_credential(profile))
+    certificate_path = tmp_path / "certificate.pem"
+    certificate_path.write_bytes(certificate)
+    certificate_path.chmod(0o600)
+    private_key_path = tmp_path / "private-key.pem"
+    private_key_path.write_text("private-key\n", encoding="ascii")
+    private_key_path.chmod(0o600)
+
+    loaded = load_runtime_credential(
+        credential_path,
+        profile=profile,
+        client_certificate_path=certificate_path,
+        client_private_key_path=private_key_path,
+    )
+
+    assert repr(loaded) == "BankRuntimeCredential(<redacted>)"
+    assert "synthetic-test-value" not in repr(loaded)
+    altered = _runtime_credential(profile)
+    altered["profile_binding_sha256"] = "f" * 64
+    _owner_json(credential_path, altered)
+    with pytest.raises(BankSyncError) as mismatch:
+        load_runtime_credential(
+            credential_path,
+            profile=profile,
+            client_certificate_path=certificate_path,
+            client_private_key_path=private_key_path,
+        )
+    assert mismatch.value.code == "runtime_credential_invalid"
+
+
+@pytest.mark.parametrize(
+    ("mutate", "code"),
+    [
+        (lambda body: body["headers"].update({"X-Api-Key": "secret-value"}), "runtime_credential_invalid"),
+        (lambda body: body.update(headers={}), "runtime_credential_invalid"),
+        (lambda body: body.update(authentication_method="oauth2_client_credentials"), "runtime_credential_invalid"),
+    ],
+)
+def test_runtime_credential_rejects_header_or_auth_drift(tmp_path, mutate, code):
+    certificate = b"certificate\n"
+    onboarding = _onboarding_payload()
+    onboarding["network"]["mtls_client_certificate_sha256"] = hashlib.sha256(certificate).hexdigest()
+    _engine, _transport, _repository, _inbox, profile, _contract = _stack(
+        tmp_path,
+        onboarding_payload=onboarding,
+    )
+    payload = _runtime_credential(profile)
+    mutate(payload)
+    credential_path = _owner_json(tmp_path / "runtime-credential.json", payload)
+    certificate_path = tmp_path / "certificate.pem"
+    certificate_path.write_bytes(certificate)
+    certificate_path.chmod(0o600)
+    private_key_path = tmp_path / "private-key.pem"
+    private_key_path.write_text("private-key\n", encoding="ascii")
+    private_key_path.chmod(0o600)
+
+    with pytest.raises(BankSyncError) as rejected:
+        load_runtime_credential(
+            credential_path,
+            profile=profile,
+            client_certificate_path=certificate_path,
+            client_private_key_path=private_key_path,
+        )
+    assert rejected.value.code == code
+
+
+def test_runtime_credential_rejects_exposed_symlink_and_certificate_drift(tmp_path):
+    certificate = b"certificate\n"
+    onboarding = _onboarding_payload()
+    onboarding["network"]["mtls_client_certificate_sha256"] = hashlib.sha256(certificate).hexdigest()
+    _engine, _transport, _repository, _inbox, profile, _contract = _stack(
+        tmp_path,
+        onboarding_payload=onboarding,
+    )
+    target = _owner_json(tmp_path / "target.json", _runtime_credential(profile))
+    symlink = tmp_path / "credential.json"
+    os.symlink(target, symlink)
+    private_key_path = tmp_path / "private-key.pem"
+    private_key_path.write_text("private-key\n", encoding="ascii")
+    private_key_path.chmod(0o600)
+    certificate_path = tmp_path / "certificate.pem"
+    certificate_path.write_text("changed\n", encoding="ascii")
+    certificate_path.chmod(0o600)
+
+    with pytest.raises(BankSyncError) as symbolic:
+        load_runtime_credential(
+            symlink,
+            profile=profile,
+            client_certificate_path=certificate_path,
+            client_private_key_path=private_key_path,
+        )
+    assert symbolic.value.code == "runtime_file_unavailable"
+
+    with pytest.raises(BankSyncError) as changed:
+        load_runtime_credential(
+            target,
+            profile=profile,
+            client_certificate_path=certificate_path,
+            client_private_key_path=private_key_path,
+        )
+    assert changed.value.code == "mtls_certificate_mismatch"
+
+
+def test_mtls_transport_loads_only_the_exact_owner_only_identity(tmp_path):
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "A1 synthetic bank client")])
+    certificate = (
+        x509.CertificateBuilder()
+        .subject_name(name)
+        .issuer_name(name)
+        .public_key(key.public_key())
+        .serial_number(1)
+        .not_valid_before(NOW - dt.timedelta(days=1))
+        .not_valid_after(NOW + dt.timedelta(days=30))
+        .sign(key, hashes.SHA256())
+    )
+    certificate_path = tmp_path / "client-certificate.pem"
+    certificate_path.write_bytes(certificate.public_bytes(serialization.Encoding.PEM))
+    certificate_path.chmod(0o400)
+    private_key_path = tmp_path / "client-private-key.pem"
+    private_key_path.write_bytes(
+        key.private_bytes(
+            encoding=serialization.Encoding.PEM,
+            format=serialization.PrivateFormat.PKCS8,
+            encryption_algorithm=serialization.NoEncryption(),
+        )
+    )
+    private_key_path.chmod(0o400)
+    expected = hashlib.sha256(certificate_path.read_bytes()).hexdigest()
+
+    transport = UrllibGetTransport(
+        tls_minimum="TLSv1.3",
+        client_certificate_path=certificate_path,
+        client_private_key_path=private_key_path,
+        expected_certificate_sha256=expected,
+    )
+
+    assert callable(transport.get)
+    assert not any(hasattr(transport, method) for method in ("post", "put", "patch", "delete"))
+    with pytest.raises(BankSyncError) as mismatch:
+        UrllibGetTransport(
+            tls_minimum="TLSv1.3",
+            client_certificate_path=certificate_path,
+            client_private_key_path=private_key_path,
+            expected_certificate_sha256="f" * 64,
+        )
+    assert mismatch.value.code == "mtls_certificate_mismatch"
+
+
+def test_sandbox_cli_requires_an_explicit_network_approval(capsys):
+    result = bank_cli_main(
+        [
+            "sync-sandbox",
+            "--onboarding",
+            "/private/unused-onboarding.json",
+            "--contract",
+            "/private/unused-contract.json",
+            "--state",
+            "/private/unused-state.sqlite3",
+            "--inbox",
+            "/private/unused-inbox",
+            "--signing-key",
+            "/private/unused-signing.pem",
+            "--credential-file",
+            "/private/unused-credential.json",
+            "--audit-log",
+            "/private/unused-audit.jsonl",
+            "--through-date",
+            THROUGH,
+            "--initial-start-date",
+            "2026-07-01",
+        ]
+    )
+
+    assert result == 1
+    output = json.loads(capsys.readouterr().out)
+    assert output == {
+        "reason": "--approve-networked-sandbox-sync is required",
+        "status": "FAIL_CLOSED",
+    }
+
+
+def test_sandbox_systemd_unit_is_explicit_secret_file_bound_and_network_denied_by_default():
+    service = (ROOT / "packaging/systemd/a1-suite-ameriabank-sandbox-cert.service").read_text(
+        encoding="utf-8"
+    )
+    environment = (ROOT / "packaging/systemd/a1-suite-ameriabank-sandbox-cert.env.example").read_text(
+        encoding="utf-8"
+    )
+    mtls = (ROOT / "packaging/systemd/a1-suite-ameriabank-sandbox-cert-mtls.conf.example").read_text(
+        encoding="utf-8"
+    )
+
+    assert "--systemd-credentials --approve-networked-sandbox-sync" in service
+    assert "LoadCredential=bank-runtime:" in service
+    assert "LoadCredential=inbox-signing-key:" in service
+    assert "IPAddressDeny=any" in service
+    assert "IPAddressAllow=localhost" in service
+    assert "[Install]" not in service
+    assert "PRODUCTION_ENABLED" not in service
+    assert "TOKEN=" not in service + environment
+    assert "SECRET=" not in service + environment
+    assert "PASSWORD=" not in service + environment
+    assert "LoadCredential=client-certificate:" in mtls
+    assert "LoadCredential=client-private-key:" in mtls
+    assert "IPAddressAllow=203.0.113.10/32" in mtls
