@@ -73,6 +73,18 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["copilot"]["linux_certification"]["status"] == "pass_model_off_native_linux_matrix"
     assert state["copilot"]["linux_certification"]["production_enabled"] is False
     assert state["a1_agent_version"] == "0.1.1"
+    assert state["telegram_version"] == "0.3.0"
+    assert state["telegram"]["status"] == "signed_activation_certifier_implemented_provider_disabled"
+    assert state["telegram"]["runtime"]["default_mode"] == "disabled"
+    assert state["telegram"]["runtime"]["production_receipt_present"] is False
+    assert state["telegram"]["activation_certifier"]["signature_algorithm"] == "Ed25519"
+    assert state["telegram"]["activation_certifier"]["signed_production_receipt_present"] is False
+    assert len(state["telegram"]["activation_gates"]["common"]) == 9
+    assert state["telegram"]["activation_gates"]["voice_when_enabled"] == [
+        "model_voice_tuple",
+        "voice_consent_review",
+    ]
+    assert state["telegram"]["activation_gates"]["all_currently_satisfied"] is False
     assert state["wav_adapter_version"] == "0.1.1"
     assert state["wav_evaluation"]["customer_audio_mechanically_blocked"] is True
     assert state["wav_evaluation"]["customer_production_enabled"] is False

@@ -112,6 +112,7 @@ python3 -m py_compile \
   scripts/extract_arlis_profiled_act.py \
   scripts/build_legal_rag_domain_corpus.py \
   scripts/evaluate_ate2_domain_benchmark.py \
+  scripts/telegram_activation.py \
   scripts/validate_telegram_bridge.py \
   scripts/validate_whatsapp_bridge.py \
   scripts/validate_whatsapp_linux.py \
@@ -374,6 +375,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_evaluate_ate2_domain_benchmark.py \
     tests/test_validate_ate2_semantic_retrieval.py \
     tests/test_odoo_json2_client.py \
+    tests/test_telegram_activation.py \
     tests/test_telegram_bridge.py \
     tests/test_telegram_bridge_validator.py \
     tests/test_dictation_remote_stt.py \
@@ -506,6 +508,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_evaluate_ate2_domain_benchmark.py \
     tests/test_validate_ate2_semantic_retrieval.py \
     tests/test_odoo_json2_client.py \
+    tests/test_telegram_activation.py \
     tests/test_telegram_bridge.py \
     tests/test_telegram_bridge_validator.py \
     tests/test_dictation_remote_stt.py \

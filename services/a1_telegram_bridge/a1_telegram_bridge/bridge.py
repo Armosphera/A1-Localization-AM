@@ -62,7 +62,10 @@ class Bridge:
         paths: BridgePaths,
         *,
         audit_retention_days: int = 30,
+        voice_enabled: bool = True,
     ) -> None:
+        if not isinstance(voice_enabled, bool):
+            raise SecureStateError("Telegram voice feature flag must be boolean")
         if paths.offset_path.parent != paths.audit_path.parent:
             raise SecureStateError("Telegram cursor and audit must share one protected state directory")
         ensure_owner_directory(paths.offset_path.parent)
@@ -83,6 +86,7 @@ class Bridge:
             self._pseudonymizer,
         )
         self._pending: dict[str, dict] = {}
+        self._voice_enabled = voice_enabled
         self._reply_voice: str = ""  # per-turn: speak the reply in this lang
 
     # --- durable poll cursor -------------------------------------------------
@@ -152,6 +156,10 @@ class Bridge:
             return "This chat is not registered for A1 Suite."
         text = incoming.text
         if incoming.is_voice:
+            if not self._voice_enabled:
+                self._audit(incoming.chat_id, "(voice)", "voice_disabled")
+                self._safe_send(incoming.chat_id, "Ձայնը միացված չէ։ Ուղարկեք տեքստային հաղորդագրություն։")
+                return ""
             text = self._voice_in(incoming, identity)
             if not text:
                 return ""  # the user was already told why
@@ -262,9 +270,12 @@ class Bridge:
         if command == "help":
             lines = ["Հասանելի հրամաններ / Your commands:",
                      "/ask <հարց> — հարցրու օգնականին",
-                     "/lang hy|ru|en|ar|auto — ձայնի լեզուն",
-                     "/stt auto|local|chirp — ձայնի մոդել / STT engine",
                      "/status — վիճակ"]
+            if self._voice_enabled:
+                lines[2:2] = [
+                    "/lang hy|ru|en|ar|auto — ձայնի լեզուն",
+                    "/stt auto|local|chirp — ձայնի մոդել / STT engine",
+                ]
             if "reporting" in roles:
                 lines[1:1] = ["/report — ֆինանսական ամփոփ",
                               "/partner <անուն> — գործընկերոջ մնացորդը"]
@@ -272,6 +283,8 @@ class Bridge:
                 lines.append("/task <տեքստ> · /confirm <կոդ> · /cancel <կոդ>")
             return "\n".join(lines)
         if command == "lang":
+            if not self._voice_enabled:
+                return "Ձայնային գործառույթը միացված չէ։ / Voice is not enabled."
             choice = argument.strip().lower()
             if choice not in engine.VOICE_LANGS:
                 return ("Ձայնի լեզուն / Voice language: "
@@ -280,6 +293,8 @@ class Bridge:
             self._prefs.set_voice_lang(chat_id, choice)
             return f"✅ Ձայնի լեզուն՝ {choice}"
         if command in {"stt", "engine"}:
+            if not self._voice_enabled:
+                return "Ձայնային գործառույթը միացված չէ։ / Voice is not enabled."
             choice = argument.strip().lower()
             if choice not in engine.STT_ENGINES:
                 current = self._prefs.stt_engine(chat_id)

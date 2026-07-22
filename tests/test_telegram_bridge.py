@@ -87,7 +87,7 @@ def _audit_key(tmp_path, value=b"k" * 32):
     return path
 
 
-def _bridge(tmp_path, transport, registry, gateway=None):
+def _bridge(tmp_path, transport, registry, gateway=None, *, voice_enabled=True):
     return Bridge(
         transport,
         A1Agent(gateway or StubGateway()),
@@ -97,6 +97,7 @@ def _bridge(tmp_path, transport, registry, gateway=None):
             audit_path=tmp_path / "audit.jsonl",
             audit_key_path=_audit_key(tmp_path),
         ),
+        voice_enabled=voice_enabled,
     )
 
 
@@ -225,6 +226,15 @@ def test_token_file_is_owner_only_and_environment_fallback_is_development_only(t
         _token()
     monkeypatch.setenv("A1_TELEGRAM_ALLOW_ENV_SECRETS_FOR_DEVELOPMENT", "true")
     assert _token() == valid
+
+
+def test_disabled_runtime_fails_before_reading_registry_or_secrets(monkeypatch):
+    from a1_telegram_bridge import __main__ as launcher
+
+    monkeypatch.setattr(launcher, "load_registry", lambda _path: pytest.fail("registry was read"))
+    with pytest.raises(SystemExit) as captured:
+        launcher.main([])
+    assert captured.value.code == 2
 
 
 def test_odoo_api_key_file_is_owner_only_and_environment_fallback_is_development_only(tmp_path, monkeypatch):
@@ -546,6 +556,26 @@ def test_voice_updates_are_accepted_dm_only():
         "chat": {"id": -1, "type": "group"},
         "voice": {"file_id": "F1"}}}
     assert accept_update(group_voice) is None
+
+
+def test_unsigned_voice_feature_is_refused_before_audio_download(tmp_path):
+    registry = load_registry(_registry_file(tmp_path, [
+        {
+            "channel": "telegram",
+            "chat_id": 42,
+            "actor_id": 2,
+            "company_id": 1,
+            "role": "viewer",
+            "locale": "hy_AM",
+            "roles": [],
+        }
+    ]))
+    transport = StubTransport([])
+    bridge = _bridge(tmp_path, transport, registry, voice_enabled=False)
+    response = bridge.handle(Incoming(update_id=9, chat_id=42, text="", voice_file_id="F1"))
+    assert response == ""
+    assert transport.sent == [(42, "Ձայնը միացված չէ։ Ուղարկեք տեքստային հաղորդագրություն։")]
+    assert "/stt" not in bridge.handle(Incoming(update_id=10, chat_id=42, text="/help"))
 
 
 def test_lang_command_persists_and_validates(tmp_path, monkeypatch):

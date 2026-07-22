@@ -16,7 +16,7 @@ The exact graph contains 129 modules: 20 A1, 14 default OCA, and 95 Odoo Communi
 | Documents and sign-off | Controlled documents and authenticated internal acknowledgement, not qualified e-signature parity. |
 | AI copilot and legal RAG | Optional Community-native implementation; no Enterprise source or imitation code. |
 | Voice assistant and receptionist | Optional Armenian-first four-language control plane; all media and model providers remain certification-gated. |
-| Telegram channel | Privacy-hardened DM-only outbound bridge with keyed local audit/prefs and governed multilingual voice; activation remains customer-specific. |
+| Telegram channel | Disabled-by-default DM-only outbound bridge with keyed local audit/prefs and a fail-closed Ed25519 certifier bound to the exact customer, bot, release, runtime, and evidence; no production receipt or provider activation is present. |
 | WhatsApp channel | Signed-webhook/model-off candidate pinned to Meta Graph API v25.0 with a passing generic Linux amd64/arm64 matrix; provider disabled until customer registration, site/egress certification, and Ed25519 activation. |
 | Studio / low-code | Implemented governed scalar configuration baseline; generic builder deferred. |
 | Marketplace apps | Certified discovery baseline: 4 popular free OCA modules are exact-pin-bound (2 default, 2 optional); 21 reviewed candidates are explicitly rejected. Popularity never auto-admits code. |

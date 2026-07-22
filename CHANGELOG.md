@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Added Telegram bridge 0.3.0 fail-closed production activation. The shipped
+  runtime is disabled; a short-lived Ed25519 receipt must bind the exact
+  customer, bot ID, identity registry, transport contract, signed A1 release,
+  enabled features, retention, Unix gateway, and nine distinct current
+  evidence gates, plus two voice gates when enabled. A hardened systemd unit
+  revalidates the full release and activation before startup. No customer
+  registry, provider credential, production receipt, or provider activation is
+  shipped, and owner approval cannot replace technical evidence.
 - Hardened Telegram bridge 0.2.0 local privacy and secret handling. Identity
   registries, bot/Odoo keys, audit keys, cursors, preferences, and audit logs
   are now strict owner-only files; chat and message evidence uses customer-keyed
