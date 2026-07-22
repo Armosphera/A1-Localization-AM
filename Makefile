@@ -571,7 +571,7 @@ telegram-bridge-validate:
 whatsapp-linux-validate:
 	PYTHONPATH=.:services/a1_agent:services/a1_whatsapp_bridge $(PYTHON) scripts/validate_whatsapp_linux.py
 	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_agent:services/a1_whatsapp_bridge \
-		$(PYTHON) -m pytest -q tests/test_whatsapp_bridge.py tests/test_whatsapp_linux_certification.py
+		$(PYTHON) -m pytest -q tests/test_whatsapp_activation.py tests/test_whatsapp_bridge.py tests/test_whatsapp_linux_certification.py
 
 whatsapp-linux-certify:
 	@test -n "$(WHATSAPP_LINUX_EVIDENCE)" || { echo "Set WHATSAPP_LINUX_EVIDENCE to a new file in an owner-only directory" >&2; exit 2; }
@@ -583,7 +583,7 @@ whatsapp-component-inspect:
 
 whatsapp-component-test:
 	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_agent:services/a1_whatsapp_bridge \
-		$(PYTHON) -m pytest -q tests/test_component_release.py tests/test_component_install.py
+		$(PYTHON) -m pytest -q tests/test_component_release.py tests/test_component_install.py tests/test_whatsapp_activation.py
 
 whatsapp-component-candidate:
 	@test -n "$(WHATSAPP_COMPONENT_BUNDLE)" || { echo "Set WHATSAPP_COMPONENT_BUNDLE to a new ZIP path outside the repository" >&2; exit 2; }

@@ -173,7 +173,7 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
                 else "the detached exact-candidate promotion attestation is absent",
             )
         assert state["current_holds"] == expected_holds
-    assert state["whatsapp_version"] == "0.2.0"
+    assert state["whatsapp_version"] == "0.3.0"
     assert state["whatsapp"]["status"] == "development_candidate_provider_disabled"
     assert state["whatsapp"]["runtime"]["provider_enabled"] is False
     assert state["whatsapp"]["runtime"]["production_enabled"] is False

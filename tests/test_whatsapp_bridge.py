@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import argparse
-import base64
 import datetime as dt
 import errno
 import hashlib
@@ -17,11 +15,10 @@ from pathlib import Path
 import pytest
 from a1_agent import AgentResponse
 from a1_whatsapp_bridge.activation import (
-    PRODUCTION_EVIDENCE,
     Activation,
-    ActivationError,
+    ComponentReleaseBinding,
+    ReleaseBinding,
     canonical_json,
-    load_activation,
 )
 from a1_whatsapp_bridge.cli import main as bridge_main
 from a1_whatsapp_bridge.registry import RegistryError, load_registry
@@ -36,10 +33,6 @@ from a1_whatsapp_bridge.server import UnixWebhookServer
 from a1_whatsapp_bridge.store import InboxStore, StoreError
 from a1_whatsapp_bridge.webhook import WebhookError, parse_webhook, verify_challenge, verify_signature
 from a1_whatsapp_bridge.worker import BridgeWorker
-from cryptography.hazmat.primitives import serialization
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-
-from scripts.whatsapp_activation import IssueError, issue
 
 NOW = 1_789_430_400
 NOW_DT = dt.datetime.fromtimestamp(NOW, tz=dt.timezone.utc)
@@ -48,7 +41,7 @@ PHONE_ID = "98765432101"
 SENDER_ID = "37499123456"
 MESSAGE_ID = "wamid.test-001"
 BODY = "Ո՞վ է պարտք մատակարարներին։"
-BRIDGE_VERSION = "0.2.0"
+BRIDGE_VERSION = "0.3.0"
 
 
 def private_file(root: Path, name: str, payload: bytes, mode: int = 0o600) -> Path:
@@ -155,46 +148,28 @@ def activation_for(current_registry, *, scope: str = "production") -> Activation
         identity_registry_sha256=current_registry.sha256,
         contract_sha256="a" * 64,
         bridge_version=BRIDGE_VERSION,
+        retention_days=current_registry.retention_days,
         peer_uid=100,
+        gateway_socket="/run/a1-suite-copilot/copilot.sock" if scope == "production" else None,
+        release=ReleaseBinding(
+            tuple_sha256="c" * 64,
+            version="1.0.0-test",
+            source_revision="d" * 40,
+            source_manifest_sha256="e" * 64,
+        ),
+        component_release=ComponentReleaseBinding(
+            bundle_sha256="f" * 64,
+            component_version=BRIDGE_VERSION,
+            source_revision="1" * 40,
+            source_manifest_sha256="2" * 64,
+            signed_tuple_sha256="3" * 64,
+        )
+        if scope == "production"
+        else None,
         issued_at=NOW_DT - dt.timedelta(days=1),
         expires_at=NOW_DT + dt.timedelta(days=30),
         receipt_sha256="b" * 64,
     )
-
-
-def signed_activation_files(root: Path, current_registry, *, scope: str = "production"):  # noqa: ANN001, ANN201
-    private_key = Ed25519PrivateKey.generate()
-    public_key = private_key.public_key()
-    public_der = public_key.public_bytes(serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo)
-    public_pem = public_key.public_bytes(
-        serialization.Encoding.PEM,
-        serialization.PublicFormat.SubjectPublicKeyInfo,
-    )
-    public_path = private_file(root, "activation.pub", public_pem, 0o644)
-    evidence_keys = PRODUCTION_EVIDENCE if scope == "production" else {"owner_registration_authorization_sha256"}
-    body = {
-        "schema_version": 1,
-        "status": "APPROVED_PRODUCTION" if scope == "production" else "APPROVED_REGISTRATION_ONLY",
-        "scope": scope,
-        "customer_profile_id": "synthetic-customer",
-        "business_account_id": WABA_ID,
-        "phone_number_id": PHONE_ID,
-        "identity_registry_sha256": current_registry.sha256,
-        "contract_sha256": "a" * 64,
-        "bridge_version": BRIDGE_VERSION,
-        "peer_uid": 100,
-        "issued_at": (NOW_DT - dt.timedelta(days=1)).isoformat().replace("+00:00", "Z"),
-        "expires_at": (NOW_DT + dt.timedelta(days=30)).isoformat().replace("+00:00", "Z"),
-        "evidence": {key: hashlib.sha256(key.encode()).hexdigest() for key in sorted(evidence_keys)},
-    }
-    receipt = {
-        "body": body,
-        "public_key_sha256": hashlib.sha256(public_der).hexdigest(),
-        "signature_algorithm": "Ed25519",
-        "signature_base64": base64.b64encode(private_key.sign(canonical_json(body))).decode("ascii"),
-    }
-    receipt_path = private_file(root, "activation.json", canonical_json(receipt))
-    return receipt_path, public_path, receipt
 
 
 def test_signature_and_challenge_are_exact():
@@ -643,6 +618,18 @@ def test_status_emits_value_free_privacy_boundary(tmp_path: Path, monkeypatch, c
             str(placeholder),
             "--contract",
             str(placeholder),
+            "--release-tuple",
+            str(placeholder),
+            "--evidence-dir",
+            str(placeholder),
+            "--customer-profile-id",
+            "synthetic-customer",
+            "--peer-uid",
+            "100",
+            "--component-bundle",
+            str(placeholder),
+            "--gateway-socket",
+            "/run/a1-suite-copilot/copilot.sock",
             "--database",
             str(database),
         ]
@@ -653,111 +640,6 @@ def test_status_emits_value_free_privacy_boundary(tmp_path: Path, monkeypatch, c
     assert output["privacy"]["raw_body_retained"] is False
     assert output["privacy"]["wal_sidecar_present"] is False
     assert "sender" not in json.dumps(output)
-
-
-def test_activation_is_exact_signed_scoped_and_current(tmp_path: Path):
-    current_registry = registry(tmp_path)
-    receipt_path, public_path, receipt = signed_activation_files(tmp_path, current_registry)
-    loaded = load_activation(
-        receipt_path,
-        public_path,
-        registry=current_registry,
-        contract_sha256="a" * 64,
-        bridge_version=BRIDGE_VERSION,
-        required_scope="production",
-        expected_peer_uid=100,
-        now=NOW_DT,
-    )
-    assert loaded.production_enabled
-
-    receipt["body"]["phone_number_id"] = "11111111111"
-    receipt_path.write_bytes(canonical_json(receipt))
-    with pytest.raises(ActivationError):
-        load_activation(
-            receipt_path,
-            public_path,
-            registry=current_registry,
-            contract_sha256="a" * 64,
-            bridge_version=BRIDGE_VERSION,
-            required_scope="production",
-            now=NOW_DT,
-        )
-
-
-def test_registration_receipt_cannot_start_production(tmp_path: Path):
-    current_registry = registry(tmp_path)
-    receipt_path, public_path, _receipt = signed_activation_files(tmp_path, current_registry, scope="registration")
-    with pytest.raises(ActivationError, match="production activation"):
-        load_activation(
-            receipt_path,
-            public_path,
-            registry=current_registry,
-            contract_sha256="a" * 64,
-            bridge_version=BRIDGE_VERSION,
-            required_scope="production",
-            now=NOW_DT,
-        )
-
-
-def test_operator_issuer_binds_real_evidence_files_and_revalidates_output(tmp_path: Path):
-    current_registry = registry(tmp_path)
-    private_key = Ed25519PrivateKey.generate()
-    private_path = private_file(
-        tmp_path,
-        "issuer.pem",
-        private_key.private_bytes(
-            serialization.Encoding.PEM,
-            serialization.PrivateFormat.PKCS8,
-            serialization.NoEncryption(),
-        ),
-    )
-    public_path = private_file(
-        tmp_path,
-        "issuer.pub",
-        private_key.public_key().public_bytes(
-            serialization.Encoding.PEM,
-            serialization.PublicFormat.SubjectPublicKeyInfo,
-        ),
-        0o644,
-    )
-    contract_path = private_file(tmp_path, "contract.json", b'{"contract":"synthetic"}\n', 0o644)
-    evidence = []
-    for key in sorted(PRODUCTION_EVIDENCE):
-        evidence_path = private_file(tmp_path, f"{key}.json", canonical_json({"evidence": key}))
-        evidence.append(f"{key}={evidence_path}")
-    output = tmp_path / "issued.json"
-    arguments = argparse.Namespace(
-        scope="production",
-        registry=tmp_path / "registry.json",
-        contract=contract_path,
-        private_key=private_path,
-        public_key=public_path,
-        output=output,
-        customer_profile_id="synthetic-customer",
-        peer_uid=100,
-        bridge_version=BRIDGE_VERSION,
-        issued_at=(NOW_DT - dt.timedelta(days=1)).isoformat().replace("+00:00", "Z"),
-        expires_at=(NOW_DT + dt.timedelta(days=30)).isoformat().replace("+00:00", "Z"),
-        evidence=evidence,
-    )
-    result = issue(arguments)
-    assert result["status"] == "ISSUED_AND_VERIFIED"
-    assert output.stat().st_mode & 0o777 == 0o600
-    loaded = load_activation(
-        output,
-        public_path,
-        registry=current_registry,
-        contract_sha256=hashlib.sha256(contract_path.read_bytes()).hexdigest(),
-        bridge_version=BRIDGE_VERSION,
-        required_scope="production",
-        expected_peer_uid=100,
-        now=NOW_DT,
-    )
-    assert loaded.customer_profile_id == "synthetic-customer"
-
-    bad_arguments = argparse.Namespace(**{**vars(arguments), "output": tmp_path / "bad.json", "evidence": evidence[:-1]})
-    with pytest.raises(IssueError, match="incomplete"):
-        issue(bad_arguments)
 
 
 def test_sender_uses_pinned_endpoint_and_bounded_text_contract():

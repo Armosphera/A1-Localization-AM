@@ -2,7 +2,7 @@
   "schema_version": 1,
   "product": "A1 Suite, built on Odoo Community 19",
   "component": "a1_whatsapp_bridge",
-  "component_version": "0.2.0",
+  "component_version": "0.3.0",
   "status": "development_candidate_provider_disabled",
   "provider": "Meta WhatsApp Cloud API",
   "provider_api": {
@@ -96,21 +96,41 @@
     "signed_delivery_statuses_preserved_and_applied_monotonically": true
   },
   "activation_contract": {
+    "receipt_schema_version": 2,
     "signature_algorithm": "Ed25519",
+    "maximum_validity_days": 31,
+    "owner_only_evidence_directory_mode": "0700",
+    "owner_only_evidence_file_mode": "0600",
     "registration_scope_allows_get_challenge_only": true,
     "production_scope_required_for_webhook_post": true,
     "production_scope_required_for_worker": true,
+    "exact_signed_a1_release_required_for_all_scopes": true,
+    "exact_signed_component_bundle_required_for_production": true,
     "exact_registry_hash_required": true,
     "exact_contract_hash_required": true,
     "exact_bridge_version_required": true,
+    "exact_retention_days_required": true,
     "reverse_proxy_peer_uid_required": true,
+    "exact_copilot_gateway_socket_required_for_production": true,
+    "direct_environment_enablement_boolean_authoritative": false,
+    "required_registration_evidence": [
+      "registration_window_authorization",
+      "reverse_proxy_peer",
+      "tls_reverse_proxy",
+      "verify_token_store"
+    ],
     "required_production_evidence": [
-      "native_linux_runtime_sha256",
-      "owner_activation_sha256",
-      "privacy_retention_review_sha256",
-      "release_tuple_sha256",
-      "sender_allowlist_review_sha256",
-      "whatsapp_business_registration_sha256"
+      "backup_restore",
+      "component_release",
+      "egress_policy",
+      "native_linux_runtime",
+      "owner_activation",
+      "privacy_retention_review",
+      "secret_store",
+      "sender_allowlist_review",
+      "sidecar_certification",
+      "tls_reverse_proxy",
+      "whatsapp_business_registration"
     ]
   },
   "engineering_certification": {

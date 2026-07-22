@@ -10,6 +10,14 @@
   revalidates the full release and activation before startup. No customer
   registry, provider credential, production receipt, or provider activation is
   shipped, and owner approval cannot replace technical evidence.
+- Added WhatsApp bridge 0.3.0 exact-release activation. Registration and
+  production receipts now expire within 31 days, bind the signed A1 release,
+  customer registry, retention, Nginx peer, and canonical owner-only gate
+  packet; production additionally requires a semantically validated signed
+  component archive and exact copilot socket. Systemd performs a model-off,
+  provider-off preflight before every service start. No customer registry,
+  credential, signed activation, provider call, or production enablement is
+  shipped, and owner approval cannot replace provider or engineering evidence.
 - Hardened Telegram bridge 0.2.0 local privacy and secret handling. Identity
   registries, bot/Odoo keys, audit keys, cursors, preferences, and audit logs
   are now strict owner-only files; chat and message evidence uses customer-keyed

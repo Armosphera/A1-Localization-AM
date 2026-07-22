@@ -3,8 +3,8 @@
   "agent_version": "0.1.1",
   "base_image": "python:3.12.11-slim-bookworm@sha256:519591d6871b7bc437060736b9f7456b8731f1499a57e22e6c285135ae657bf7",
   "base_image_index_sha256": "519591d6871b7bc437060736b9f7456b8731f1499a57e22e6c285135ae657bf7",
-  "bridge_tree_sha256": "cd05352d39c25c8b8c11ba70c6ff4afb2421b81d0df2b38111414a818d068a2e",
-  "bridge_version": "0.2.0",
+  "bridge_tree_sha256": "ca18387c6c8736e8aeaf19f850060372c3881a9b151c8f78c4e195e7182abc21",
+  "bridge_version": "0.3.0",
   "certification_version": "0.1.0",
   "dependency_lock_sha256": "945fd7620689d38962297a61f5e888f3156b90780e7ea8d3bf62a1459d75d0f4",
   "dependency_licenses": {
@@ -35,12 +35,12 @@
     "pycparser": "3.0"
   },
   "deployment": {
-    "environment_sha256": "1cf82ccdbd0627847aa558cd10af74e172f28d542d25ea107db0109eeb7ec814",
+    "environment_sha256": "418c725d4732b4f64109d75abab182d14638f5c593102f706a6bcc9a4fd0b9b5",
     "nginx_sha256": "a4a66e1d75b591a4cac80ff2629d669f97de6c914925ec98f4e46e8f25e9665a",
-    "registration_unit_sha256": "896e12917ea84de931453c186310f87348ab84ba0be317688b5f631b912050fe",
-    "webhook_unit_sha256": "451aa5fba5c96b382ca4daad1a8e26c5c281c472ed8e3fe93060ab8468545e5b",
+    "registration_unit_sha256": "49f929252e17097f5b06bb7e37833b6a9b177fe1730f7636c3b5008374b3ddb3",
+    "webhook_unit_sha256": "38a50beb598f9642d138fa73fb8d82d4f07ff1eb2c923b51b70f491b009ec973",
     "worker_timer_sha256": "ed52c54eed8fa0cf0c1a2b8a86aaec8da5494d4896512af72b30bf88c57c277b",
-    "worker_unit_sha256": "ead87ff4df98ae716cee898d65d4ab5b0c8a211d58d1a005236cedbf4ed06d3a"
+    "worker_unit_sha256": "9c74deba39c2d82b11f579161292f16b353c5254eb3c2e2563808fd99b880a40"
   },
   "expected_platforms": [
     "linux/amd64",
@@ -76,6 +76,6 @@
     "tmpfs": "/tmp:rw,noexec,nosuid,nodev,size=33554432",
     "user": "10001:10001"
   },
-  "runtime_tree_sha256": "63df8c9e7a1ddbba04512922338a18751a146e19987d07b2ecf5eb915f8dc61f",
+  "runtime_tree_sha256": "13df623ac0d49f45fe8621a8f3fb0cbc3b578cb5099e5536dc98a39b3f6a6458",
   "schema_version": 1
 }

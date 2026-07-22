@@ -36,11 +36,11 @@ path outside the repository:
 
 ```bash
 make whatsapp-component-candidate \
-  WHATSAPP_COMPONENT_BUNDLE=/tmp/a1-whatsapp-bridge-0.2.0-candidate.zip
+  WHATSAPP_COMPONENT_BUNDLE=/tmp/a1-whatsapp-bridge-0.3.0-candidate.zip
 make whatsapp-component-validate \
-  WHATSAPP_COMPONENT_BUNDLE=/tmp/a1-whatsapp-bridge-0.2.0-candidate.zip
+  WHATSAPP_COMPONENT_BUNDLE=/tmp/a1-whatsapp-bridge-0.3.0-candidate.zip
 make whatsapp-component-restore \
-  WHATSAPP_COMPONENT_BUNDLE=/tmp/a1-whatsapp-bridge-0.2.0-candidate.zip \
+  WHATSAPP_COMPONENT_BUNDLE=/tmp/a1-whatsapp-bridge-0.3.0-candidate.zip \
   WHATSAPP_COMPONENT_RESTORE=/tmp/a1-whatsapp-bridge-restored
 ```
 
@@ -69,7 +69,7 @@ A production install accepts only an exact signed component release:
 ```bash
 make whatsapp-component-install \
   WHATSAPP_COMPONENT_INSTALL_ROOT=/opt/a1-suite/components/a1_whatsapp_bridge \
-  WHATSAPP_COMPONENT_BUNDLE=/owner-only/inbox/a1-whatsapp-bridge-0.2.0.zip
+  WHATSAPP_COMPONENT_BUNDLE=/owner-only/inbox/a1-whatsapp-bridge-0.3.0.zip
 ```
 
 The installer validates the pinned public-key hash, release signature, payload
@@ -121,7 +121,20 @@ Create a private customer packet containing:
   deletion owner, and incident contact;
 - native-Linux service, TLS, reverse-proxy UID, Unix-socket permissions, backup,
   restore, and outbound-egress evidence;
-- exact A1 release tuple and owner activation decision.
+- exact signed A1 release tuple, exact signed WhatsApp component archive, and
+  owner activation decision.
+
+Each activation packet is an owner-only mode-`0700` directory containing only
+the exact canonical mode-`0600` JSON receipts for its scope. Every receipt binds
+the customer profile, WABA, phone ID, registry and contract hashes, signed A1
+release tuple, retention, peer UID, gateway socket when applicable, a distinct
+source-artifact hash, and a validity window no longer than 31 days. Production
+uses eleven receipts; registration uses four. An extra file, reused source
+hash, stale receipt, or mismatched deployment fact rejects the whole packet.
+
+The owner's signature may satisfy `registration_window_authorization` or
+`owner_activation`. It does not satisfy Meta registration, TLS, secret store,
+Linux runtime, egress, privacy, sender, sidecar, component, or backup evidence.
 
 The access token, app secret, and verification token are secrets. Record only
 their custody and non-secret hashes in evidence. Never paste their values into
@@ -137,10 +150,12 @@ Odoo, Git, shell history, an issue, a message, or an activation receipt.
    `/etc/a1-suite/whatsapp/identity-registry.json`; set owner/root ownership and
    mode `0600` or root-owned group-readable `0640`.
 3. Put the random verification token in a separate mode-`0600`/`0640` file.
-4. Bind the exact registry hash, contract hash, component version, customer,
-   WABA, phone ID, and Nginx worker UID into an Ed25519 registration receipt.
-   Its only evidence field is `owner_registration_authorization_sha256`.
-5. Run `a1-whatsapp-bridge check --scope registration ...`.
+4. Prepare the four registration evidence receipts: registration-window owner
+   authorization, TLS reverse proxy, numeric reverse-proxy peer, and private
+   verification-token store.
+5. Issue the schema-v2 registration receipt. It binds the exact signed A1
+   release and expires within 31 days. Run `scripts/whatsapp_activation.py
+   validate --scope registration ...`.
 6. Start `a1-suite-whatsapp-registration.service` manually and load the
    reviewed TLS Nginx virtual host.
 7. Enter the HTTPS callback ending in `/whatsapp/webhook` and the verification
@@ -149,15 +164,19 @@ Odoo, Git, shell history, an issue, a message, or an activation receipt.
 
 ### 2. Production message receipt
 
-1. Complete all six production evidence items listed in
+1. Complete all eleven production evidence items listed in
    `data/governance/whatsapp_cloud_api_contract_v1.json`.
 2. Store the Meta app secret and access token in separate private files. Use a
    dedicated least-privilege system-user access token and the minimum WhatsApp
    permissions required by the reviewed Meta application.
-3. Issue a new production receipt with status `APPROVED_PRODUCTION`. A
-   registration receipt cannot start the webhook receiver or worker.
-4. Run `make whatsapp-linux-validate`, then run `a1-whatsapp-bridge check
-   --scope production ...` and the customer-site native-Linux acceptance suite.
+3. Retain the exact signed component archive used for installation in the
+   protected component-release store. Issue a new production receipt with
+   status `APPROVED_WHATSAPP_PRODUCTION`; issuance semantically validates both
+   the signed A1 tuple and signed component archive. A registration receipt
+   cannot start the webhook receiver or worker.
+4. Run `make whatsapp-linux-validate`, then run
+   `scripts/whatsapp_activation.py validate --scope production ...` and the
+   customer-site native-Linux acceptance suite.
 5. Restrict outbound HTTPS at the host firewall or approved egress proxy to the
    reviewed Meta Graph API route. The webhook service itself remains
    `IPAddressDeny=any` and AF_UNIX-only.
@@ -165,7 +184,10 @@ Odoo, Git, shell history, an issue, a message, or an activation receipt.
    group (or an equivalent explicit ACL), restart Nginx, and verify that only
    that worker UID can connect to `/run/a1-suite-whatsapp/webhook.sock`. Bind
    the same numeric UID in the signed activation receipt.
-7. Start `a1-suite-whatsapp-webhook.service`, send one allowlisted test message,
+7. The systemd `ExecStartPre` must report the value-free production preflight;
+   it rejects direct enablement booleans and revalidates the signed A1 release,
+   signed component archive, evidence directory, secrets, and runtime facts
+   without contacting Meta. Start `a1-suite-whatsapp-webhook.service`, send one allowlisted test message,
    then invoke `a1-suite-whatsapp-worker.service` once manually.
 8. Verify the immutable receipt, model-off A1 Agent result, outbound message,
    delivery status, retention purge, restart recovery, and backup/restore.

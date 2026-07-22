@@ -457,6 +457,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_voice_receptionist_linux.py \
     tests/test_component_install.py \
     tests/test_component_release.py \
+    tests/test_whatsapp_activation.py \
     tests/test_whatsapp_bridge.py \
     tests/test_whatsapp_bridge_validator.py \
     tests/test_whatsapp_linux_certification.py \
@@ -590,6 +591,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_voice_receptionist_linux.py \
     tests/test_component_install.py \
     tests/test_component_release.py \
+    tests/test_whatsapp_activation.py \
     tests/test_whatsapp_bridge.py \
     tests/test_whatsapp_bridge_validator.py \
     tests/test_whatsapp_linux_certification.py \

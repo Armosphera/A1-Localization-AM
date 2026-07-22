@@ -1,11 +1,11 @@
 component: a1_whatsapp_bridge
-component_version: 0.2.0
+component_version: 0.3.0
 product: A1 Suite, built on Odoo Community 19
 status: development_candidate_provider_disabled
 
 contract:
   path: data/governance/whatsapp_cloud_api_contract_v1.json
-  sha256: 0ac301ed0cac496d971ec64e815e662c39cbeac2747f00d69b13c623cf216446
+  sha256: 46732f55c9742a35f907ac6748ca8b1dbbdab6c2cd4e9b47e4213521f61f4454
   graph_api_version: v25.0
   provider: Meta WhatsApp Cloud API
 
@@ -30,6 +30,11 @@ implemented_controls:
   - pinned_graph_api_v25_text_sender
   - linux_reverse_proxy_peer_uid_enforcement
   - ed25519_customer_activation_receipt
+  - exact_signed_a1_release_binding_all_scopes
+  - exact_signed_component_bundle_binding_for_production
+  - canonical_owner_only_gate_receipts
+  - retention_gateway_and_runtime_fact_binding
+  - systemd_fail_closed_release_preflight
 
 runtime:
   public_tcp_listener: false
@@ -44,9 +49,9 @@ runtime:
 linux_certification:
   status: pass_model_off_native_linux_matrix
   lock: packaging/whatsapp_linux_cert/lock.json
-  lock_sha256: 68c40eaf2a48a253975604066bbd722984adac184237decb841f42db0a552328
-  runtime_tree_sha256: 63df8c9e7a1ddbba04512922338a18751a146e19987d07b2ecf5eb915f8dc61f
-  matrix_receipt_sha256: cb5cde98b09558dd01826b70487b0c5d54cc0ad7f35c07e97575fef81ef85cee
+  lock_sha256: 90afdbfc8b33b19978e5673ce59e67a8b8836ce3e966a9eb4c8c64ec35c8aceb
+  runtime_tree_sha256: 13df623ac0d49f45fe8621a8f3fb0cbc3b578cb5099e5536dc98a39b3f6a6458
+  matrix_receipt_sha256: b09315a239a5fbffff1f5556c072dd2c2eb5dfbb90dc8b46ec0d6b86183ad97d
   platforms: [linux/amd64, linux/arm64]
   generic_value_free_evidence_present: true
   build_network_used_for_pinned_inputs: true
@@ -63,7 +68,7 @@ component_bundle:
   schema_version: 1
   status: deterministic_unsigned_candidate
   policy: data/governance/whatsapp_component_bundle_policy_v1.json
-  policy_sha256: e53622644592fd05f2dee38d85efbe56893ac9125f3586d324dc9cc6584d62fb
+  policy_sha256: cccdcf48276fba84abac288d3cfaf2fed6eb3bef40cb6abd220c484e7e4811ef
   independently_updatable: true
   exact_source_and_restore_supported: true
   atomic_install_and_rollback_supported: true
@@ -77,6 +82,7 @@ component_bundle:
     - customer_bound_ed25519_production_activation
     - customer_site_linux_tls_unix_peer_and_bounded_egress
     - exact_customer_waba_and_phone_registration
+    - exact_signed_a1_and_component_release_binding
     - mode_0600_customer_credentials
     - reviewed_sender_identity_and_privacy_retention
 
@@ -85,18 +91,24 @@ activation_gates:
   generic_native_linux_matrix: satisfied
   registration_scope:
     - exact_customer_waba_and_phone_id
-    - owner_registration_authorization
+    - registration_window_authorization
     - trusted_reverse_proxy_uid
     - mode_0600_verify_token
+    - exact_signed_a1_release
+    - tls_reverse_proxy
   production_scope:
     - whatsapp_business_registration
     - reviewed_sender_allowlist
     - approved_privacy_and_retention_policy
     - customer_site_native_linux_runtime_certification
-    - exact_release_tuple
+    - exact_signed_a1_release_tuple
+    - exact_signed_whatsapp_component_bundle
+    - exact_copilot_gateway_socket
     - owner_activation
     - mode_0600_app_secret_and_access_token
     - tls_reverse_proxy_and_bounded_egress
+    - sidecar_certification
+    - backup_restore
 
 release_boundary:
   included_in_default_odoo_graph: false
