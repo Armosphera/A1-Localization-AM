@@ -21,6 +21,7 @@
 - `docs/oca_parity_matrix.md`: detailed OCA and custom-module decisions.
 - `docs/odoo_apps_marketplace_admission.md`: popular free-app discovery and fail-closed admission decisions.
 - `i18n/coverage.json`: exact installed-graph translation evidence.
+- `data/evidence/product_languages/product_language_baseline_v1.json`: exact Armenian/English/Russian baseline evidence.
 
 ## Verification order
 
@@ -29,6 +30,7 @@ python3 scripts/generate_current_completion_audit.py --check
 python3 scripts/validate_product_identity.py --root .
 python3 scripts/validate_marketplace_admission.py
 python3 scripts/exact_translation_graph.py validate --root . --allow-incomplete
+python3 scripts/product_language_baseline.py validate
 python3 scripts/apply_translation_h2_receipt.py check
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q tests/test_arlis_coa_full_candidate.py tests/test_arlis_coa_h3_packet.py tests/test_arlis_coa_h3_review_workbook.py tests/test_coa_upgrade_migration.py tests/test_promote_arlis_coa.py
 python3 scripts/validate_copilot_linux.py

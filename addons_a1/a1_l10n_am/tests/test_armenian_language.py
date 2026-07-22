@@ -32,3 +32,9 @@ class TestA1ArmenianLanguage(TransactionCase):
         language_model = self.env.ref("base.model_res_lang").with_context(lang="hy_AM")
 
         self.assertEqual(language_model.name, "Լեզուներ")
+
+    def test_english_and_russian_runtime_catalogs_are_selectable(self):
+        language_model = self.env.ref("base.model_res_lang")
+
+        self.assertEqual(language_model.with_context(lang="en_US").name, "Languages")
+        self.assertEqual(language_model.with_context(lang="ru_RU").name, "Языки")

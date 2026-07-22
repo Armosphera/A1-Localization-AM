@@ -1,0 +1,452 @@
+# Russian translation catalog for the exact A1 Suite installed graph.
+# Module: a1_legacy_bridge
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"PO-Revision-Date: 2026-07-22 00:00+0000\n"
+"Last-Translator: A1 Suite local translation pipeline\n"
+"Language-Team: A1 Suite Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-A1-Module: a1_legacy_bridge\n"
+"X-A1-Source-POT-SHA256: a599a1935e488ff54e3c2a867b453b2f4556318690fdffb011917da09d93f0b3\n"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model,name:a1_legacy_bridge.model_a1_legacy_staging_batch
+msgid "A1 Legacy ERP Staging Batch"
+msgstr "Пакет промежуточного хранения A1 Legacy ERP"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model,name:a1_legacy_bridge.model_a1_legacy_staging_record
+msgid "A1 Legacy ERP Staging Record"
+msgstr "Запись промежуточного хранения A1 Legacy ERP"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_needaction
+msgid "Action Needed"
+msgstr "Требуется действие"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_batch__status__applied model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_record__status__applied
+msgid "Applied"
+msgstr "Применено"
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid "Applied staging records are immutable except controlled status and notes changes."
+msgstr "Примененные записи промежуточного хранения неизменяемы, за исключением изменений статуса и примечаний."
+
+#. module: a1_legacy_bridge
+#. A1 provenance: exact-russian-reference:e29cab8cf24a2a77d6541f0da1beaa769b75d4198ba022906a4c9dccfae4903b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_attachment_count
+msgid "Attachment Count"
+msgstr "Количество вложений"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: exact-russian-reference:09a056ba8eda396c824744002f8d0ef04a16f6d4a339fbf7a1f8eb21f3cd35a7
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__batch_id
+msgid "Batch"
+msgstr "Порция"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__create_uid model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__create_uid
+msgid "Created by"
+msgstr "Создано"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__create_date model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__create_date
+msgid "Created on"
+msgstr "Дата создания"
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid "Created through the A1 Legacy ERP MCP JSON-2 staging method."
+msgstr "Создано через метод JSON-2 промежуточного хранения A1 Legacy ERP MCP."
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__display_name model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_batch__status__draft
+msgid "Draft"
+msgstr "Черновик"
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid "Each staged record must be a JSON object."
+msgstr "Каждая размещенная запись должна быть объектом JSON."
+
+#. module: a1_legacy_bridge
+#. A1 provenance: exact-russian-reference:e29cab8cf24a2a77d6541f0da1beaa769b75d4198ba022906a4c9dccfae4903b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_follower_ids
+msgid "Followers"
+msgstr "Подписчики"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Подписчики (партнеры)"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__has_message
+msgid "Has Message"
+msgstr "Есть сообщение"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__id model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__id
+msgid "ID"
+msgstr "ID"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_legacy_bridge.field_a1_legacy_staging_batch__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Если отмечено, новые сообщения требуют вашего внимания."
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_legacy_bridge.field_a1_legacy_staging_batch__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Если отмечено, некоторые сообщения имеют ошибку доставки."
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_is_follower
+msgid "Is Follower"
+msgstr "Подписчик"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__write_uid model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__write_uid
+msgid "Last Updated by"
+msgstr "Обновлено кем"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__write_date model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__write_date
+msgid "Last Updated on"
+msgstr "Обновлено когда"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.ui.menu,name:a1_legacy_bridge.a1_legacy_bridge_root_menu
+msgid "Legacy ERP Bridge"
+msgstr "Мост интеграции с устаревшей ERP"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_legacy_bridge.a1_legacy_staging_batch_form
+msgid "Legacy ERP Staging Batch"
+msgstr "Пакет промежуточного хранилища устаревшей ERP"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.actions.act_window,name:a1_legacy_bridge.a1_legacy_staging_batch_action model_terms:ir.ui.view,arch_db:a1_legacy_bridge.a1_legacy_staging_batch_tree
+msgid "Legacy ERP Staging Batches"
+msgstr "Пакеты промежуточного хранилища устаревшей ERP"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.actions.act_window,name:a1_legacy_bridge.a1_legacy_staging_record_action model_terms:ir.ui.view,arch_db:a1_legacy_bridge.a1_legacy_staging_record_tree
+msgid "Legacy ERP Staging Records"
+msgstr "Записи промежуточного хранилища устаревшей ERP"
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid "Legacy ERP staging batch"
+msgstr "Пакет промежуточного хранилища устаревшей ERP"
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid "Legacy ERP staging: %(entity)s"
+msgstr "Промежуточное хранилище устаревшей ERP: %(entity)s"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: exact-russian-reference:e29cab8cf24a2a77d6541f0da1beaa769b75d4198ba022906a4c9dccfae4903b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_has_error
+msgid "Message Delivery error"
+msgstr "Ошибка доставки сообщения"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: exact-russian-reference:96e1fb07c91b735dab21b057c7452882ef7ec883b21e611647d59e7e026e46c7
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_ids
+msgid "Messages"
+msgstr "Сообщения"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__name
+msgid "Name"
+msgstr "Наименование"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__notes model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__notes
+msgid "Notes"
+msgstr "Примечания"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Количество действий"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_has_error_counter
+msgid "Number of errors"
+msgstr "Количество ошибок"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_legacy_bridge.field_a1_legacy_staging_batch__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Количество сообщений, требующих действия"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_legacy_bridge.field_a1_legacy_staging_batch__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Количество сообщений с ошибкой доставки"
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid "Pass approved=true after local operator approval. No business records were changed."
+msgstr "Установить approved=true после локального одобрения оператора. Бизнес-записи не изменялись."
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__payload_hash
+msgid "Payload Hash"
+msgstr "Хэш полезной нагрузки"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__payload_json
+msgid "Payload Json"
+msgstr "JSON полезной нагрузки"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: exact-russian-reference:d859a13c90a34305c16be736980aa6ab44bc69fe029e8595d92d3fcf7dc7dcce
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_legacy_bridge.a1_legacy_staging_batch_form
+msgid "Preview"
+msgstr "Предпросмотр"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_batch__status__previewed model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_record__status__previewed
+msgid "Previewed"
+msgstr "Просмотрено"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: exact-russian-reference:8be114eb933db419a8ae9e4d0c0aac0f42d1cc69cd631f0dd432c4f009b7425f
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__record_ids
+msgid "Record"
+msgstr "Запись"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__record_count
+msgid "Record Count"
+msgstr "Количество записей"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: exact-russian-reference:b68ad77c7b7e5e2e3fbffe03f3c57516761186368bbd2d667f688b9dfc902cda
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_legacy_bridge.a1_legacy_staging_batch_form
+msgid "Records"
+msgstr "Записи"
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid "Records must be a list."
+msgstr "Записи должны быть списком."
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid "Refusing to stage more than 1,000 records in one batch."
+msgstr "Отказано в пакетировании более 1000 записей."
+
+#. module: a1_legacy_bridge
+#. A1 provenance: exact-russian-reference:6d360f724e94ae045ebb6ef348d567b3a3f9bb9eae0265124defcdeadade9a0b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_legacy_bridge.a1_legacy_staging_batch_form
+msgid "Reject"
+msgstr "Отклонить"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_batch__status__rejected model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_record__status__rejected
+msgid "Rejected"
+msgstr "Отклонено"
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid "Rejected through JSON-2. %(reason)s"
+msgstr "Отклонено через JSON-2. %(reason)s"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__source_fragment
+msgid "Source Fragment"
+msgstr "Источник фрагмента"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__source_model
+msgid "Source Model"
+msgstr "Исходная модель"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__source_record_key
+msgid "Source Record Key"
+msgstr "Ключ исходной записи"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__source_system model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__source_system
+msgid "Source System"
+msgstr "Источник системы"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_batch__status__staged model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_record__status__staged
+msgid "Staged"
+msgstr "Подготовлено"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.ui.menu,name:a1_legacy_bridge.a1_legacy_staging_batch_menu
+msgid "Staging Batches"
+msgstr "Пакеты подготовки"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.ui.menu,name:a1_legacy_bridge.a1_legacy_staging_record_menu
+msgid "Staging Records"
+msgstr "Записи подготовки"
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid "Staging batch not found."
+msgstr "Пакет подготовки не найден."
+
+#. module: a1_legacy_bridge
+#. A1 provenance: exact-russian-reference:38b78cee1482093569030cc258eba873303693936822c3faa0282131ce4cf0ac
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__status model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__status
+msgid "Status"
+msgstr "Статус"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__target_key
+msgid "Target Key"
+msgstr "Целевой ключ"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: exact-russian-reference:b4a86d0f7444a8dde8cbe3c70b880144b746dc1e7e224c68937909fc29803935
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__target_model
+msgid "Target Model"
+msgstr "Целевая модель"
+
+#. module: a1_legacy_bridge
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.constraint,message:a1_legacy_bridge.constraint_a1_legacy_staging_record_source_key_model_unique
+msgid "This exact legacy payload is already staged."
+msgstr "Эта точная_legacy_пакет уже подготовлен."

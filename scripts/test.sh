@@ -36,6 +36,8 @@ python3 -m py_compile \
   scripts/apply_translation_placeholder_repairs.py \
   scripts/a1_release_tuple.py \
   scripts/translate_graph_ollama.py \
+  scripts/product_language_baseline.py \
+  scripts/translate_a1_russian.py \
   scripts/mirror_translation_overlays.py \
   scripts/install_translation_overlays.py \
   scripts/verify_odoo_code_translations.py \
@@ -383,6 +385,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_validate_translations.py \
     tests/test_exact_translation_graph.py \
     tests/test_translate_graph_ollama.py \
+    tests/test_translate_a1_russian.py \
     tests/test_translation_layer.py \
     tests/test_install_translation_overlays.py \
     tests/test_translation_roundtrip.py \
@@ -517,6 +520,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_validate_translations.py \
     tests/test_exact_translation_graph.py \
     tests/test_translate_graph_ollama.py \
+    tests/test_translate_a1_russian.py \
     tests/test_translation_layer.py \
     tests/test_install_translation_overlays.py \
     tests/test_translation_roundtrip.py \

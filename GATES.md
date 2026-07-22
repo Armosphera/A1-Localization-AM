@@ -8,6 +8,7 @@
 | Current product identity | **CONTROLLED** | Run `python3 scripts/validate_product_identity.py --root .` on every promotion candidate. |
 | Exact Armenian structural graph | **PASS** | 32,105/32,105; graph `71afcc90e7c4d2af3085990195986ad2d579d6ee1a6928e13d6c0db89fcdd30a`. |
 | Armenian linguistic H2 | **PASS** | Exact owner-authorized review is applied: 11,691 decisions cover 15,523 occurrences; pending is zero. |
+| Armenian / English / Russian baseline | **PASS** | Required order is Armenian, English, Russian; A1-owned Russian coverage is 100%, exact-graph Russian coverage is 90.2%, and upstream fallbacks remain explicit. |
 | Current signed release tuple | **ASSESSED AT READ TIME** | assessed at read time — run `python3 scripts/a1_release_tuple.py validate`. |
 | Current clean install, clone-upgrade, bundle, and restore | **ASSESSED AT READ TIME** | assessed at read time — run `python3 scripts/a1_promotion_attestation.py validate`. Production approval remains independent. |
 | Accounting and valuation lockdown | **REQUIRED INVARIANT** | Zero unauthorized native accounting, payment, reconciliation, analytic, and valuation writes. |

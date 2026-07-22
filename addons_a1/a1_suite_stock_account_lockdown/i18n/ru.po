@@ -1,60 +1,124 @@
-# Translation of A1 Suite, built on Odoo Community 19.
-# This file contains the translation of the following modules:
-# 	* a1_suite_stock_account_lockdown
-#
+# Russian translation catalog for the exact A1 Suite installed graph.
+# Module: a1_suite_stock_account_lockdown
 msgid ""
 msgstr ""
-"Project-Id-Version: A1 Suite, built on Odoo Community 19\n"
-"Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-07-16 00:00+0000\n"
-"Language-Team: Russian\n"
+"Project-Id-Version: Odoo Server 19.0\n"
+"PO-Revision-Date: 2026-07-22 00:00+0000\n"
+"Last-Translator: A1 Suite local translation pipeline\n"
+"Language-Team: A1 Suite Russian\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-A1-Module: a1_suite_stock_account_lockdown\n"
+"X-A1-Source-POT-SHA256: ea63e0f6457bdeb596034cbea0a45fec9bba57b5f64e0446638b2bab74b705f9\n"
 
 #. module: a1_suite_stock_account_lockdown
+#. A1 provenance: existing-russian-catalog
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model,name:a1_suite_stock_account_lockdown.model_a1_stock_lockdown_receipt
 msgid "A1 Stock Lockdown Installation Receipt"
 msgstr "Квитанция установки блокировки складского учета A1"
 
 #. module: a1_suite_stock_account_lockdown
-msgid "A1 Suite Stock Accounting Lockdown"
-msgstr "Блокировка складского учета A1 Suite"
-
-#. module: a1_suite_stock_account_lockdown
+#. odoo-python
+#. A1 provenance: existing-russian-catalog
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_stock_account_lockdown/hooks.py:0
 msgid "A1 Suite cannot enable the warehouse bridge because native-valued stock moves already exist."
 msgstr "A1 Suite не может включить складской мост: уже существуют движения запасов, оцененные средствами Odoo."
 
 #. module: a1_suite_stock_account_lockdown
+#. odoo-python
+#. A1 provenance: existing-russian-catalog
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_stock_account_lockdown/hooks.py:0
 msgid "A1 Suite cannot enable the warehouse bridge because pre-existing native stock valuation evidence was found. Review and remove the bridge outside the production database."
 msgstr "A1 Suite не может включить складской мост: обнаружены ранее созданные данные складской оценки Odoo. Проверьте и удалите мост вне рабочей базы данных."
 
 #. module: a1_suite_stock_account_lockdown
+#. A1 provenance: existing-russian-catalog
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__bootstrap_rows_sha256
 msgid "Bootstrap Rows SHA-256"
 msgstr "SHA-256 начальных строк"
 
 #. module: a1_suite_stock_account_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__create_uid
+msgid "Created by"
+msgstr "Создано"
+
+#. module: a1_suite_stock_account_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__create_date
+msgid "Created on"
+msgstr "Дата создания"
+
+#. module: a1_suite_stock_account_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: a1_suite_stock_account_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__id
+msgid "ID"
+msgstr "ID"
+
+#. module: a1_suite_stock_account_lockdown
+#. A1 provenance: existing-russian-catalog
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__installed_at
 msgid "Installed At"
 msgstr "Дата установки"
 
 #. module: a1_suite_stock_account_lockdown
-msgid "Keeps order and warehouse flows while disabling native valuation"
-msgstr "Сохраняет потоки заказов и склада, отключая внутреннюю оценку Odoo"
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__write_uid
+msgid "Last Updated by"
+msgstr "Обновлено кем"
 
 #. module: a1_suite_stock_account_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__write_date
+msgid "Last Updated on"
+msgstr "Обновлено когда"
+
+#. module: a1_suite_stock_account_lockdown
+#. A1 provenance: existing-russian-catalog
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__source_module_version
 msgid "Odoo Stock Accounting Version"
 msgstr "Версия складского учета Odoo"
 
 #. module: a1_suite_stock_account_lockdown
+#. A1 provenance: existing-russian-catalog
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__bootstrap_row_count
 msgid "Removed Bootstrap Rows"
 msgstr "Удаленные начальные строки"
 
 #. module: a1_suite_stock_account_lockdown
+#. odoo-python
+#. A1 provenance: existing-russian-catalog
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_stock_account_lockdown/models/receipt.py:0
 msgid "Stock lockdown receipts are immutable."
 msgstr "Квитанции блокировки складского учета неизменяемы."
 
 #. module: a1_suite_stock_account_lockdown
+#. odoo-python
+#. A1 provenance: existing-russian-catalog
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_stock_account_lockdown/models/receipt.py:0
 msgid "Stock lockdown receipts are system-generated."
 msgstr "Квитанции блокировки складского учета создаются системой."

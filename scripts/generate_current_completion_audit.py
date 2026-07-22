@@ -110,6 +110,27 @@ def load_state(root: Path) -> dict[str, Any]:
     identity = _read_json(root, "data/governance/product_identity.json")
     matrix = _read_json(root, "data/governance/odoo_install_matrix_v0.8.json")
     coverage = _read_json(root, "i18n/coverage.json")
+    product_languages = _read_json(
+        root,
+        "data/evidence/product_languages/product_language_baseline_v1.json",
+    )
+    _require(
+        product_languages.get("status") == "PASS_PRODUCT_LANGUAGE_BASELINE"
+        and product_languages.get("holds") == []
+        and product_languages.get("exact_graph", {}).get("graph_sha256")
+        == coverage.get("graph_sha256")
+        and product_languages.get("exact_graph", {}).get("terms")
+        == coverage.get("totals", {}).get("terms")
+        and product_languages.get("languages", {})
+        .get("russian", {})
+        .get("origins", {})
+        .get("a1", {})
+        .get("coverage_percent")
+        == 100.0
+        and [item.get("code") for item in product_languages.get("required_language_order", [])]
+        == ["hy_AM", "en_US", "ru_RU"],
+        "product-language baseline evidence is absent, stale, or incomplete",
+    )
     completion_path = root / "data/review/translation_h2_completion.json"
     translation_h2_complete = completion_path.is_file() and not completion_path.is_symlink()
     translation_h2 = _read_json(
@@ -1304,6 +1325,7 @@ def load_state(root: Path) -> dict[str, Any]:
         "onprem_profile": onprem_profile,
         "pins": pins,
         "product": product,
+        "product_languages": product_languages,
         "runtime": runtime,
         "signed_tuple_path": tuple_relative,
         "signed_tuple_present": tuple_present,
@@ -1385,6 +1407,16 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
             h2_delivery,
             h2_gate,
             "`i18n/coverage.json`, `data/review/translation_h2_completion.json`, `data/review/translation_h2_carryforward_manifest.json`, `scripts/apply_translation_h2_receipt.py`",
+        ),
+        (
+            "Armenian, English, and Russian product-language baseline",
+            "PASS",
+            f"Armenian remains the exact H2-controlled default; English is the source/fallback; Russian is active "
+            f"and selectable with 100% valid A1-owned coverage and "
+            f"{state['product_languages']['languages']['russian']['coverage_percent']:.1f}% valid coverage across "
+            "the exact Odoo/OCA/A1 graph. Every upstream fallback is measured and disclosed rather than presented "
+            "as a Russian translation.",
+            "`data/governance/product_language_baseline_v1.json`, `data/evidence/product_languages/product_language_baseline_v1.json`, `scripts/product_language_baseline.py`",
         ),
         (
             "Armenian statutory COA reference and source mapping",
@@ -1609,6 +1641,13 @@ def render_completion_audit(state: dict[str, Any]) -> str:
         f"| Marketplace candidates explicitly rejected | {state['marketplace']['summary']['rejected']:,} |",
         f"| Armenian structural candidates | {totals['translated']:,} / {totals['terms']:,} ({totals['coverage_percent']:.1f}%) |",
         f"| Armenian missing candidates | {totals['missing']:,} |",
+        f"| Russian valid exact-graph translations / source terms | "
+        f"{state['product_languages']['languages']['russian']['valid']:,} / "
+        f"{state['product_languages']['languages']['russian']['terms']:,} "
+        f"({state['product_languages']['languages']['russian']['coverage_percent']:.1f}%) |",
+        f"| Russian A1-owned valid coverage | "
+        f"{state['product_languages']['languages']['russian']['origins']['a1']['valid']:,} / "
+        f"{state['product_languages']['languages']['russian']['origins']['a1']['terms']:,} (100.0%) |",
         *h2_rows,
         f"| Current signed release tuple | {RELEASE_TUPLE_READ_TIME} |",
         f"| Detached promotion attestation | {PROMOTION_ATTESTATION_READ_TIME} |",
@@ -1710,6 +1749,10 @@ def render_gates(state: dict[str, Any]) -> str:
             "| Current product identity | **CONTROLLED** | Run `python3 scripts/validate_product_identity.py --root .` on every promotion candidate. |",
             f"| Exact Armenian structural graph | **PASS** | {state['coverage']['totals']['translated']:,}/{state['coverage']['totals']['terms']:,}; graph `{state['coverage']['graph_sha256']}`. |",
             h2_gate,
+            f"| Armenian / English / Russian baseline | **PASS** | Required order is Armenian, English, Russian; "
+            f"A1-owned Russian coverage is 100%, exact-graph Russian coverage is "
+            f"{state['product_languages']['languages']['russian']['coverage_percent']:.1f}%, and upstream fallbacks "
+            "remain explicit. |",
             f"| Current signed release tuple | **ASSESSED AT READ TIME** | {RELEASE_TUPLE_READ_TIME}. |",
             promotion_gate,
             "| Accounting and valuation lockdown | **REQUIRED INVARIANT** | Zero unauthorized native accounting, payment, reconciliation, analytic, and valuation writes. |",
@@ -1804,6 +1847,7 @@ def render_handoff(state: dict[str, Any]) -> str:
             "- `docs/oca_parity_matrix.md`: detailed OCA and custom-module decisions.",
             "- `docs/odoo_apps_marketplace_admission.md`: popular free-app discovery and fail-closed admission decisions.",
             "- `i18n/coverage.json`: exact installed-graph translation evidence.",
+            "- `data/evidence/product_languages/product_language_baseline_v1.json`: exact Armenian/English/Russian baseline evidence.",
             "",
             "## Verification order",
             "",
@@ -1812,6 +1856,7 @@ def render_handoff(state: dict[str, Any]) -> str:
             "python3 scripts/validate_product_identity.py --root .",
             "python3 scripts/validate_marketplace_admission.py",
             "python3 scripts/exact_translation_graph.py validate --root . --allow-incomplete",
+            "python3 scripts/product_language_baseline.py validate",
             h2_verification,
             "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q tests/test_arlis_coa_full_candidate.py tests/test_arlis_coa_h3_packet.py tests/test_arlis_coa_h3_review_workbook.py tests/test_coa_upgrade_migration.py tests/test_promote_arlis_coa.py",
             "python3 scripts/validate_copilot_linux.py",

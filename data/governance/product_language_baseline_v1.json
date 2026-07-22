@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "product": "A1 Suite, built on Odoo Community 19",
+  "required_language_order": [
+    {
+      "code": "hy_AM",
+      "label": "Armenian / Հայերեն",
+      "role": "default_release_language"
+    },
+    {
+      "code": "en_US",
+      "label": "English (US)",
+      "role": "source_and_fallback_language"
+    },
+    {
+      "code": "ru_RU",
+      "label": "Russian / Русский",
+      "role": "supported_baseline_language"
+    }
+  ],
+  "runtime_contract": {
+    "activation_implementation": "addons_a1/a1_l10n_am/models/res_lang.py",
+    "post_install_test": "addons_a1/a1_l10n_am/tests/test_armenian_language.py",
+    "required_active_codes": [
+      "hy_AM",
+      "en_US",
+      "ru_RU"
+    ],
+    "required_first_three_codes": [
+      "hy_AM",
+      "en_US",
+      "ru_RU"
+    ]
+  },
+  "catalog_contract": {
+    "exact_graph_inventory": "i18n/exact_pot/inventory.json",
+    "armenian_coverage": "i18n/coverage.json",
+    "armenian_h2_completion": "data/review/translation_h2_completion.json",
+    "odoo_source_lock": "vendor/source/odoo-community-19-source.lock.json",
+    "russian_catalog_name": "ru.po",
+    "a1_owned_valid_coverage_percent": 100.0,
+    "minimum_total_valid_coverage_percent": 90.0,
+    "fallback_policy": {
+      "a1": "forbidden",
+      "oca": "English fallback is allowed only when disclosed by the exact-graph evidence.",
+      "odoo": "English fallback is allowed only when disclosed by the exact-graph evidence."
+    },
+    "malformed_catalogs_allowed": 0,
+    "fuzzy_entries_count_as_translated": false
+  },
+  "approval_contract": {
+    "required": true,
+    "provenance": "Processed by AI under the owner's explicit 2026-07-22 blanket translation authorization.",
+    "waives_engineering_gates": false
+  },
+  "claims": {
+    "armenian": "Full exact-graph release localization remains governed by the separate H2 and runtime evidence.",
+    "english": "English is the exact exported source and deterministic fallback language.",
+    "russian": "Every A1-owned exact source identity must have a structurally valid Russian translation. Upstream Odoo/OCA gaps remain measured English fallbacks and are not represented as full Russian localization."
+  }
+}

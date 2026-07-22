@@ -1,0 +1,1330 @@
+# Russian translation catalog for the exact A1 Suite installed graph.
+# Module: a1_suite_budgeting
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"PO-Revision-Date: 2026-07-22 00:00+0000\n"
+"Last-Translator: A1 Suite local translation pipeline\n"
+"Language-Team: A1 Suite Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-A1-Module: a1_suite_budgeting\n"
+"X-A1-Source-POT-SHA256: 2d6ed3640919a52b7234e941426bd02e2a8fa131e2fa53c7847f8ce1fb2494bb\n"
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "%(name)s revision %(version)s"
+msgstr "Ревизия %(name)s версии %(version)s"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__rolling_window__12m
+msgid "12 months"
+msgstr "12 месяцев"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__rolling_window__13w
+msgid "13 weeks"
+msgstr "13 недель"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__rolling_window__18m
+msgid "18 months"
+msgstr "18 месяцев"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__rolling_window__24m
+msgid "24 months"
+msgstr "24 месяца"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__rolling_window__26w
+msgid "26 weeks"
+msgstr "26 недель"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__rolling_window__52w
+msgid "52 weeks"
+msgstr "52 недели"
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "A revision must start from an approved budget."
+msgstr "Ревизия должна начинаться с утвержденного бюджета."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model,name:a1_suite_budgeting.model_a1_budget_line
+msgid "A1 Budget Line"
+msgstr "Строка бюджета A1"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model,name:a1_suite_budgeting.model_a1_budget_audit_event
+msgid "A1 Budget Workflow Audit Event"
+msgstr "Событие аудита рабочего процесса бюджета A1"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model,name:a1_suite_budgeting.model_a1_budget_book
+msgid "A1 Budget and Forecast Version"
+msgstr "Версия планирования и прогноза A1"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.module.category,name:a1_suite_budgeting.module_category_a1_planning model:ir.ui.menu,name:a1_suite_budgeting.menu_a1_planning_root
+msgid "A1 Planning"
+msgstr "Планирование A1"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:tier.definition,name:a1_suite_budgeting.tier_definition_a1_budget_owner
+msgid "A1 budget owner approval"
+msgstr "Утверждение владельца бюджета A1"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_needaction
+msgid "Action Needed"
+msgstr "Требуется действие"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_ids
+msgid "Activities"
+msgstr "Деятельность"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Декорация исключения активности"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_state
+msgid "Activity State"
+msgstr "Состояние активности"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Значок типа активности"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__actor_id
+msgid "Actor"
+msgstr "Исполнитель"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:df2eee19251765b79873967edeeab4fe1ab033cf56529a38ce6c3d33b6ac5393
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_list
+msgid "Actual"
+msgstr "Фактически"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__actual_amount
+msgid "Actual Amount"
+msgstr "Фактическая сумма"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__actual_sign
+msgid "Actual Sign"
+msgstr "Знак факта"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__actual_source_batch_count
+msgid "Actual Source Batch Count"
+msgstr "Количество пакетов источника фактов"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__actuals_cutoff
+msgid "Actuals Cutoff"
+msgstr "Дата отсечки фактов"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
+msgid "Approval"
+msgstr "Согласование"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_audit_event__event_type__approved model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__state__approved model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_search
+msgid "Approved"
+msgstr "Утверждено"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:707296d5975e0a58b4f8aafe0133624cb3850ac614c9c7b47574c0b4c4ed7221
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__approved_at
+msgid "Approved At"
+msgstr "Дата утверждения"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:707296d5975e0a58b4f8aafe0133624cb3850ac614c9c7b47574c0b4c4ed7221
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__approved_by
+msgid "Approved By"
+msgstr "Кто утвердил"
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "Approved and superseded budget versions are immutable."
+msgstr "Версии бюджета, утвержденные и замененные, являются неизменяемыми."
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "At least one budget line is required."
+msgstr "Требуется хотя бы одна строка бюджета."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:e29cab8cf24a2a77d6541f0da1beaa769b75d4198ba022906a4c9dccfae4903b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_attachment_count
+msgid "Attachment Count"
+msgstr "Количество вложений"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:5c4b0de679b353ba021baee0986bbccb35dc54593c2e5b57f243dbf03556947c
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__audit_event_ids
+msgid "Audit Event"
+msgstr "Событие аудита"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__flow_type__balance
+msgid "Balance target"
+msgstr "Целевой баланс"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__book_id model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__book_id
+msgid "Book"
+msgstr "Книга"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__scenario__budget model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_list
+msgid "Budget"
+msgstr "Бюджет"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__budget_amount
+msgid "Budget Amount"
+msgstr "Сумма бюджета"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:res.groups,name:a1_suite_budgeting.group_a1_budget_owner
+msgid "Budget Owner Approver"
+msgstr "Утверждающий владельца бюджета"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:res.groups,name:a1_suite_budgeting.group_a1_budget_planner
+msgid "Budget Planner"
+msgstr "Планировщик бюджета"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:res.groups,name:a1_suite_budgeting.group_a1_budget_reviewer
+msgid "Budget Reviewer"
+msgstr "Проверяющий бюджета"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:res.groups,name:a1_suite_budgeting.group_a1_budget_viewer
+msgid "Budget Viewer"
+msgstr "Наблюдатель бюджета"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
+msgid "Budget and Forecast"
+msgstr "Бюджет и прогноз"
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "Budget audit events are created only by the governed workflow."
+msgstr "События аудита бюджета создаются только управляемым рабочим процессом."
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "Budget audit events are immutable."
+msgstr "События аудита бюджета неизменяемы."
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "Budget line amounts use positive flow values."
+msgstr "Суммы строк бюджета используют значения положительного потока."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
+msgid "Budget lines"
+msgstr "Строки бюджета"
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "Budget lines may be added only to a draft or rejected version."
+msgstr "Строки бюджета можно добавлять только в черновик или отклоненную версию."
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "Budget planner access is required."
+msgstr "Требуется доступ планировщика бюджета."
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "Budget reviewer access is required."
+msgstr "Требуется доступ проверяющего бюджета."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.ui.menu,name:a1_suite_budgeting.menu_a1_budget
+msgid "Budgeting"
+msgstr "Бюджетирование"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:res.groups.privilege,name:a1_suite_budgeting.privilege_a1_budgeting
+msgid "Budgeting and Forecasting"
+msgstr "Бюджетирование и прогнозирование"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.module.category,description:a1_suite_budgeting.module_category_a1_planning
+msgid "Budgeting, cash-flow planning, and controlled financial analysis."
+msgstr "Бюджетирование, планирование денежного потока и контролируемый финансовый анализ."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.actions.act_window,name:a1_suite_budgeting.action_a1_budget_book
+msgid "Budgets and Forecasts"
+msgstr "Бюджеты и прогнозы"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__can_review
+msgid "Can Review"
+msgstr "Может просматривать"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__flow_type__cash_in
+msgid "Cash inflow"
+msgstr "Поступление денежных средств"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__flow_type__cash_out
+msgid "Cash outflow"
+msgstr "Выплата денежных средств"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__company_id model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__company_id model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__company_id model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_search
+msgid "Company"
+msgstr "Компания"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__content_hash
+msgid "Content Hash"
+msgstr "Хэш содержимого"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:bae15ff6cd9315107a66f492b0ed872996dd26b70b0faa3701a7d878ba8d115b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
+msgid "Create revision"
+msgstr "Создать редакцию"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__create_uid model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__create_uid model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__create_uid
+msgid "Created by"
+msgstr "Создано"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__create_date model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__create_date model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__create_date
+msgid "Created on"
+msgstr "Дата создания"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__actual_sign__credit_minus_debit
+msgid "Credit minus debit"
+msgstr "Кредит минус дебет"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:d437d93500b24cd0e8e3651ab54d4d11914738898c0c170af42d97f3cd38b80f
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__currency_id model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__currency_id
+msgid "Currency"
+msgstr "Валюта"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:4585d5edae1a638fc0f98269033f8cdc461f3476eb09594d987ccc8a7b6a4d62
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__rolling_window__custom
+msgid "Custom"
+msgstr "Пользовательский"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__actual_sign__debit_minus_credit
+msgid "Debit minus credit"
+msgstr "Дебет минус кредит"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:3f09f36e433353284cba1f9cca623565ab7fec60be859014c317f7018fe51846
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__department
+msgid "Department"
+msgstr "Отдел"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__dimension_key
+msgid "Dimension Key"
+msgstr "Ключ измерения"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__display_name model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__display_name model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__state__draft
+msgid "Draft"
+msgstr "Черновик"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:7f9d412cde9438ab298d15747db9ad32e678f1978ebb238073970d2a1cdc2c23
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__driver
+msgid "Driver"
+msgstr "Водитель"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:707296d5975e0a58b4f8aafe0133624cb3850ac614c9c7b47574c0b4c4ed7221
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__event_at
+msgid "Event At"
+msgstr "Событие в"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:52dfcd45d0d78d5326cd4143bb828109f67fce09b02a0b003a3b8d75b612d161
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__event_type
+msgid "Event Type"
+msgstr "Тип события"
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "Every budget line must remain inside the plan horizon."
+msgstr "Каждая строка бюджета должна оставаться в пределах горизонта планирования."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__flow_type__expense
+msgid "Expense"
+msgstr "Расход"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__variance_direction__favorable
+msgid "Favorable"
+msgstr "Положительное (выгодное)"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__flow_type
+msgid "Flow Type"
+msgstr "Тип потока"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:e29cab8cf24a2a77d6541f0da1beaa769b75d4198ba022906a4c9dccfae4903b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_follower_ids
+msgid "Followers"
+msgstr "Подписчики"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Подписчики (партнеры)"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Иконка Font Awesome, например fa-tasks"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:2be7c8728ce386b6072ff2ac6fb7b7c1e00d55e01832f9bbee44e0bb3bf43b45
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__scenario__forecast
+msgid "Forecast"
+msgstr "Прогноз"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:91cbed40cf41334085403c1b3a9d6e168a602dec4702af43e6a9f851b923c3f3
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__granularity
+msgid "Granularity"
+msgstr "Детализация"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:bae15ff6cd9315107a66f492b0ed872996dd26b70b0faa3701a7d878ba8d115b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__has_comment
+msgid "Has Comment"
+msgstr "Есть комментарий"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__has_message
+msgid "Has Message"
+msgstr "Есть сообщение"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:bae15ff6cd9315107a66f492b0ed872996dd26b70b0faa3701a7d878ba8d115b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__hide_reviews
+msgid "Hide Reviews"
+msgstr "Скрыть редакции"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__horizon_end
+msgid "Horizon End"
+msgstr "Конец горизонта"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__horizon_start
+msgid "Horizon Start"
+msgstr "Начало горизонта"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__id model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__id model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_exception_icon
+msgid "Icon"
+msgstr "Значок"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Значок для обозначения действия с исключением."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Если отмечено, новые сообщения требуют вашего внимания."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__message_has_error model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Если отмечено, некоторые сообщения имеют ошибку доставки."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:bae15ff6cd9315107a66f492b0ed872996dd26b70b0faa3701a7d878ba8d115b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__has_comment
+msgid "If set, Allow the reviewer to leave a comment on the review."
+msgstr "Если установлено, разрешить согласующему оставить комментарий к редакции."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__immutable_hash
+msgid "Immutable Hash"
+msgstr "Неизменяемый хеш"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__flow_type__income
+msgid "Income"
+msgstr "Доход"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_is_follower
+msgid "Is Follower"
+msgstr "Подписчик"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__write_uid model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__write_uid model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__write_uid
+msgid "Last Updated by"
+msgstr "Обновлено кем"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__write_date model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__write_date model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__write_date
+msgid "Last Updated on"
+msgstr "Обновлено когда"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__line_ids
+msgid "Line"
+msgstr "Строка"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__location_code
+msgid "Location Code"
+msgstr "Код локации"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:e29cab8cf24a2a77d6541f0da1beaa769b75d4198ba022906a4c9dccfae4903b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_has_error
+msgid "Message Delivery error"
+msgstr "Ошибка доставки сообщения"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:96e1fb07c91b735dab21b057c7452882ef7ec883b21e611647d59e7e026e46c7
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_ids
+msgid "Messages"
+msgstr "Сообщения"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:fd3b97fc29f7b706026e52e89c408b36581fefadb72527fa2b8d2dbd0e3d15c8
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__granularity__month
+msgid "Month"
+msgstr "Месяц"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Срок выполнения моей задачи"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__name
+msgid "Name"
+msgstr "Наименование"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:bae15ff6cd9315107a66f492b0ed872996dd26b70b0faa3701a7d878ba8d115b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__need_validation
+msgid "Need Validation"
+msgstr "Требуется подтверждение"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_search
+msgid "Needs my review"
+msgstr "Требует моего рассмотрения"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:3b4289ba9ec8ab86090fddf90736a08f692300dbec728aef659c1aabe4fdff90
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__variance_direction__neutral
+msgid "Neutral"
+msgstr "Нейтрально"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Срок следующей активности"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_summary
+msgid "Next Activity Summary"
+msgstr "Сводка по следующей активности"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_type_id
+msgid "Next Activity Type"
+msgstr "Тип следующей активности"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:8bb97e7d155451efca569023c03d1cbd3d8e341581bd4e4c828a465fef96afe2
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__next_review
+msgid "Next Review"
+msgstr "Следующая проверка"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__notes model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
+msgid "Notes"
+msgstr "Примечания"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Количество действий"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_has_error_counter
+msgid "Number of errors"
+msgstr "Количество ошибок"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Количество сообщений, требующих действия"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Количество сообщений с ошибкой доставки"
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "Only a budget owner may create a revision."
+msgstr "Создание ревизии доступно только владельцу бюджета."
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "Only a budget owner may delete a draft."
+msgstr "Удаление черновика доступно только владельцу бюджета."
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "Only a budget owner may grant final approval."
+msgstr "Предоставление окончательного утверждения доступно только владельцу бюджета."
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "Only a draft or rejected budget may be submitted."
+msgstr "Отправка на согласование доступна только для черновиков или отклоненных бюджетов."
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "Only a rejected budget may be reopened."
+msgstr "Повторное открытие доступно только для отклоненных бюджетов."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__actuals_cutoff
+msgid "Only accepted external-finance actuals on or before this date enter variance analysis."
+msgstr "В анализ отклонений включаются только принятые фактические данные внешнего финансирования, датированные не позднее этой даты."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
+msgid "Operating budget"
+msgstr "Операционный бюджет"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
+msgid "Owner approve"
+msgstr "Утверждение владельцем"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__parent_version_id
+msgid "Parent Version"
+msgstr "Версия родителя"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__partner_code
+msgid "Partner Code"
+msgstr "Код партнера"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__period_end
+msgid "Period End"
+msgstr "Конец периода"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__period_start
+msgid "Period Start"
+msgstr "Начало периода"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__plan_code
+msgid "Plan Code"
+msgstr "Код плана"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__planner_id
+msgid "Planner"
+msgstr "Планировщик"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
+msgid "Planning assumptions and reviewer context"
+msgstr "Предположения планирования и контекст рецензента"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__product_code
+msgid "Product Code"
+msgstr "Код продукта"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:fa888969c25703790ca7ce5e296078cdeb85270591d38214dba165da5eec0dcd
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__project
+msgid "Project"
+msgstr "Проект"
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "Reject the pending tier review before returning this budget."
+msgstr "Отклонить ожидающий обзор тира перед возвратом этого бюджета."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_audit_event__event_type__rejected model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__state__rejected
+msgid "Rejected"
+msgstr "Отклонено"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:bae15ff6cd9315107a66f492b0ed872996dd26b70b0faa3701a7d878ba8d115b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__rejected_message
+msgid "Rejected Message"
+msgstr "Сообщение об отклонении"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
+msgid "Reopen"
+msgstr "Повторно открыть"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_audit_event__event_type__reopened
+msgid "Reopened"
+msgstr "Переоткрыто"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__reporting_account_code
+msgid "Reporting Account Code"
+msgstr "Код счета отчетности"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_user_id
+msgid "Responsible User"
+msgstr "Ответственный пользователь"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
+msgid "Return rejected"
+msgstr "Вернуть отклоненный"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:bae15ff6cd9315107a66f492b0ed872996dd26b70b0faa3701a7d878ba8d115b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__reviewer_ids
+msgid "Reviewers"
+msgstr "Согласующие"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__revision_ids
+msgid "Revision"
+msgstr "Ревизия"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:bae15ff6cd9315107a66f492b0ed872996dd26b70b0faa3701a7d878ba8d115b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_audit_event__event_type__revision_created
+msgid "Revision created"
+msgstr "Версия создана"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__rolling_window
+msgid "Rolling Window"
+msgstr "Скользящее окно"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Ошибка доставки SMS"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__scenario model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_search
+msgid "Scenario"
+msgstr "Сценарий"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__state model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_search
+msgid "State"
+msgstr "Состояние"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__activity_state
+msgid "Status based on activities\nOverdue: Due date is already passed\nToday: Activity date is today\nPlanned: Future activities."
+msgstr "Статус на основе активностей\nПросрочено: Срок действия уже истек\nСегодня: Дата активности сегодня\nЗапланировано: Будущие активности."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__scenario__stress
+msgid "Stress"
+msgstr "Стресс"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:6e05b71d47ca977cad1d9dd85b2f66351a9e9f5a4682022ac664f2b998084357
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
+msgid "Submit"
+msgstr "Отправить"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:ce8ab755c3e3854e17cfeab08b45174e0f595ef57d121c499412766979f2c704
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_audit_event__event_type__submitted model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__state__submitted
+msgid "Submitted"
+msgstr "Отправлено"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:707296d5975e0a58b4f8aafe0133624cb3850ac614c9c7b47574c0b4c4ed7221
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__submitted_at
+msgid "Submitted At"
+msgstr "Дата отправки"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:707296d5975e0a58b4f8aafe0133624cb3850ac614c9c7b47574c0b4c4ed7221
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__submitted_by
+msgid "Submitted By"
+msgstr "Кем отправлено"
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "Submitted and approved budget lines are immutable."
+msgstr "Утвержденные и согласованные строки бюджета не подлежат изменению."
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "Submitted and approved budget lines cannot be deleted."
+msgstr "Утвержденные и согласованные строки бюджета нельзя удалить."
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "Submitted, approved, and superseded budgets cannot be deleted."
+msgstr "Бюджеты, прошедшие утверждение и замену, нельзя удалить."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:3cc8b211478d76c5ebc63ea406d8461ad60eccdb9f34d89357c25ef7ef1d1775
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_audit_event__event_type__superseded model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__state__superseded
+msgid "Superseded"
+msgstr "Заменено"
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "The actuals cutoff must not follow the budget horizon."
+msgstr "Дата отсечения фактических данных не может следовать за горизонтом планирования бюджета."
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "The budget horizon start must not follow its end."
+msgstr "Начало горизонта бюджета не может следовать за его окончанием."
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "The budget line must remain inside the plan horizon."
+msgstr "Строка бюджета должна оставаться в пределах планового горизонта."
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "The budget line period start must not follow its end."
+msgstr "Начало периода строки бюджета не может следовать за ее окончанием."
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "The budget must complete tier validation before owner approval."
+msgstr "Бюджет должен пройти многоуровневую проверку перед утверждением владельцем."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.constraint,message:a1_suite_budgeting.constraint_a1_budget_book_version_unique
+msgid "The plan code, scenario, and version must be unique for this company."
+msgstr "Код плана, сценарий и версия должны быть уникальными для данной компании."
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "The submitted budget content changed; submit it again."
+msgstr "Содержимое отправленного бюджета изменилось; отправьте его повторно."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.constraint,message:a1_suite_budgeting.constraint_a1_budget_line_line_unique
+msgid "This budget grain already exists in the version."
+msgstr "Эта ячейка данных уже существует в версии."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:bae15ff6cd9315107a66f492b0ed872996dd26b70b0faa3701a7d878ba8d115b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__to_validate_message
+msgid "To Validate Message"
+msgstr "Сообщение о проверке"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__total_actual
+msgid "Total Actual"
+msgstr "Итого фактически"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__total_budget
+msgid "Total Budget"
+msgstr "Итого по бюджету"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__total_variance
+msgid "Total Variance"
+msgstr "Итого отклонение"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Тип исключительного действия в записи"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__variance_direction__unfavorable
+msgid "Unfavorable"
+msgstr "Неблагоприятное"
+
+#. module: a1_suite_budgeting
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_suite_budgeting/models/budget.py:0
+msgid "Use the governed budget workflow to change state."
+msgstr "Используйте регламентированный рабочий процесс бюджета для изменения статуса."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:bae15ff6cd9315107a66f492b0ed872996dd26b70b0faa3701a7d878ba8d115b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__validated_message
+msgid "Validated Message"
+msgstr "Подтвержденное сообщение"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:bae15ff6cd9315107a66f492b0ed872996dd26b70b0faa3701a7d878ba8d115b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__validation_status
+msgid "Validation Status"
+msgstr "Статус проверки"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:bae15ff6cd9315107a66f492b0ed872996dd26b70b0faa3701a7d878ba8d115b
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__review_ids
+msgid "Validations"
+msgstr "Проверки"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_line__driver
+msgid "Value driver or assumption reference; do not store source credentials or raw evidence here."
+msgstr "Ссылка на драйвер стоимости или допущение; не храните здесь учетные данные источника или необработанные доказательства."
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_list
+msgid "Variance"
+msgstr "Отклонение"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__variance_amount
+msgid "Variance Amount"
+msgstr "Сумма отклонения"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__variance_direction
+msgid "Variance Direction"
+msgstr "Направление отклонения"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__variance_percent
+msgid "Variance Percent"
+msgstr "Процент отклонения"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:2ce14a58504a4bc13feaf9db84629f7d6d705c7fe66862026ba28184a42857b1
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__version_no
+msgid "Version No"
+msgstr "Номер версии"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__website_message_ids
+msgid "Website Messages"
+msgstr "Сообщения веб-сайта"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__website_message_ids
+msgid "Website communication history"
+msgstr "История коммуникаций веб-сайта"
+
+#. module: a1_suite_budgeting
+#. A1 provenance: exact-russian-reference:39403804a99b4c365f2d0bae2a6a807e7f4d8f67cabad8739a1c5118ca53e57f
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__granularity__week
+msgid "Week"
+msgstr "Неделя"

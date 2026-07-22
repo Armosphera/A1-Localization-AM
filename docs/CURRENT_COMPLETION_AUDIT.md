@@ -27,6 +27,8 @@
 | Marketplace candidates explicitly rejected | 21 |
 | Armenian structural candidates | 32,105 / 32,105 (100.0%) |
 | Armenian missing candidates | 0 |
+| Russian valid exact-graph translations / source terms | 28,957 / 32,105 (90.2%) |
+| Russian A1-owned valid coverage | 1,814 / 1,814 (100.0%) |
 | Armenian H2 approved decisions / occurrences | 11,691 / 15,523 |
 | Armenian H2 current successor cycle decisions / occurrences | 85 / 87 |
 | Armenian H2 signed carry-forward decisions / occurrences | 0 / 0 |
@@ -48,6 +50,7 @@ Delivery state describes code and locked inputs. The production gate is independ
 |---|---|---|---|
 | Odoo Community 19 platform and default A1/OCA graph | **IMPLEMENTED** | The hardened digest-pinned on-prem profile passes its fail-closed lock. Exact-candidate install, clone-upgrade, bundle, restore, tuple, and detached-attestation evidence remain promotion-time gates; assess the signed bindings with `python3 scripts/a1_release_tuple.py validate` and `python3 scripts/a1_promotion_attestation.py validate`. | `data/governance/odoo_install_matrix_v0.8.json`, `addons_oca/pins.yml`, `release/a1_suite_linux_development.yml`, `release/a1-suite-promotion-attestation.json`, `packaging/onprem/lock.json`, `packaging/a1_linux_release_cert/lock.json` |
 | Armenian UI and PDF localization | **PASS** | Exact owner-authorized H2 is complete: 11,691 decisions / 15,523 occurrences are applied; review pending is zero. | `i18n/coverage.json`, `data/review/translation_h2_completion.json`, `data/review/translation_h2_carryforward_manifest.json`, `scripts/apply_translation_h2_receipt.py` |
+| Armenian, English, and Russian product-language baseline | **PASS** | Armenian remains the exact H2-controlled default; English is the source/fallback; Russian is active and selectable with 100% valid A1-owned coverage and 90.2% valid coverage across the exact Odoo/OCA/A1 graph. Every upstream fallback is measured and disclosed rather than presented as a Russian translation. | `data/governance/product_language_baseline_v1.json`, `data/evidence/product_languages/product_language_baseline_v1.json`, `scripts/product_language_baseline.py` |
 | Armenian statutory COA reference and source mapping | **PASS / H3 COMPLETE** | All 961 exact rows, 19 source-corroborated changes, and 11 source anomalies are owner-authorized, hash-bound, validator-clean, and promoted into the reference seed. Review coverage retained P0/P1/P2/P3 tiers of 21/76/661/203. Native Odoo accounting remains unauthorized. | `data/review/arlis_39n_coa_h3_completion.json`, `scripts/promote_arlis_coa.py`, `addons_a1/a1_l10n_am_coa_reference` |
 | External-finance import, immutable reporting ledger, and accounting lockdown | **IMPLEMENTED** | Customer-source reconciliation and approval remain mandatory; native accounting and valuation writes stay blocked. | `addons_a1/a1_armsoft_import`, `addons_a1/a1_finance_reporting_readonly`, `addons_a1/a1_suite_accounting_lockdown` |
 | Budgeting, rolling forecast, variance analysis, RBAC, and owner approval | **IMPLEMENTED** | Customer policy, dimensions, and activation UAT are deployment gates. | `addons_a1/a1_suite_budgeting`, `docs/budgeting_cashflow_benchmark_and_contract.md` |

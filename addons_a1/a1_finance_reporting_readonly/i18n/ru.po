@@ -1,0 +1,288 @@
+# Russian translation catalog for the exact A1 Suite installed graph.
+# Module: a1_finance_reporting_readonly
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"PO-Revision-Date: 2026-07-22 00:00+0000\n"
+"Last-Translator: A1 Suite local translation pipeline\n"
+"Language-Team: A1 Suite Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-A1-Module: a1_finance_reporting_readonly\n"
+"X-A1-Source-POT-SHA256: 14dc6e18d9dacd448289f2993026e2124c4edb81579fa46d0ad302fd0b0cbb6c\n"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model,name:a1_finance_reporting_readonly.model_a1_finance_ledger_line
+msgid "A1 Read-Only Reporting Ledger Line"
+msgstr "Строка регистра отчётности с правами только для чтения A1"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__accounting_date
+msgid "Accounting Date"
+msgstr "Бухгалтерская дата"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__amount_credit
+msgid "Amount Credit"
+msgstr "Сумма (Кредит)"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__amount_debit
+msgid "Amount Debit"
+msgstr "Сумма (Дебет)"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,help:a1_finance_reporting_readonly.field_a1_finance_ledger_line__reporting_enabled
+msgid "Cleared when the source batch is superseded by a corrected re-import. The line is retained as evidence but must be excluded from every report, aggregate, and balance. Consumers that query this model directly (without joining the batch status) must filter on this flag."
+msgstr "Отмечается, когда исходная пакетная загрузка заменена исправленной повторной загрузкой. Строка сохраняется как доказательство, но исключается из всех отчётов, агрегаций и балансов. Потребители, запрашивающие эту модель напрямую (без присоединения по статусу пакета), должны фильтровать данные по этому флагу."
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__company_id
+msgid "Company"
+msgstr "Компания"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__create_uid
+msgid "Created by"
+msgstr "Создано"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__create_date
+msgid "Created on"
+msgstr "Дата создания"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: exact-russian-reference:918631c6068a4b6c0e0a5cfb16eb5ce8b6821e4b04297c26d7507df17961270a
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_finance_reporting_readonly.selection__a1_finance_ledger_line__entry_side__credit
+msgid "Credit"
+msgstr "Кредит"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: exact-russian-reference:d437d93500b24cd0e8e3651ab54d4d11914738898c0c170af42d97f3cd38b80f
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__company_currency_id
+msgid "Currency"
+msgstr "Валюта"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: exact-russian-reference:918631c6068a4b6c0e0a5cfb16eb5ce8b6821e4b04297c26d7507df17961270a
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields.selection,name:a1_finance_reporting_readonly.selection__a1_finance_ledger_line__entry_side__debit
+msgid "Debit"
+msgstr "Дебет"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: exact-russian-reference:3f09f36e433353284cba1f9cca623565ab7fec60be859014c317f7018fe51846
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__department
+msgid "Department"
+msgstr "Отдел"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__entry_side
+msgid "Entry Side"
+msgstr "Сторона записи"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__immutable_hash
+msgid "Immutable Hash"
+msgstr "Неизменяемый хеш"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__write_uid
+msgid "Last Updated by"
+msgstr "Обновлено кем"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__write_date
+msgid "Last Updated on"
+msgstr "Обновлено когда"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: exact-russian-reference:26d9ba789c7d7af8ed508f2847ef608219188eb5f90e8e9a15692e497bc5f3dc
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__memo
+msgid "Memo"
+msgstr "Заметка"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__official_coa_account_id
+msgid "Official Coa Account"
+msgstr "Официальный счёт плана счетов"
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid "Only an administrator may withdraw superseded reporting rows."
+msgstr "Только администратор может отозвать строки отчётности, заменённые другими данными."
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid "Only an imported batch can be withdrawn from reporting."
+msgstr "Отзыв из отчётности возможен только для пакетных загрузок, полученных импортом."
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__partner_code
+msgid "Partner Code"
+msgstr "Код партнера"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__partner_name
+msgid "Partner Name"
+msgstr "Название партнера"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__partner_tin
+msgid "Partner Tin"
+msgstr "ИНН партнера"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: exact-russian-reference:fa888969c25703790ca7ce5e296078cdeb85270591d38214dba165da5eec0dcd
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__project
+msgid "Project"
+msgstr "Проект"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.actions.act_window,name:a1_finance_reporting_readonly.a1_finance_ledger_action model_terms:ir.ui.view,arch_db:a1_finance_reporting_readonly.a1_finance_ledger_tree
+msgid "Read-Only Reporting Ledger"
+msgstr "Регистр отчетности с доступом только для чтения"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__reporting_account_code
+msgid "Reporting Account Code"
+msgstr "Код счета отчетности"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__reporting_enabled
+msgid "Reporting Enabled"
+msgstr "Отчетность включена"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.ui.menu,name:a1_finance_reporting_readonly.a1_finance_ledger_menu
+msgid "Reporting Ledger"
+msgstr "Регистр отчетности"
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid "Reporting ledger is read-only. Use approved import pipeline."
+msgstr "Регистр отчетности доступен только для чтения. Используйте утвержденный конвейер импорта."
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid "Reporting ledger lines are immutable. Use reversal/reimport workflow, not deletion."
+msgstr "Строки регистра отчетности неизменяемы. Используйте процесс отмены/повторного импорта, а не удаление."
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid "Reporting ledger lines are immutable. Use reversal/reimport workflow, not edits."
+msgstr "Строки регистра отчетности неизменяемы. Используйте процесс отмены/повторного импорта, а не редактирование."
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__source_batch_id
+msgid "Source Batch"
+msgstr "Исходная партия"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__source_line_id
+msgid "Source Line"
+msgstr "Исходная строка"
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid "The batch reporting projection has already been withdrawn."
+msgstr "Проекция отчетности по партии уже отозвана."
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid "The batch reporting projection is incomplete or does not match its immutable source lines."
+msgstr "Проекция отчетности по партии неполна или не соответствует ее неизменяемым исходным строкам."
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.model.constraint,message:a1_finance_reporting_readonly.constraint_a1_finance_ledger_line_immutable_hash_unique
+msgid "This immutable ledger side has already been imported."
+msgstr "Эта неизменяемая сторона регистра уже импортирована."

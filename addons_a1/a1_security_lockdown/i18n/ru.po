@@ -1,0 +1,106 @@
+# Russian translation catalog for the exact A1 Suite installed graph.
+# Module: a1_security_lockdown
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"PO-Revision-Date: 2026-07-22 00:00+0000\n"
+"Last-Translator: A1 Suite local translation pipeline\n"
+"Language-Team: A1 Suite Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-A1-Module: a1_security_lockdown\n"
+"X-A1-Source-POT-SHA256: 3c685c48c575e6e8561588cdfb6d97f9def5ba3ed999f8431de4091d7bab7fb0\n"
+
+#. module: a1_security_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:res.groups,name:a1_security_lockdown.group_a1_finance_admin
+msgid "A1 Finance Admin"
+msgstr "Администратор финансов A1"
+
+#. module: a1_security_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:res.groups,name:a1_security_lockdown.group_a1_finance_analyst
+msgid "A1 Finance Analyst Read-Only"
+msgstr "Аналитик финансов A1 (только чтение)"
+
+#. module: a1_security_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:res.groups,name:a1_security_lockdown.group_a1_import_operator
+msgid "A1 Import Operator"
+msgstr "Оператор импорта A1"
+
+#. module: a1_security_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.module.category,name:a1_security_lockdown.module_category_a1_suite model:res.groups.privilege,name:a1_security_lockdown.res_groups_privilege_a1_suite
+msgid "A1 Suite"
+msgstr "A1 Suite"
+
+#. module: a1_security_lockdown
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: model:ir.module.category,description:a1_security_lockdown.module_category_a1_suite
+msgid "A1 Suite security roles and operational controls."
+msgstr "Роли безопасности и операционные контрольные механизмы A1 Suite."
+
+#. module: a1_security_lockdown
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_security_lockdown/models/res_users.py:0
+msgid "The local password blocklist failed its integrity check. Password changes are blocked."
+msgstr "Проверка целостности локального блэклиста паролей не пройдена. Изменение паролей заблокировано."
+
+#. module: a1_security_lockdown
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_security_lockdown/models/res_users.py:0
+msgid "The local password blocklist has an invalid encoding. Password changes are blocked."
+msgstr "Локальный блэклист паролей имеет неверную кодировку. Изменение паролей заблокировано."
+
+#. module: a1_security_lockdown
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_security_lockdown/models/res_users.py:0
+msgid "The local password blocklist has an invalid row count. Password changes are blocked."
+msgstr "Локальный блэклист паролей содержит недопустимое количество строк. Изменение паролей заблокировано."
+
+#. module: a1_security_lockdown
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_security_lockdown/models/res_users.py:0
+msgid "The local password blocklist is unavailable. Password changes are blocked."
+msgstr "Локальный блэклист паролей недоступен. Изменение паролей заблокировано."
+
+#. module: a1_security_lockdown
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_security_lockdown/models/res_users.py:0
+msgid "The password cannot contain more than %(maximum)s characters."
+msgstr "Пароль не может содержать более %(maximum)s символов."
+
+#. module: a1_security_lockdown
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_security_lockdown/models/res_users.py:0
+msgid "This password is commonly used or based on account information. Choose a longer, unrelated passphrase."
+msgstr "Этот пароль широко используется или основан на данных учётной записи. Выберите более длинную и независимую парольную фразу."
+
+#. module: a1_security_lockdown
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: owner_delegated_ai_reviewed:2d1afc92d594c3fbcb698dc755adf45a50bef5d254010a95cc9582a3af844212
+#: code:addons/a1_security_lockdown/models/res_users.py:0
+msgid "Use a password or passphrase containing at least %(minimum)s characters."
+msgstr "Используйте пароль или парольную фразу, содержащую как минимум %(minimum)s символов."

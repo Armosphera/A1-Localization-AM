@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Added a release-bound Armenian, English, and Russian product-language
+  baseline. Armenian remains the exact-graph H2-controlled default, English is
+  the source and explicit fallback, and all 1,814 A1-owned exact identities now
+  have validated Russian catalogs. A digest-pinned local generation pipeline
+  preserves source identity, placeholders, markup, component-reviewed extras,
+  per-entry provenance, and a resumable draft ledger; exact upstream Odoo/OCA
+  fallback coverage is measured rather than overstated. A disposable Odoo 19
+  runtime activates all three languages in order and passed the full A1 module
+  install test with provider and customer integrations disabled.
 - Added Telegram bridge 0.3.0 fail-closed production activation. The shipped
   runtime is disabled; a short-lived Ed25519 receipt must bind the exact
   customer, bot ID, identity registry, transport contract, signed A1 release,
