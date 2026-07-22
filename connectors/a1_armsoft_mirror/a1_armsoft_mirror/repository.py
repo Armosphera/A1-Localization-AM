@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from .canonical import canonical_json, sha256_text
-from .errors import AmbiguousSourceIdentityError, ContractError, SourceError
+from .errors import AmbiguousSourceIdentityError, ContractError, ReconciliationError, SourceError
 from .models import (
     CursorState,
     Entity,
@@ -920,6 +920,99 @@ class MirrorRepository:
                 (profile_id, run_id),
             ).fetchone()
         return dict(row) if row else None
+
+    def published_snapshot(self, profile_id: str) -> dict[str, Any]:
+        """Return one transaction-consistent, fully reconciled current projection."""
+
+        if not isinstance(profile_id, str) or not SAFE_ID.fullmatch(profile_id):
+            raise ContractError("Armsoft profile identity is invalid")
+        with self._lock, self._connect() as connection:
+            connection.execute("BEGIN")
+            latest = connection.execute(
+                "SELECT * FROM sync_runs WHERE profile_id=? ORDER BY started_at DESC, rowid DESC LIMIT 1",
+                (profile_id,),
+            ).fetchone()
+            published = connection.execute(
+                """
+                SELECT sr.*, p.snapshot_sha256, p.entity_count, p.raw_row_count
+                FROM sync_runs sr JOIN publications p ON p.run_id=sr.run_id
+                WHERE sr.profile_id=? ORDER BY sr.published_at DESC, sr.rowid DESC LIMIT 1
+                """,
+                (profile_id,),
+            ).fetchone()
+            if published is None:
+                raise SourceError("Armsoft profile has no published mirror snapshot")
+            if latest is None or latest["run_id"] != published["run_id"] or latest["state"] != "published":
+                raise SourceError("Armsoft latest synchronization is not the current published snapshot")
+            reconciliations = connection.execute(
+                "SELECT * FROM reconciliations WHERE run_id=? ORDER BY gate",
+                (published["run_id"],),
+            ).fetchall()
+            if not reconciliations or any(not bool(row["passed"]) for row in reconciliations):
+                raise ReconciliationError("Armsoft current publication does not have a complete passing reconciliation")
+            rows = connection.execute(
+                """
+                SELECT ev.* FROM current_entities ce
+                JOIN entity_versions ev ON ev.id=ce.entity_version_id
+                WHERE ce.profile_id=? ORDER BY ce.entity_type, ce.entity_key
+                """,
+                (profile_id,),
+            ).fetchall()
+            if len(rows) != int(published["entity_count"]):
+                raise SourceError("Armsoft current entity cardinality differs from its publication receipt")
+            raw_rows = connection.execute(
+                """
+                SELECT rv.source_table, rv.identity_json, rv.identity_sha256,
+                       rv.payload_json, rv.content_sha256
+                FROM current_rows cr
+                JOIN raw_versions rv ON rv.id=cr.raw_version_id
+                WHERE cr.profile_id=?
+                ORDER BY rv.source_table, rv.identity_sha256
+                """,
+                (profile_id,),
+            ).fetchall()
+            if len(raw_rows) != int(published["raw_row_count"]):
+                raise SourceError("Armsoft current raw-row cardinality differs from its publication receipt")
+
+            snapshot_basis: list[str] = []
+            entity_records: list[dict[str, Any]] = []
+            for row in rows:
+                payload = json.loads(row["payload_json"])
+                lineage = json.loads(row["lineage_json"])
+                expected_content_sha256 = sha256_text(canonical_json({"payload": payload, "lineage": lineage}))
+                if row["content_sha256"] != expected_content_sha256:
+                    raise SourceError("Armsoft current entity content hash does not match its immutable evidence")
+                snapshot_basis.append(
+                    f"entity:{row['entity_type']}:{row['entity_key']}:{row['content_sha256']}"
+                )
+                entity_records.append(
+                    {
+                        "entity_type": row["entity_type"],
+                        "entity_key": row["entity_key"],
+                        "content_sha256": row["content_sha256"],
+                        "payload": payload,
+                        "lineage": lineage,
+                    }
+                )
+            for row in raw_rows:
+                expected_identity_sha256 = sha256_text(canonical_json(json.loads(row["identity_json"])))
+                expected_content_sha256 = sha256_text(canonical_json(json.loads(row["payload_json"])))
+                if (
+                    row["identity_sha256"] != expected_identity_sha256
+                    or row["content_sha256"] != expected_content_sha256
+                ):
+                    raise SourceError("Armsoft current raw-row hash does not match its immutable evidence")
+                snapshot_basis.append(
+                    f"raw:{row['source_table']}:{row['identity_sha256']}:{row['content_sha256']}"
+                )
+            current_snapshot_sha256 = sha256_text("\n".join(sorted(snapshot_basis)))
+            if current_snapshot_sha256 != published["snapshot_sha256"]:
+                raise SourceError("Armsoft current projection does not match its publication snapshot hash")
+        return {
+            "run": dict(published),
+            "reconciliations": [dict(row) for row in reconciliations],
+            "entities": entity_records,
+        }
 
     def current_entities(self, profile_id: str, entity_type: str | None = None) -> list[dict[str, Any]]:
         query = (

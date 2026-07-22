@@ -84,7 +84,7 @@ FORBIDDEN_MODELS = {
     "stock.quant",
     "stock.valuation.layer",
 }
-EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "817a0756ae0a1d5bc8c8e1b2a1dbcdcc93b64456b45c47882f7f0669539dd2d0"
+EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "a9ff02a192962a2d21284a611a2750a95d106eb1e0993d00e2add0c7f9d4818e"
 
 
 def _read(path: Path) -> str:
