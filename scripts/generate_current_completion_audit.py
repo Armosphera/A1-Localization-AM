@@ -145,11 +145,27 @@ def load_state(root: Path) -> dict[str, Any]:
     voice_receptionist_lock = _read_json(root, "packaging/voice_receptionist_linux/lock.json")
     wav_evaluation = _read_json(root, "data/governance/wav_am_evaluation_v1.json")
     a1_agent_version = (root / "services/a1_agent/VERSION").read_text(encoding="ascii").strip()
+    telegram_version = (root / "services/a1_telegram_bridge/VERSION").read_text(encoding="ascii").strip()
     wav_adapter_version = (root / "services/a1_voice_wav_am/VERSION").read_text(encoding="ascii").strip()
     _require(
         a1_agent_version == "0.1.1",
         "A1 operational-agent version is not the reviewed release candidate",
     )
+    _require(
+        telegram_version == "0.2.0",
+        "Telegram bridge version is not the privacy-hardened development candidate",
+    )
+    for telegram_path in (
+        "scripts/validate_telegram_bridge.py",
+        "services/a1_telegram_bridge/a1_telegram_bridge/secure_state.py",
+        "docs/runbooks/telegram_bridge_onboarding.md",
+        "tests/test_telegram_bridge_validator.py",
+    ):
+        candidate = root / telegram_path
+        _require(
+            candidate.is_file() and not candidate.is_symlink(),
+            f"Telegram privacy boundary file is missing or linked: {telegram_path}",
+        )
     _require(
         wav_adapter_version == "0.1.1"
         and wav_evaluation.get("adapter_version") == wav_adapter_version
@@ -1214,6 +1230,7 @@ def load_state(root: Path) -> dict[str, Any]:
         "addon_manifest_count": len(addon_manifests),
         "armsoft": armsoft,
         "a1_agent_version": a1_agent_version,
+        "telegram_version": telegram_version,
         "bank": bank,
         "baseline_version": baseline_version,
         "coverage": coverage,
@@ -1403,9 +1420,9 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         ),
         (
             "Telegram copilot and multilingual voice channel",
-            "IMPLEMENTED / CUSTOMER ACTIVATION HOLD",
-            "The DM-only long-poll bridge binds every chat to an existing A1 actor, company, and role, calls the deterministic model-off agent, opens no listener, and keeps bot registration, token custody, sender allowlisting, privacy/retention review, sidecar models, and owner activation customer-specific.",
-            "`services/a1_telegram_bridge`, `services/a1_dictation`, `services/a1_tts`, `services/a1_stt_guard`",
+            "PRIVACY-HARDENED DEVELOPMENT CANDIDATE / CUSTOMER ACTIVATION HOLD",
+            f"Version `{state['telegram_version']}` is DM-only and outbound long-polling. It binds every chat to an existing A1 actor/company/role, keeps raw chat IDs only in the owner-only registry, stores keyed chat/message HMACs under bounded logical retention, uses atomic owner-only cursor/preferences, rejects environment secrets by default, and opens no listener. Financial values remain deterministic and model prose cannot become a tool result. Bot registration, customer sender/privacy approval, native Linux/egress and sidecar certification, exact model/voice tuples, and signed owner activation remain customer-specific.",
+            "`services/a1_telegram_bridge`, `docs/runbooks/telegram_bridge_onboarding.md`, `services/a1_dictation`, `services/a1_tts`, `services/a1_stt_guard`",
         ),
         (
             "WhatsApp Cloud API copilot channel",
@@ -1600,7 +1617,7 @@ def render_parity(state: dict[str, Any]) -> str:
             "| Documents and sign-off | Controlled documents and authenticated internal acknowledgement, not qualified e-signature parity. |",
             "| AI copilot and legal RAG | Optional Community-native implementation; no Enterprise source or imitation code. |",
             "| Voice assistant and receptionist | Optional Armenian-first four-language control plane; all media and model providers remain certification-gated. |",
-            "| Telegram channel | Implemented DM-only model-off bridge with local multilingual voice sidecars; activation remains customer-specific. |",
+            "| Telegram channel | Privacy-hardened DM-only outbound bridge with keyed local audit/prefs and governed multilingual voice; activation remains customer-specific. |",
             "| WhatsApp channel | Signed-webhook/model-off candidate pinned to Meta Graph API v25.0 with a passing generic Linux amd64/arm64 matrix; provider disabled until customer registration, site/egress certification, and Ed25519 activation. |",
             "| Studio / low-code | Implemented governed scalar configuration baseline; generic builder deferred. |",
             f"| Marketplace apps | Certified discovery baseline: {state['marketplace']['summary']['admitted']} popular free OCA modules are exact-pin-bound ({state['marketplace']['summary']['admitted_default']} default, {state['marketplace']['summary']['admitted_optional']} optional); {state['marketplace']['summary']['rejected']} reviewed candidates are explicitly rejected. Popularity never auto-admits code. |",
@@ -1654,7 +1671,7 @@ def render_gates(state: dict[str, Any]) -> str:
             "| Armsoft database mirror | **OPTIONAL HOLD** | Exact customer profile, source rights, read-only principal proof, full reconciliation, Linux, H2, and signed connector tuple. |",
             "| Armsoft online API / hybrid | **EXACT HYBRID TRACE CANDIDATE / PRODUCTION ACTIVATION HOLD** | Eight GET document families remain locked. Storage-input and material-movement lines now have exact non-publishing REST-to-SQL trace bindings with authoritative SQL journal identity, immutable lineage, full cardinality, and multiplicity-preserving transaction controls. Other routes remain quarantined. Production still requires full route/customer reconciliation, a production cursor and projection, entitlement, customer-native Linux, H5/rights, and signed customer controls. No silent fallback or guessed document type. |",
             "| Ameriabank live feed | **SIGNED PROJECTION + ACTIVATION CERTIFIER + PROVIDER-OFF LINUX PASS / ACTIVATION HOLD** | Generic GET-only acquisition, signed raw evidence, immutable normalized versions, cursor safety, reconciliation, append-only Odoo cash-flow projection, a fail-closed signed customer/provider certifier, and provider-off Linux amd64/arm64 packaging pass. No production receipt exists; exact bank agreement/API/sandbox tie-out, network-enabled signed launchers, IP allowlist, customer tie-out, secret store, and provider tuple remain required. |",
-            "| Telegram | **CUSTOMER ACTIVATION HOLD** | Bot registration, private token custody, sender registry, privacy/retention, sidecar certification, and owner approval per customer. |",
+            "| Telegram | **PRIVACY-HARDENED / CUSTOMER ACTIVATION HOLD** | Version 0.2.0 has strict owner-only secrets/state, keyed audit and preferences, bounded logical retention, exact DM filtering, and no listener. Bot registration, reviewed customer sender/privacy policy, native Linux/egress and sidecar evidence, exact model/voice tuples, and signed owner activation remain required. |",
             "| WhatsApp | **PROVIDER DISABLED / CUSTOMER ACTIVATION HOLD** | Generic value-free Linux amd64/arm64 passes; exact WABA/phone registration, reviewed sender registry, privacy/retention, customer-site Linux/TLS/Unix-peer/egress proof, release tuple, secrets, and customer-bound Ed25519 production receipt remain required. |",
             "| Community Copilot / legal RAG | **SIGNED ACTIVATION CERTIFIER IMPLEMENTED / EXACT ATE-2 CANDIDATE / PRODUCTION HOLD** | Direct production booleans are rejected. A systemd preflight now requires a short-lived Ed25519 receipt bound to the customer identities, exact signed release, reviewed production corpus and indexes, provider route, production evaluation, and nine distinct evidence gates. No production receipt is present. The model-off Linux amd64/arm64 matrix and 51-case ATE-2 development benchmark pass; ATE-2 remains ranking-only. Commercial rights, reviewed production sources, native customer-site evidence, expert review, production evaluation, customer policy, provider tuple, and scoped owner activation remain required. |",
             f"| Armenian voice STT | **QUALITY HOLD** | Exact model-load candidates PASS on `linux/amd64` and `linux/arm64`. The production lock still promotes zero architectures. `{state['voice']['release_status']}`; public FLEURS comparison cannot satisfy the missing consented business corpus or business-language quality gate. |",
@@ -1702,7 +1719,7 @@ def render_handoff(state: dict[str, Any]) -> str:
             "- Natural Eastern Armenian TTS now has an exact no-fallback runtime candidate that passes model-load synthesis on Linux amd64 and arm64 plus a 12-case business listening packet, but no production default; training-data/commercial rights, completed native listening, finance-number pronunciation, real streaming first-audio latency, provider/customer activation, and a signed successor tuple remain mandatory.",
             "- Armsoft online API/hybrid journal-line projection, complete reconciliation, scheduler activation, and per-customer certification.",
             "- Ameriabank agreement/sandbox, network-enabled launcher, secret-store, customer reconciliation, and provider-tuple controls; the generic provider-off Linux matrix already passes both architectures.",
-            "- Telegram bot registration, private token custody, sender registry, privacy/retention review, sidecar certification, and per-customer activation evidence.",
+            "- Telegram bot registration, private token custody, reviewed customer sender/privacy policy, native Linux/egress and sidecar certification, exact model/voice tuples, and per-customer signed activation evidence; the local privacy boundary is implemented but cannot approve a customer deployment.",
             "- WhatsApp Business registration, sender/privacy review, customer-site Linux and egress evidence, exact component release tuple, private credentials, and customer-bound Ed25519 production activation; the generic model-off Linux matrix already passes both architectures.",
             "- Community copilot commercial corpus rights, reviewed production corpus, native customer-site evidence, expert review, a >=100-case production evaluation, exact customer policy, provider tuple, and scoped owner activation. The fail-closed Ed25519 certifier and systemd preflight are implemented but no production receipt exists; the exact ATE-2 snapshot, candidate Linux runs, retrieval-only implementation, 51-case development benchmark, protected acquisition contract, immutable corpus contract, and generic model-off Linux matrix already pass.",
         ]

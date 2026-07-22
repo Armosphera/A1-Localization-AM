@@ -112,6 +112,7 @@ python3 -m py_compile \
   scripts/extract_arlis_profiled_act.py \
   scripts/build_legal_rag_domain_corpus.py \
   scripts/evaluate_ate2_domain_benchmark.py \
+  scripts/validate_telegram_bridge.py \
   scripts/validate_whatsapp_bridge.py \
   scripts/validate_whatsapp_linux.py \
   scripts/run_whatsapp_linux_certification.py \
@@ -180,6 +181,9 @@ echo "[A1] Copilot model-off native-Linux launcher and matrix lock OK"
 
 python3 scripts/validate_ate2_semantic_retrieval.py >/tmp/a1_ate2_semantic_validate.log
 echo "[A1] Exact ATE-2 retrieval-only semantic candidate OK"
+
+python3 scripts/validate_telegram_bridge.py >/tmp/a1_telegram_bridge_validate.log
+echo "[A1] Telegram provider-disabled local privacy and state boundary OK"
 
 python3 scripts/validate_whatsapp_bridge.py >/tmp/a1_whatsapp_bridge_validate.log
 echo "[A1] WhatsApp signed-webhook, model-off worker, and provider-disabled release boundary OK"
@@ -371,6 +375,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_validate_ate2_semantic_retrieval.py \
     tests/test_odoo_json2_client.py \
     tests/test_telegram_bridge.py \
+    tests/test_telegram_bridge_validator.py \
     tests/test_dictation_remote_stt.py \
     tests/test_validate_armsoft_journal.py \
     tests/test_validate_translations.py \
@@ -502,6 +507,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_validate_ate2_semantic_retrieval.py \
     tests/test_odoo_json2_client.py \
     tests/test_telegram_bridge.py \
+    tests/test_telegram_bridge_validator.py \
     tests/test_dictation_remote_stt.py \
     tests/test_validate_armsoft_journal.py \
     tests/test_validate_translations.py \

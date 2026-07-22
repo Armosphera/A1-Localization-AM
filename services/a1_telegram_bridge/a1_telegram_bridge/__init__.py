@@ -2,6 +2,7 @@
 
 from .bridge import Bridge, BridgePaths, render
 from .registry import Identity, RegistryError, load_registry
+from .secure_state import Pseudonymizer, SecureStateError
 from .transport import Incoming, TelegramTransport, TransportError, accept_update
 
 __all__ = [
@@ -9,7 +10,9 @@ __all__ = [
     "BridgePaths",
     "Identity",
     "Incoming",
+    "Pseudonymizer",
     "RegistryError",
+    "SecureStateError",
     "TelegramTransport",
     "TransportError",
     "accept_update",

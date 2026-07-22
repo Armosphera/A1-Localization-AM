@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Hardened Telegram bridge 0.2.0 local privacy and secret handling. Identity
+  registries, bot/Odoo keys, audit keys, cursors, preferences, and audit logs
+  are now strict owner-only files; chat and message evidence uses customer-keyed
+  HMAC pseudonyms; cursor/preferences are atomic; retained legacy audit and
+  preference state migrates fail-closed; bounded logical retention is explicit;
+  oversized payloads, inherited proxies, redirects, malformed tokens, and
+  unapproved environment-secret fallbacks are rejected. Delivery failure now
+  stops the current update batch before any later cursor can skip the failed
+  message, and a value-free validator pins the provider-disabled privacy state.
 - Added Armsoft mirror connector 0.7.0 with a customer-neutral exact-profile
   admission gate. Every new
   profile binds product, edition, version/build, source release and support

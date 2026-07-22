@@ -36,6 +36,15 @@ import urllib.request
 from pathlib import Path
 
 from . import webtools
+from .secure_state import (
+    Pseudonymizer,
+    SecureStateError,
+    atomic_write_owner,
+    canonical_json,
+    read_owner_file,
+    read_secret_text,
+    strict_json_loads,
+)
 
 log = logging.getLogger(__name__)
 
@@ -271,7 +280,22 @@ class Odoo:
     def __init__(self):
         self.base = os.environ.get("A1_BRIDGE_ODOO_URL", "").rstrip("/")
         self.db = os.environ.get("A1_BRIDGE_ODOO_DB", "")
-        self.key = os.environ.get("A1_BRIDGE_ODOO_APIKEY", "")
+        key_file = os.environ.get("A1_BRIDGE_ODOO_APIKEY_FILE", "").strip()
+        environment_key = os.environ.get("A1_BRIDGE_ODOO_APIKEY", "").strip()
+        allow_environment = (
+            os.environ.get("A1_TELEGRAM_ALLOW_ENV_SECRETS_FOR_DEVELOPMENT", "false").strip().lower()
+            == "true"
+        )
+        if key_file:
+            if environment_key:
+                raise SecureStateError("Odoo API key file and environment value cannot both be configured")
+            self.key = read_secret_text(Path(key_file), label="Telegram Odoo API key")
+        elif environment_key and allow_environment:
+            self.key = environment_key
+        elif environment_key:
+            raise SecureStateError("Odoo API key environment values are disabled outside explicit development")
+        else:
+            self.key = ""
 
     @property
     def configured(self) -> bool:
@@ -820,35 +844,75 @@ def synth_opus(text: str, lang: str) -> tuple[bytes, str, str] | None:
 # --- per-chat preferences and staged tasks -------------------------------------
 
 class PrefStore:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, pseudonymizer: Pseudonymizer):
         self.path = path
+        self._pseudonymizer = pseudonymizer
         self.data: dict[str, dict] = {}
         if path.exists():
-            try:
-                self.data = json.loads(path.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                self.data = {}
+            raw = read_owner_file(
+                path,
+                label="Telegram preference store",
+                maximum=1024 * 1024,
+            )
+            payload = strict_json_loads(raw, label="Telegram preference store")
+            if not isinstance(payload, dict):
+                raise SecureStateError("Telegram preference store must contain an object")
+            migrated = False
+            for identity, preferences in payload.items():
+                if not isinstance(identity, str) or not isinstance(preferences, dict):
+                    raise SecureStateError("Telegram preference store shape is invalid")
+                if identity.isdecimal():
+                    key = self._pseudonymizer.chat(int(identity))
+                    migrated = True
+                elif len(identity) == 64:
+                    try:
+                        bytes.fromhex(identity)
+                    except ValueError as exc:
+                        raise SecureStateError("Telegram preference identity is invalid") from exc
+                    key = identity
+                else:
+                    raise SecureStateError("Telegram preference identity is invalid")
+                if key in self.data or not set(preferences) <= {"stt_engine", "voice_lang"}:
+                    raise SecureStateError("Telegram preference store contains an ambiguous identity or field")
+                voice_lang = preferences.get("voice_lang")
+                stt_engine = preferences.get("stt_engine")
+                if voice_lang is not None and voice_lang not in VOICE_LANGS:
+                    raise SecureStateError("Telegram preference voice language is invalid")
+                if stt_engine is not None and stt_engine not in STT_ENGINES:
+                    raise SecureStateError("Telegram preference STT engine is invalid")
+                self.data[key] = dict(preferences)
+            if migrated:
+                self._flush()
+
+    def _key(self, chat_id: int) -> str:
+        return self._pseudonymizer.chat(chat_id)
 
     def voice_lang(self, chat_id: int) -> str:
-        value = (self.data.get(str(chat_id)) or {}).get("voice_lang", "")
+        value = (self.data.get(self._key(chat_id)) or {}).get("voice_lang", "")
         return value if value in VOICE_LANGS else VOICE_LANG
 
     def set_voice_lang(self, chat_id: int, lang: str) -> None:
-        self.data.setdefault(str(chat_id), {})["voice_lang"] = lang
+        if lang not in VOICE_LANGS:
+            return
+        self.data.setdefault(self._key(chat_id), {})["voice_lang"] = lang
         self._flush()
 
     def stt_engine(self, chat_id: int) -> str:
-        value = (self.data.get(str(chat_id)) or {}).get("stt_engine", "")
+        value = (self.data.get(self._key(chat_id)) or {}).get("stt_engine", "")
         return value if value in STT_ENGINES else STT_ENGINE_DEFAULT
 
     def set_stt_engine(self, chat_id: int, engine: str) -> None:
-        self.data.setdefault(str(chat_id), {})["stt_engine"] = engine
+        if engine not in STT_ENGINES:
+            return
+        self.data.setdefault(self._key(chat_id), {})["stt_engine"] = engine
         self._flush()
 
     def _flush(self) -> None:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(self.data, ensure_ascii=False, indent=1),
-                             encoding="utf-8")
+        atomic_write_owner(
+            self.path,
+            canonical_json(self.data),
+            label="Telegram preference store",
+        )
 
 
 def live_confirmations(pending: dict, chat_id: int, now: float) -> dict:
