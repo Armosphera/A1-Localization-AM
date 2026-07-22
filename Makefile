@@ -359,6 +359,7 @@ rc1-checksums:
 
 armsoft-mirror-test:
 	PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 $(PYTHON) -m pytest -q \
+		tests/test_armsoft_profile_admission.py \
 		tests/test_armsoft_source_modes.py \
 		tests/test_armsoft_online_api.py \
 		tests/test_armsoft_online_inbox.py \
