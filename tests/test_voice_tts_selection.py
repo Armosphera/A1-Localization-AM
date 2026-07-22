@@ -27,7 +27,7 @@ def _candidate(tmp_path: Path, mutate) -> tuple[Path, Path]:
 
 def test_selection_is_checksummed_and_production_fail_closed(capsys):
     selection, checksum = load_selection(SELECTION, CHECKSUM)
-    assert checksum == "60b032f1a226f47f82b0b7d95b207159ce24f878910bb8b90932a3f2f7018951"
+    assert checksum == "d48929a68abbded03ffb241a838c95d0aae8642ad3425a07890442e014c7cbdb"
     assert selection["production_defaults"] == {"hy": None, "ru": None, "ar": None, "en": None}
     assert selection["quality_policy"]["armenian_release_blocking"] is True
     assert selection["quality_policy"]["robotic_fallback_allowed"] is False

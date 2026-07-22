@@ -109,6 +109,26 @@
       "repository": "ResembleAI/chatterbox",
       "snapshot_sha": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
       "status": "development_evaluation_only"
+    },
+    {
+      "candidate_id": "k2fsa-omnivoice-armenian-evaluation",
+      "dataset_license": "not_documented_in_model_card",
+      "languages": [
+        "hy"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "production_eligible": false,
+      "promotion_blockers": [
+        "commercial_redistribution_or_provider_rights_evidence_missing",
+        "native_eastern_armenian_blind_listening_test_missing",
+        "finance_number_and_name_pronunciation_evidence_missing",
+        "exact_runtime_and_voice_reference_lock_missing",
+        "streaming_first_audio_and_linux_matrix_evidence_missing"
+      ],
+      "provider_kind": "local_model_pending",
+      "repository": "k2-fsa/OmniVoice",
+      "snapshot_sha": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4",
+      "status": "development_evaluation_only"
     }
   ],
   "commercially_blocked_models": [
@@ -127,14 +147,6 @@
       "reason": "Noncommercial weights are incompatible with the sellable A1 Suite distribution.",
       "repository": "facebook/mms-tts",
       "snapshot_sha": "44cc7fb408064ef9ea6e7c59130d88cac1274671"
-    },
-    {
-      "commercial_default_allowed": false,
-      "license": "CC-BY-NC-4.0",
-      "model_id": "k2fsa-omnivoice-public-weights",
-      "reason": "Evaluated 2026-07-22 in a sibling project (A1 AI): won a native-speaker listen test and an ASR round-trip intelligibility gate against Piper (14.3/0.0/28.6% WER vs 42.9/18.8/28.6% on matched sentences), zero-shot voice cloning from a short reference. Pre-trained weights are CC-BY-NC per the model card; the training/inference code is Apache-2.0 but the published weights cannot serve commercial customer traffic without a separate license from k2-fsa. Noncommercial weights are incompatible with the sellable A1 Suite distribution, same as boson-higgs-tts-3-public-weights and meta-mms-tts above.",
-      "repository": "k2-fsa/OmniVoice",
-      "snapshot_sha": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4"
     }
   ],
   "customer_production_enabled": false,
@@ -144,6 +156,7 @@
       "eleven-v3-armenian-evaluation"
     ],
     "sovereign": [
+      "k2fsa-omnivoice-armenian-evaluation",
       "avoice-armenian-evaluation",
       "piper-gor-v3-evaluation",
       "edmon-tts-nb2-evaluation",
