@@ -33,17 +33,17 @@ def _write_pins(tmp_path: Path, payload: dict) -> Path:
 def test_current_marketplace_registry_is_exact_pin_bound():
     messages = marketplace.validate(ROOT)
 
-    assert "marketplace admission registry valid: 4 integrated, 21 rejected" in messages
-    assert "marketplace integrated tiers: 2 default, 2 optional" in messages
+    assert "marketplace admission registry valid: 2 integrated, 2 held, 27 rejected" in messages
+    assert "marketplace integrated tiers: 2 default, 0 optional" in messages
 
 
 def test_admission_fails_when_the_exact_oca_pin_is_missing(tmp_path):
     pins = yaml.safe_load(marketplace.PINS.read_text(encoding="utf-8"))
     pins["certified_modules"] = [
-        item for item in pins["certified_modules"] if item["module"] != "auditlog"
+        item for item in pins["certified_modules"] if item["module"] != "report_xlsx"
     ]
 
-    with pytest.raises(marketplace.MarketplaceAdmissionError, match="not exact-pinned: auditlog"):
+    with pytest.raises(marketplace.MarketplaceAdmissionError, match="not exact-pinned: report_xlsx"):
         marketplace.validate(pins_path=_write_pins(tmp_path, pins))
 
 
@@ -73,16 +73,58 @@ def test_native_accounting_risk_cannot_be_admitted(tmp_path):
 
 def test_every_rejected_candidate_requires_a_stable_reason(tmp_path):
     payload = _registry()
-    payload["reviewed_candidates"][0]["reason"] = ""
+    payload["candidate_decisions"][0]["reason"] = ""
 
-    with pytest.raises(marketplace.MarketplaceAdmissionError, match="rejection reason is missing"):
+    with pytest.raises(marketplace.MarketplaceAdmissionError, match="decision reason is missing"):
         marketplace.validate(registry_path=_write_registry(tmp_path, payload))
 
 
 def test_reviewed_candidates_cannot_be_silently_duplicated(tmp_path):
     payload = _registry()
-    payload["reviewed_candidates"].append(copy.deepcopy(payload["reviewed_candidates"][0]))
-    payload["summary"]["rejected"] += 1
+    payload["candidate_decisions"].append(copy.deepcopy(payload["candidate_decisions"][0]))
+    payload["summary"]["reviewed"] += 1
 
     with pytest.raises(marketplace.MarketplaceAdmissionError, match="duplicate reviewed marketplace candidate"):
+        marketplace.validate(registry_path=_write_registry(tmp_path, payload))
+
+
+def test_every_current_ranked_module_must_have_a_disposition(tmp_path):
+    payload = _registry()
+    payload["candidate_decisions"] = [
+        item for item in payload["candidate_decisions"] if item["module"] != "hr_zk_attendance"
+    ]
+
+    with pytest.raises(marketplace.MarketplaceAdmissionError, match="ranked marketplace candidate lacks a disposition"):
+        marketplace.validate(registry_path=_write_registry(tmp_path, payload))
+
+
+def test_snapshot_hash_is_bound_by_the_registry(tmp_path):
+    payload = _registry()
+    payload["discovery_snapshot"]["canonical_entries_sha256"] = "0" * 64
+
+    with pytest.raises(marketplace.MarketplaceAdmissionError, match="snapshot hash drifted"):
+        marketplace.validate(registry_path=_write_registry(tmp_path, payload))
+
+
+def test_snapshot_path_cannot_escape_the_repository(tmp_path):
+    payload = _registry()
+    payload["discovery_snapshot"]["path"] = "../../outside.json"
+
+    with pytest.raises(marketplace.MarketplaceAdmissionError, match="unsafe marketplace snapshot path"):
+        marketplace.validate(registry_path=_write_registry(tmp_path, payload))
+
+
+def test_admitted_module_requires_complete_evidence(tmp_path):
+    payload = _registry()
+    del payload["admitted_modules"][0]["evidence"]["translation_inventory"]
+
+    with pytest.raises(marketplace.MarketplaceAdmissionError, match="evidence is incomplete for report_xlsx"):
+        marketplace.validate(registry_path=_write_registry(tmp_path, payload))
+
+
+def test_held_modules_cannot_silently_be_relabelled_rejected(tmp_path):
+    payload = _registry()
+    payload["candidate_decisions"][0]["disposition"] = "rejected"
+
+    with pytest.raises(marketplace.MarketplaceAdmissionError, match="held-module set drifted"):
         marketplace.validate(registry_path=_write_registry(tmp_path, payload))

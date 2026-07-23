@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-07-23T02:56:51Z",
+  "source_url": "https://apps.odoo.com/apps/modules/browse?order=Downloads&price=Free&series=19.0",
+  "filters": {
+    "series": "19.0",
+    "price": "Free",
+    "order": "Downloads"
+  },
+  "page": 1,
+  "page_size": 20,
+  "canonical_entries_sha256": "03b38cde35e0a99e9f77523da84171337159ddd77601a36c3664d401fb8ca5b2",
+  "entries": [
+    {
+      "rank": 1,
+      "module": "om_account_accountant",
+      "title": "Odoo 19 Accounting Community",
+      "publisher": "Odoo Mates , Walnut Software Solutions , …",
+      "total_downloads": 120897,
+      "last_month_downloads": 1548
+    },
+    {
+      "rank": 2,
+      "module": "mcp_server",
+      "title": "MCP Server",
+      "publisher": "much. Consulting",
+      "total_downloads": 3789,
+      "last_month_downloads": 1542
+    },
+    {
+      "rank": 3,
+      "module": "base_accounting_kit",
+      "title": "Odoo 19 Accounting for Community : Financial Report, PDC, Assets, Bank Reconciliation, Lock Dates",
+      "publisher": "Cybrosys Techno Solutions",
+      "total_downloads": 86920,
+      "last_month_downloads": 1222
+    },
+    {
+      "rank": 4,
+      "module": "it_hardware",
+      "title": "IT Hardware & Support",
+      "publisher": "Odoo S.A.",
+      "total_downloads": 13174,
+      "last_month_downloads": 577
+    },
+    {
+      "rank": 5,
+      "module": "web_responsive",
+      "title": "Web Responsive",
+      "publisher": "LasLabs , Tecnativa , …",
+      "total_downloads": 39664,
+      "last_month_downloads": 469
+    },
+    {
+      "rank": 6,
+      "module": "hide_menu_user",
+      "title": "Hide Any Menu User & Group Wise",
+      "publisher": "Cybrosys Techno Solutions",
+      "total_downloads": 20513,
+      "last_month_downloads": 454
+    },
+    {
+      "rank": 7,
+      "module": "ohrms_core",
+      "title": "Open HRMS Core",
+      "publisher": "Cybrosys Techno solutions",
+      "total_downloads": 81250,
+      "last_month_downloads": 431
+    },
+    {
+      "rank": 8,
+      "module": "auto_database_backup",
+      "title": "Automatic Database Backup To Local Server, Remote Server,Google Drive, Dropbox, Onedrive, Nextcloud and Amazon S3 Odoo19",
+      "publisher": "Cybrosys Techno Solutions",
+      "total_downloads": 25684,
+      "last_month_downloads": 396
+    },
+    {
+      "rank": 9,
+      "module": "atliis_duplicate_bom",
+      "title": "Duplicate Product with BOM",
+      "publisher": "Atliis 360",
+      "total_downloads": 457,
+      "last_month_downloads": 374
+    },
+    {
+      "rank": 10,
+      "module": "construction",
+      "title": "Construction Builder",
+      "publisher": "Odoo S.A.",
+      "total_downloads": 9642,
+      "last_month_downloads": 337
+    },
+    {
+      "rank": 11,
+      "module": "atliis_sale_invoice_follower_exclude",
+      "title": "Sale Invoice - Exclude Salesperson from Followers",
+      "publisher": "Atliis 360",
+      "total_downloads": 379,
+      "last_month_downloads": 337
+    },
+    {
+      "rank": 12,
+      "module": "stock_no_negative",
+      "title": "Stock Disallow Negative",
+      "publisher": "Akretion , Odoo Community Association (OCA)",
+      "total_downloads": 13928,
+      "last_month_downloads": 318
+    },
+    {
+      "rank": 13,
+      "module": "industry_real_estate",
+      "title": "Property Management",
+      "publisher": "Odoo S.A.",
+      "total_downloads": 8440,
+      "last_month_downloads": 312
+    },
+    {
+      "rank": 14,
+      "module": "auditlog",
+      "title": "Audit Log",
+      "publisher": "ABF OSIELL , Odoo Community Association (OCA)",
+      "total_downloads": 21783,
+      "last_month_downloads": 309
+    },
+    {
+      "rank": 15,
+      "module": "odoo_whatsapp_integration",
+      "title": "Whatsapp Odoo Integration",
+      "publisher": "Techspawn Solutions Pvt. Ltd.",
+      "total_downloads": 8302,
+      "last_month_downloads": 285
+    },
+    {
+      "rank": 16,
+      "module": "report_xlsx",
+      "title": "Base report xlsx",
+      "publisher": "ACSONE SA/NV , Creu Blanca , …",
+      "total_downloads": 36727,
+      "last_month_downloads": 284
+    },
+    {
+      "rank": 17,
+      "module": "odoo_dynamic_dashboard",
+      "title": "Odoo Dynamic Dashboard",
+      "publisher": "Cybrosys Techno Solutions",
+      "total_downloads": 15463,
+      "last_month_downloads": 268
+    },
+    {
+      "rank": 18,
+      "module": "hotel",
+      "title": "Hotel",
+      "publisher": "Odoo S.A.",
+      "total_downloads": 2748,
+      "last_month_downloads": 262
+    },
+    {
+      "rank": 19,
+      "module": "eh_account_suite",
+      "title": "Odoo 19 Community Accounting Pro",
+      "publisher": "ERP Heritage",
+      "total_downloads": 411,
+      "last_month_downloads": 259
+    },
+    {
+      "rank": 20,
+      "module": "hr_zk_attendance",
+      "title": "Biometric Device Integration",
+      "publisher": "Cybrosys Techno Solutions",
+      "total_downloads": 21713,
+      "last_month_downloads": 244
+    }
+  ]
+}
