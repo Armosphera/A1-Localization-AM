@@ -17,7 +17,13 @@ substitution.
   zero retention is an Enterprise capability.
 - **Sovereign candidates:** AVoice remains first for quality research. The exact
   Piper v3 model is now runnable and hash locked for listening-packet creation;
-  SpeechT5 candidates remain comparisons. None is production eligible.
+  SpeechT5 candidates remain comparisons. **A1Voice** (`a1voice-armenian-evaluation`)
+  now has a real in-process provider wired into the runtime (zero-shot cloning,
+  backed by the `k2-fsa/OmniVoice` CC-BY-NC-4.0 weights via the Apache-2.0
+  `omnivoice` loader — see `THIRD_PARTY_NOTICES.md`). It is evaluation-only: no
+  reference voice is digest-locked yet, the engine is not a hard runtime
+  dependency, and commercial use is gated on a separate grant from the model
+  authors. None is production eligible.
 
 The example manifest routes only Armenian. Russian, Arabic, and English are not
 silently mapped to it. A customer can add those languages only through their
@@ -52,3 +58,25 @@ mandatory. The local dual-architecture runtime gate now passes; native quality,
 real streaming first-audio, rights, and activation do not. Automated metrics
 and owner blanket approval cannot substitute for actual listening or provider
 evidence.
+
+### A1Voice remaining gates (owner / infrastructure actions)
+
+The A1Voice provider is wired and unit-tested, but the following are still open
+and cannot be produced by code review alone:
+
+1. **Commercial rights** — obtain a commercial grant from the `k2-fsa/OmniVoice`
+   authors (as was done for Boson/Higgs). Until on file, the candidate keeps the
+   `commercial_redistribution_or_provider_rights_evidence_missing` blocker.
+2. **Reference-voice lock** — enroll the production voice, then populate the
+   candidate's `artifacts` with the clip's exact SHA-256 so a route can pass
+   `runtime_voice_artifact_not_approved`.
+3. **Hard runtime + Linux cert** — promote the `omnivoice`/`torch` evaluation
+   extra into the certified runtime and re-run `make voice-tts-linux-certify`
+   for `linux/amd64` and `linux/arm64` (torch materially enlarges the dependency
+   closure — a deliberate, separate certification, not a metadata edit).
+4. **Native quality + finance-pronunciation + streaming latency** — run the
+   blind listening packet and the number/name pronunciation and first-audio
+   gates on real A1Voice output.
+5. **Signed activation** — the exact successor tuple and customer activation,
+   after 1–4. Only then may `production_eligible`/`customer_production_enabled`
+   move off `false`.

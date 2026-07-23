@@ -23,3 +23,27 @@ Distribution of the optional local image must include the exact dependency
 lock, applicable license texts, A1 integration source, and the corresponding
 source offer required by GPL components. This notice is inventory evidence,
 not legal advice or production approval.
+
+## A1Voice engine (evaluation only — not in the certified local image above)
+
+The A1Voice neural engine is registered as the `a1voice-armenian-evaluation`
+candidate and is **not** part of the certified Piper local image or its
+`runtime-lock.json`. It is installed separately for R&D and evaluation and is
+not a production default. Its evaluation extra pins:
+
+| Component | Version | License |
+| --- | --- | --- |
+| `omnivoice` | >=0.2.1 | Apache-2.0 (loader/runtime code) |
+| `torch` | 2.8.0 | BSD-3-Clause |
+| `torchaudio` | 2.8.0 | BSD-3-Clause |
+
+"A1Voice" is A1 Suite's product name for this engine. The model **weights** are
+the `k2-fsa/OmniVoice` snapshot
+`c5fdb5ccb189668d56333f77ba2629f4cd7535f4`, licensed **CC-BY-NC-4.0**. The
+non-commercial term is set upstream and is not waived by any internal policy
+change: commercial redistribution inside the sellable A1 Suite requires a
+separate commercial grant from the model authors. Until that grant is on file,
+the candidate keeps the
+`commercial_redistribution_or_provider_rights_evidence_missing` promotion
+blocker and cannot synthesize customer audio. This notice is inventory
+evidence, not legal advice or production approval.
