@@ -1,7 +1,7 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "product": "A1 Suite, built on Odoo Community 19",
-  "captured_on": "2026-07-19",
+  "captured_on": "2026-07-23",
   "source": {
     "publisher": "Odoo S.A.",
     "store_url": "https://apps.odoo.com/apps",
@@ -14,6 +14,12 @@
     "ranking_is_time_variant": true,
     "result_count_is_not_release_evidence": true,
     "purpose": "discovery_only"
+  },
+  "discovery_snapshot": {
+    "path": "data/governance/odoo_apps_marketplace_snapshot_20260723.json",
+    "canonical_entries_sha256": "03b38cde35e0a99e9f77523da84171337159ddd77601a36c3664d401fb8ca5b2",
+    "required_rank_coverage": 20,
+    "every_ranked_candidate_requires_disposition": true
   },
   "policy": {
     "refresh_cadence": "monthly_release_candidate_review",
@@ -37,13 +43,16 @@
     ],
     "required_gates": [
       "source_identity",
+      "complete_ranked_snapshot_disposition",
       "redistribution_license",
       "odoo_19_compatibility",
       "exact_commit_tree_and_content_pin",
       "dependency_inventory",
+      "runtime_profile_membership",
       "clean_install",
       "clone_upgrade",
       "armenian_translation_graph",
+      "sbom_license_binding",
       "security_and_acl_review",
       "finance_and_valuation_lockdown",
       "rollback",
@@ -55,7 +64,9 @@
       "module": "report_xlsx",
       "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/report_xlsx",
       "publisher": "Odoo Community Association (OCA)",
-      "observed_downloads": 36431,
+      "observed_rank": 16,
+      "observed_downloads": 36727,
+      "observed_last_month_downloads": 284,
       "disposition": "integrated",
       "risk_codes": [],
       "pin": {
@@ -67,13 +78,25 @@
         "maturity": "Mature",
         "distribution_tier": "default"
       },
+      "evidence": {
+        "install_profile": "default",
+        "install_harness_constant": "OCA_DEFAULT_MODULES",
+        "pack_manifest": "addons_a1/a1_suite_pack_core_operations/__manifest__.py",
+        "runtime_test": "addons_a1/a1_suite_pack_core_operations/tests/test_core_operations_pack.py",
+        "translation_inventory": "i18n/overlays/inventory.json",
+        "sbom": "bom/cyclonedx-sbom.generated.json",
+        "rollback_harness": "scripts/run_odoo_install_harness.py",
+        "finance_lockdown_test": "addons_a1/a1_suite_accounting_lockdown/tests/test_accounting_lockdown.py"
+      },
       "a1_boundary": "XLSX output may expose only reconciled operational or external-finance projections."
     },
     {
       "module": "web_responsive",
       "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/web_responsive",
       "publisher": "Odoo Community Association (OCA)",
-      "observed_downloads": 39182,
+      "observed_rank": 5,
+      "observed_downloads": 39664,
+      "observed_last_month_downloads": 469,
       "disposition": "integrated",
       "risk_codes": [],
       "pin": {
@@ -85,46 +108,84 @@
         "maturity": "Production/Stable",
         "distribution_tier": "default"
       },
+      "evidence": {
+        "install_profile": "default",
+        "install_harness_constant": "OCA_DEFAULT_MODULES",
+        "pack_manifest": "addons_a1/a1_suite_pack_core_operations/__manifest__.py",
+        "runtime_test": "addons_a1/a1_suite_pack_core_operations/tests/test_core_operations_pack.py",
+        "translation_inventory": "i18n/overlays/inventory.json",
+        "sbom": "bom/cyclonedx-sbom.generated.json",
+        "rollback_harness": "scripts/run_odoo_install_harness.py",
+        "finance_lockdown_test": "addons_a1/a1_suite_accounting_lockdown/tests/test_accounting_lockdown.py"
+      },
       "a1_boundary": "Backend responsiveness remains covered by the exact installed Armenian graph and browser QA."
-    },
+    }
+  ],
+  "candidate_decisions": [
     {
       "module": "auditlog",
       "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/auditlog",
-      "publisher": "Odoo Community Association (OCA)",
-      "observed_downloads": 21455,
-      "disposition": "integrated_optional",
-      "risk_codes": [],
-      "pin": {
-        "commit": "aa581560a2dccd3d266dbfbaff8ecac8934ba989",
-        "tree_sha": "ef33d7ee2607cbe40df5dc5b17ac6c651b1ba030",
-        "content_sha256": "41423f593a0179c2009d163d2e85e69f505d0c3cae9cbfd1bdb1d57668c9a725",
-        "manifest_version": "19.0.1.0.1",
-        "license": "AGPL-3",
-        "maturity": "Beta",
-        "distribution_tier": "optional"
-      },
-      "a1_boundary": "Optional rules must exclude raw Armsoft payload values, secrets, and unrestricted personal data."
+      "license": "AGPL-3",
+      "disposition": "held",
+      "reason_code": "beta_sensitive_capture_policy_not_certified",
+      "reason": "The exact OCA source is pinned, but the Beta module is deliberately absent from every runtime profile and no field-level policy yet proves exclusion of secrets, raw Armsoft values, or unrestricted personal data."
     },
     {
       "module": "stock_no_negative",
       "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/stock_no_negative",
-      "publisher": "Odoo Community Association (OCA)",
-      "observed_downloads": 13891,
-      "disposition": "integrated_optional",
-      "risk_codes": [],
-      "pin": {
-        "commit": "a239308827c924879d2e67ff52892a8a6324fae3",
-        "tree_sha": "d4716a9fdc93bb4daed1c5e0692cf494496fb2f8",
-        "content_sha256": "7ef6398889609ccfc6993bf5f915342cb68327ae72ab19dbd5665290a0b761cf",
-        "manifest_version": "19.0.1.0.0",
-        "license": "AGPL-3",
-        "maturity": "Beta",
-        "distribution_tier": "optional"
-      },
-      "a1_boundary": "Customer activation requires warehouse fit-gap and preserves zero native valuation or accounting writes."
-    }
-  ],
-  "reviewed_candidates": [
+      "license": "AGPL-3",
+      "disposition": "held",
+      "reason_code": "optional_armenian_translation_not_certified",
+      "reason": "The exact OCA source passes the optional operational harness, but it is absent from the exact Armenian translation graph and therefore is not admitted to the sellable product yet."
+    },
+    {
+      "module": "atliis_duplicate_bom",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/atliis_duplicate_bom",
+      "license": "OPL-1",
+      "disposition": "rejected",
+      "reason_code": "redistribution_prohibited",
+      "reason": "The official detail page reports OPL-1, which prohibits redistributing or selling copies as part of A1 Suite."
+    },
+    {
+      "module": "atliis_sale_invoice_follower_exclude",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/atliis_sale_invoice_follower_exclude",
+      "license": "LGPL-3",
+      "disposition": "rejected",
+      "reason_code": "unpinned_third_party_source",
+      "reason": "The app is not in the exact OCA source lock and has no A1-certified source, dependency, install, upgrade, translation, security, or rollback evidence."
+    },
+    {
+      "module": "odoo_whatsapp_integration",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/odoo_whatsapp_integration",
+      "license": "LGPL-3",
+      "disposition": "rejected",
+      "reason_code": "duplicate_external_channel_surface",
+      "reason": "It is an unpinned credential-bearing WhatsApp surface that would bypass A1's customer-bound signed activation, privacy minimization, retention, and provider controls."
+    },
+    {
+      "module": "odoo_dynamic_dashboard",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/odoo_dynamic_dashboard",
+      "license": "AGPL-3",
+      "disposition": "rejected",
+      "reason_code": "unpinned_broad_model_analytics",
+      "reason": "The unpinned dashboard has no certified model allowlist, company isolation, bounded-query, translation, source, upgrade, or finance-lockdown evidence."
+    },
+    {
+      "module": "eh_account_suite",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/eh_account_suite",
+      "license": "LGPL-3",
+      "disposition": "rejected",
+      "reason_code": "native_accounting",
+      "reason": "Its advertised accounting, reconciliation, payments, assets, budgeting, statements, and AI finance scope conflicts with A1's import-only finance boundary."
+    },
+    {
+      "module": "hr_zk_attendance",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/hr_zk_attendance",
+      "license": "AGPL-3",
+      "disposition": "rejected",
+      "reason_code": "uncertified_biometric_integration",
+      "reason": "Biometric device and employee-data processing requires a separate privacy, device-security, retention, customer, and Armenian labor-domain certification."
+    },
     {
       "module": "synconics_bi_dashboard",
       "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/synconics_bi_dashboard",
@@ -295,21 +356,32 @@
     }
   ],
   "summary": {
-    "admitted": 4,
+    "ranked_candidates_dispositioned": 20,
+    "admitted": 2,
     "admitted_default": 2,
-    "admitted_optional": 2,
-    "rejected": 21,
+    "admitted_optional": 0,
+    "held": 2,
+    "rejected": 27,
+    "reviewed": 29,
+    "held_by_reason": {
+      "beta_sensitive_capture_policy_not_certified": 1,
+      "optional_armenian_translation_not_certified": 1
+    },
     "rejected_by_reason": {
       "arbitrary_database_query": 1,
       "broad_crud_and_model_exposure": 1,
       "destructive_admin_surface": 1,
+      "duplicate_external_channel_surface": 1,
       "duplicate_privileged_backup_surface": 1,
       "enterprise_dependency": 6,
-      "native_accounting": 5,
+      "native_accounting": 6,
       "native_accounting_and_payroll": 2,
-      "redistribution_prohibited": 1,
+      "redistribution_prohibited": 2,
       "redundant_branding_control": 2,
-      "redundant_security_control": 1
+      "redundant_security_control": 1,
+      "uncertified_biometric_integration": 1,
+      "unpinned_broad_model_analytics": 1,
+      "unpinned_third_party_source": 1
     }
   }
 }

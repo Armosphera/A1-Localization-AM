@@ -412,6 +412,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_fetch_oca.py \
     tests/test_oca_module_policy.py \
     tests/test_marketplace_admission.py \
+    tests/test_marketplace_snapshot_capture.py \
     tests/test_oca_sign_candidate_audit.py \
     tests/test_governed_configuration.py \
     tests/test_v08_odoo_install_harness.py \
@@ -552,6 +553,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_fetch_oca.py \
     tests/test_oca_module_policy.py \
     tests/test_marketplace_admission.py \
+    tests/test_marketplace_snapshot_capture.py \
     tests/test_oca_sign_candidate_audit.py \
     tests/test_governed_configuration.py \
     tests/test_v08_odoo_install_harness.py \

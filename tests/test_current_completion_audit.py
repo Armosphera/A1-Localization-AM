@@ -49,21 +49,32 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["armenian_linguistic_delta"]["repair_count"] == 118
     assert state["oca_tiers"] == {"default": 14, "held": 10, "optional": 21}
     assert state["marketplace"]["summary"] == {
-        "admitted": 4,
+        "ranked_candidates_dispositioned": 20,
+        "admitted": 2,
         "admitted_default": 2,
-        "admitted_optional": 2,
-        "rejected": 21,
+        "admitted_optional": 0,
+        "held": 2,
+        "rejected": 27,
+        "reviewed": 29,
+        "held_by_reason": {
+            "beta_sensitive_capture_policy_not_certified": 1,
+            "optional_armenian_translation_not_certified": 1,
+        },
         "rejected_by_reason": {
             "arbitrary_database_query": 1,
             "broad_crud_and_model_exposure": 1,
             "destructive_admin_surface": 1,
+            "duplicate_external_channel_surface": 1,
             "duplicate_privileged_backup_surface": 1,
             "enterprise_dependency": 6,
-            "native_accounting": 5,
+            "native_accounting": 6,
             "native_accounting_and_payroll": 2,
-            "redistribution_prohibited": 1,
+            "redistribution_prohibited": 2,
             "redundant_branding_control": 2,
             "redundant_security_control": 1,
+            "uncertified_biometric_integration": 1,
+            "unpinned_broad_model_analytics": 1,
+            "unpinned_third_party_source": 1,
         },
     }
     tuple_exists = (ROOT / state["signed_tuple_path"]).is_file()
@@ -284,9 +295,10 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert "11,619" not in joined
     assert "generic builder deferred" in joined.lower()
     assert "Popularity is discovery input, not admission evidence" in joined
-    assert "CERTIFIED DISCOVERY BASELINE" in joined
-    assert "4 popular free OCA modules" in joined
-    assert "21 high-visibility candidates" in joined
+    assert "EVIDENCE-BOUND DISCOVERY BASELINE" in joined
+    assert "All 20 modules on the current ranked page" in joined
+    assert "2 popular free OCA modules" in joined
+    assert "2 are held and 27 are rejected" in joined
     assert "Odoo Apps marketplace admission | **PASS**" in joined
     assert "EXPLICIT SANDBOX RUNNER + SIGNED PROJECTION + ACTIVATION CERTIFIER / LIVE HOLD" in joined
     assert "no production receipt exists" in joined.lower()
