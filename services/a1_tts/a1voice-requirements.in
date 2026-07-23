@@ -1,0 +1,15 @@
+# A1Voice Linux runtime — DIRECT declared dependencies (certification gate 3).
+#
+# This is the direct-pin input, NOT a resolved lock. Before a real A1Voice
+# certification, compile this to a1voice-requirements.lock on the target Linux
+# host (pip-compile / uv pip compile, both architectures) and replace the
+# a1voice ROUTE_PROFILE dependency_licenses in linux_certification.py with the
+# resolved transitive closure and its licenses.
+#
+# The model weights (k2-fsa/OmniVoice revision c5fdb5ccb189668d56333f77ba2629f4cd7535f4,
+# CC-BY-NC-4.0) are provisioned into the read-only voice mount separately under
+# the owner-attested commercial grant — they are never installed from an index
+# and the certification runs with networking disabled.
+omnivoice>=0.2.1
+torch==2.8.0
+torchaudio==2.8.0

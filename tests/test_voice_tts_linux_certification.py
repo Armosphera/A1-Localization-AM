@@ -6,11 +6,14 @@ from pathlib import Path
 import pytest
 from a1_voice_tts import VoiceTTSError
 from a1_voice_tts.linux_certification import (
+    ROUTE_PROFILES,
     digest,
+    expected_lock,
     load_lock,
     runtime_tree_sha256,
     validate_matrix_receipt,
     validate_probe_receipt,
+    write_lock,
 )
 
 from scripts.run_voice_tts_linux_certification import main
@@ -96,6 +99,32 @@ def test_probe_and_matrix_receipts_reject_quality_or_production_bypass():
     promoted["quality_certified"] = True
     with pytest.raises(VoiceTTSError, match="tts_linux_matrix_receipt_invalid"):
         validate_matrix_receipt(promoted, lock=lock, lock_sha256=lock_sha256)
+
+
+def test_a1voice_profile_lock_and_receipt_validate(tmp_path):
+    # The a1voice profile is selectable but NOT the live lock (piper is). Build
+    # an a1voice lock in a temp path and prove the governance validates it.
+    lock_path = tmp_path / "a1voice-lock.json"
+    checksum_path = tmp_path / "a1voice-lock.sha256"
+    write_lock(ROOT, lock_path, checksum_path, candidate_id="a1voice-armenian-evaluation")
+    lock, lock_sha256 = load_lock(ROOT, lock_path, checksum_path)
+    assert lock["candidate_id"] == "a1voice-armenian-evaluation"
+    assert lock["voice_ref_sha256"] == ROUTE_PROFILES["a1voice-armenian-evaluation"]["artifacts"]["voice_ref_sha256"]
+    assert lock["production_enabled"] is False and lock["quality_certified"] is False
+
+    for platform_name in lock["expected_architectures"]:
+        probe = _probe(lock, lock_sha256, platform_name)
+        probe["provider"] = "a1voice_local"  # must match the a1voice profile
+        validate_probe_receipt(probe, lock=lock, lock_sha256=lock_sha256, platform_name=platform_name)
+        # a piper receipt against the a1voice lock is rejected
+        wrong = dict(probe, provider="piper_local")
+        with pytest.raises(VoiceTTSError, match="tts_linux_probe_receipt_invalid"):
+            validate_probe_receipt(wrong, lock=lock, lock_sha256=lock_sha256, platform_name=platform_name)
+
+
+def test_expected_lock_rejects_unknown_candidate():
+    with pytest.raises(VoiceTTSError, match="tts_linux_candidate_unknown"):
+        expected_lock(ROOT, candidate_id="not-a-real-candidate")
 
 
 def test_lock_checksum_or_source_drift_is_rejected(tmp_path):

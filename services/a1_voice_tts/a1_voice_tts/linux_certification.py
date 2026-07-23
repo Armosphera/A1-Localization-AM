@@ -25,8 +25,43 @@ DEPENDENCY_LICENSES = {
     "piper-tts": {"license": "GPL-3.0-or-later", "version": "1.5.0"},
     "protobuf": {"license": "BSD-3-Clause", "version": "7.35.1"},
 }
+# A1Voice DIRECT declared runtime deps only. The full resolved transitive
+# closure (torch pulls many) is produced by pip-compile on the target Linux
+# host and replaces this before a real a1voice certification; this profile is
+# never the live runtime-lock until then.
+A1VOICE_DEPENDENCY_LICENSES = {
+    "numpy": {"license": "BSD-3-Clause", "version": "2.5.1"},
+    "omnivoice": {"license": "Apache-2.0", "version": "0.2.1"},
+    "torch": {"license": "BSD-3-Clause", "version": "2.8.0"},
+    "torchaudio": {"license": "BSD-3-Clause", "version": "2.8.0"},
+}
 HEX64_RE = re.compile(r"[0-9a-f]{64}\Z")
 MAX_LOCK_BYTES = 256 * 1024
+
+DEFAULT_CANDIDATE = "piper-gor-v3-evaluation"
+# Per-route certification profiles. Piper is the live/default local route; the
+# a1voice profile lets the same governance validate an A1Voice receipt once the
+# route is built and certified. Selecting a profile does NOT certify it.
+ROUTE_PROFILES: dict[str, dict[str, Any]] = {
+    "piper-gor-v3-evaluation": {
+        "provider": "piper_local",
+        "requirements": "services/a1_tts/requirements.lock",
+        "dependency_licenses": DEPENDENCY_LICENSES,
+        "artifacts": {
+            "config_sha256": "955e32363a4636fa13ca6b0cf70d12ac2f2745470b026e0919cd33d5f82cb19c",
+            "model_sha256": "1c91fc33fecbbfc6b7921f9d11fd7487a859053a3a1987147f5c361155b89e7c",
+        },
+    },
+    "a1voice-armenian-evaluation": {
+        "provider": "a1voice_local",
+        "requirements": "services/a1_tts/a1voice-requirements.in",
+        "dependency_licenses": A1VOICE_DEPENDENCY_LICENSES,
+        "artifacts": {
+            "model_revision": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4",
+            "voice_ref_sha256": "2cb1e1d13990d0bddea7a5f9961315830399f6c34fd920965a447c9c192fb23f",
+        },
+    },
+}
 
 
 def canonical_json(payload: Any) -> bytes:
@@ -54,6 +89,7 @@ def runtime_tree_manifest(root: Path) -> list[dict[str, Any]]:
         "services/a1_tts/VERSION",
         "services/a1_tts/requirements.in",
         "services/a1_tts/requirements.lock",
+        "services/a1_tts/a1voice-requirements.in",
         "services/a1_tts/server.py",
         "packaging/voice_tts_linux/selection.json",
         "packaging/voice_tts_linux/selection.sha256",
@@ -76,21 +112,22 @@ def runtime_tree_sha256(root: Path) -> str:
     return digest(runtime_tree_manifest(root))
 
 
-def expected_lock(root: Path) -> dict[str, Any]:
+def expected_lock(root: Path, candidate_id: str = DEFAULT_CANDIDATE) -> dict[str, Any]:
+    profile = ROUTE_PROFILES.get(candidate_id)
+    if profile is None:
+        raise VoiceTTSError("tts_linux_candidate_unknown")
     selection = _regular_bytes(root / "packaging/voice_tts_linux/selection.json", maximum_bytes=256 * 1024)
     manifest = _regular_bytes(
         root / "packaging/voice_tts_linux/voice-manifest.example.json",
         maximum_bytes=256 * 1024,
     )
-    requirements = _regular_bytes(root / "services/a1_tts/requirements.lock", maximum_bytes=2 * 1024 * 1024)
+    requirements = _regular_bytes(root / profile["requirements"], maximum_bytes=2 * 1024 * 1024)
     return {
         "base_image": BASE_IMAGE,
-        "candidate_id": "piper-gor-v3-evaluation",
-        "config_sha256": "955e32363a4636fa13ca6b0cf70d12ac2f2745470b026e0919cd33d5f82cb19c",
-        "dependency_licenses": DEPENDENCY_LICENSES,
+        "candidate_id": candidate_id,
+        "dependency_licenses": profile["dependency_licenses"],
         "expected_architectures": EXPECTED_ARCHITECTURES,
         "manifest_sha256": hashlib.sha256(manifest).hexdigest(),
-        "model_sha256": "1c91fc33fecbbfc6b7921f9d11fd7487a859053a3a1987147f5c361155b89e7c",
         "production_enabled": False,
         "quality_certified": False,
         "requirements_sha256": hashlib.sha256(requirements).hexdigest(),
@@ -107,11 +144,14 @@ def expected_lock(root: Path) -> dict[str, Any]:
         "selection_sha256": hashlib.sha256(selection).hexdigest(),
         "service": "a1_voice_tts_linux",
         "status": "development_candidate_quality_hold",
+        **profile["artifacts"],
     }
 
 
-def write_lock(root: Path, lock_path: Path, checksum_path: Path) -> str:
-    raw = canonical_json(expected_lock(root))
+def write_lock(
+    root: Path, lock_path: Path, checksum_path: Path, candidate_id: str = DEFAULT_CANDIDATE
+) -> str:
+    raw = canonical_json(expected_lock(root, candidate_id))
     lock_path.write_bytes(raw)
     checksum = hashlib.sha256(raw).hexdigest()
     checksum_path.write_text(f"{checksum}  {lock_path.name}\n", encoding="ascii")
@@ -126,13 +166,18 @@ def load_lock(root: Path, lock_path: Path, checksum_path: Path) -> tuple[dict[st
         payload = json.loads(raw.decode("utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise VoiceTTSError("tts_linux_lock_invalid") from exc
-    if expected_checksum != f"{actual}  {lock_path.name}\n" or payload != expected_lock(root):
+    candidate_id = payload.get("candidate_id") if isinstance(payload, dict) else None
+    if candidate_id not in ROUTE_PROFILES:
+        raise VoiceTTSError("tts_linux_lock_mismatch")
+    if expected_checksum != f"{actual}  {lock_path.name}\n" or payload != expected_lock(root, candidate_id):
         raise VoiceTTSError("tts_linux_lock_mismatch")
     return payload, actual
 
 
 def validate_probe_receipt(receipt: Any, *, lock: dict[str, Any], lock_sha256: str, platform_name: str) -> None:
     architecture = lock["expected_architectures"].get(platform_name)
+    profile = ROUTE_PROFILES.get(lock.get("candidate_id"))
+    expected_provider = profile["provider"] if profile else None
     if (
         not isinstance(receipt, dict)
         or receipt.get("schema_version") != 1
@@ -142,7 +187,8 @@ def validate_probe_receipt(receipt: Any, *, lock: dict[str, Any], lock_sha256: s
         or receipt.get("uid") != 65534
         or receipt.get("gid") != 65534
         or receipt.get("candidate_id") != lock["candidate_id"]
-        or receipt.get("provider") != "piper_local"
+        or expected_provider is None
+        or receipt.get("provider") != expected_provider
         or receipt.get("selection_sha256") != lock["selection_sha256"]
         or receipt.get("manifest_sha256") != lock["manifest_sha256"]
         or receipt.get("lock_sha256") != lock_sha256

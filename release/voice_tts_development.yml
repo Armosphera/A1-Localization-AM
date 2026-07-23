@@ -6,8 +6,8 @@ selection:
   sha256: 4c81dea868971eaefb2adda616e57fa259f3f3b7efd680c46fb366e6d5000c01
 runtime_lock:
   path: packaging/voice_tts_linux/runtime-lock.json
-  sha256: b7a5c4de76d83788e9941c92fce01fe21463976d8d4f48a53615573bd3845127
-  runtime_tree_sha256: 4c2efe59da9bf2715c68f417b4a4f61179ff41fc418bb6c0d4bacc0445308fd0
+  sha256: 7044731bdb5cb46284a091501167ddacac971fe0f4bf4be5be4bf38973ca5f0e
+  runtime_tree_sha256: 9965eadebb8cc8a7583cf554020c731737d7106796624952f1db5fa3748349f5
 linux_certification:
   status: pass_dual_arch_linux_runtime_candidate
   matrix_receipt_sha256: 67c484090ff001b221834cc892eb34cd5906faf560b9e75f0f33d002aed91dd4
