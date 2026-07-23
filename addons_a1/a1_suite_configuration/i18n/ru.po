@@ -1137,3 +1137,13 @@ msgstr "Складские перемещения"
 #: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_field__field_type__boolean
 msgid "Yes/No"
 msgstr "Да/Нет"
+
+#. module: a1_suite_configuration
+#: model:ir.module.module,shortdesc:base.module_a1_suite_configuration
+msgid "A1 Governed Configuration"
+msgstr "Управляемая конфигурация A1"
+
+#. module: a1_suite_configuration
+#: model:ir.module.module,summary:base.module_a1_suite_configuration
+msgid "Owner-approved operational custom fields without arbitrary code or accounting access."
+msgstr "Операционные настраиваемые поля с утверждением владельцем, без произвольного кода и доступа к бухгалтерским функциям."

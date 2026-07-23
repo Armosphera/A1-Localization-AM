@@ -122,3 +122,11 @@ msgstr "Квитанции блокировки складского учета 
 #: code:addons/a1_suite_stock_account_lockdown/models/receipt.py:0
 msgid "Stock lockdown receipts are system-generated."
 msgstr "Квитанции блокировки складского учета создаются системой."
+
+#. module: a1_suite_stock_account_lockdown
+msgid "A1 Suite Stock Accounting Lockdown"
+msgstr "Блокировка складского учета A1 Suite"
+
+#. module: a1_suite_stock_account_lockdown
+msgid "Keeps order and warehouse flows while disabling native valuation"
+msgstr "Сохраняет потоки заказов и склада, отключая внутреннюю оценку Odoo"
