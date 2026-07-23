@@ -51,6 +51,7 @@ from .hybrid_trace_publication import (
     validate_hybrid_publication_evidence,
     write_hybrid_publication_activation,
 )
+from .journal_export import build_canonical_journal, export_canonical_journal
 from .models import (
     CursorState,
     Entity,
@@ -300,6 +301,7 @@ __all__ = [
     "admit_profile_request",
     "application_pipeline_runner_from_env",
     "certify_principal",
+    "build_canonical_journal",
     "compare_hybrid_controls",
     "build_hybrid_trace_projection",
     "database_identity_sha256",
@@ -310,6 +312,7 @@ __all__ = [
     "enqueue_daily_online_from_env",
     "enqueue_daily_online_pipeline_from_env",
     "evaluate_profile_admission",
+    "export_canonical_journal",
     "issue_activation_receipt",
     "issue_hybrid_publication_activation",
     "issue_online_activation_receipt",

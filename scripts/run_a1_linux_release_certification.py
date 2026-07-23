@@ -66,6 +66,7 @@ SUPPORT_PATHS = {
     "distribution_validator_sha256": Path("scripts/validate_distribution_bundle.py"),
     "install_config_sha256": Path("packaging/odoo_install_test/odoo-install-test.conf"),
     "install_script_sha256": Path("packaging/odoo_install_test/install-full-suite.sh"),
+    "onprem_backup_sha256": Path("scripts/backup_onprem_compose.py"),
     "recovery_harness_sha256": Path("scripts/run_odoo_install_harness.py"),
     "release_tuple_validator_sha256": Path("scripts/a1_release_tuple.py"),
     "runner_sha256": Path("scripts/run_a1_linux_release_certification.py"),

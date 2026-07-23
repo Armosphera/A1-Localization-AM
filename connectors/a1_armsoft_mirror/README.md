@@ -51,6 +51,26 @@ reconciliation, runtime proof, and separate activation are certified. See
 `docs/armsoft_connection_modes.md` and
 `data/governance/armsoft_source_modes_v1.json`.
 
+## Canonical journal handoff
+
+`make armsoft-journal-export` converts only the latest fully reconciled,
+published SQL-mirror snapshot into the CSV contract accepted by A1's external
+finance staging wizard. It is customer-neutral: the operator supplies the
+owner-only mirror database, exact profile ID, new private output directory,
+and company currency. The exporter has no default customer path and never
+opens an Armsoft connection itself.
+
+Each row carries exact `fBASE`, `fTRANS`, both `fDBCR` sides, normalized entity
+and lineage hashes, the exact document link, and the non-ambiguous partner and
+analytic projection. A newer failed synchronization, a failed or missing
+reconciliation, duplicate source identity, lossy multi-partner/dimension
+projection, missing account/document lineage, existing output directory,
+unsafe path, or malformed amount fails the entire export. It never produces a
+partial accepted journal. Outputs are atomically published under an owner-only
+directory as mode-`0600` CSV/receipt files; spreadsheet-formula prefixes are
+escaped and counted. The handoff creates no native Odoo accounting records and
+does not replace the immutable mirror or its trace APIs.
+
 Version 0.10.0 added a separate, append-only hybrid trace candidate ledger. It
 accepts no balances, journal amounts, or P&L projection from REST. A candidate
 is created only after the complete unfiltered transaction window matches the

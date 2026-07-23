@@ -68,4 +68,16 @@ Reapply the firewall command after host or Docker restart before starting Odoo. 
 
 ## Backup and certification
 
-Stop or quiesce Odoo before taking the coordinated database and filestore backup. Run `scripts/backup.sh` with encrypted-at-rest storage asserted, preserve the exact signed distribution archive in the backup, and restore it on the same native Linux target with `make a1-linux-site-certify`. A UAT receipt proves this profile on the reference VM; only an actual customer production-site receipt can close the production-site gate.
+Use `make a1-onprem-compose-backup` for this profile. The command quiesces the
+running Odoo service itself, acquires PostgreSQL through `docker exec` without
+publishing port 5432, snapshots the database-specific directory from the named
+filestore volume, seals both with the exact signed distribution archive and
+secret-free configuration snapshot, and restores the prior Odoo service state.
+It must run on the native Linux host with owner-only configuration and
+encrypted-at-rest backup storage; see `docs/backup_restore_dr_runbook.md` for
+the exact environment variables.
+
+Restore the resulting actual backup on the same native Linux target with
+`make a1-linux-production-certify`. A UAT receipt proves this profile on the
+reference VM; only an actual customer production-site receipt can close the
+production-site gate, and that receipt never approves H4 go-live by itself.

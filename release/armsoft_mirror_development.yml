@@ -218,8 +218,8 @@ connector:
     driver: FreeTDS
     status: pass_value_free_native_linux_matrix
     lock_sha256: 2e72e151c3d18f49a3986fbf7aa6c482428ff359b34e21f9a76ee61f0c85536e
-    connector_tree_sha256: ce84f355e97e04fcff6c0bde77a7be97cd5dbaa5f4b738a8a98fd0f8316d1f8c
-    matrix_receipt_sha256: 817a0756ae0a1d5bc8c8e1b2a1dbcdcc93b64456b45c47882f7f0669539dd2d0
+    connector_tree_sha256: 2cf3d8a90dadd4077f7b851a4210400da8753e29d099b367ca1440e252cea31b
+    matrix_receipt_sha256: a9ff02a192962a2d21284a611a2750a95d106eb1e0993d00e2add0c7f9d4818e
     generic_value_free_matrix_evidence_present: true
     source_connection_attempted: false
     private_data_emitted: false

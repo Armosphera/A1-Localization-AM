@@ -31,6 +31,11 @@ make a1-linux-production-certify \
   A1_LINUX_BACKUP_DIR=/secure/a1-backups/site-backup
 ```
 
+For the hardened on-prem Compose profile, create that actual backup first with
+`make a1-onprem-compose-backup`. The Linux certification lock binds the Compose
+acquisition implementation as well as the restore engine, so an unreviewed
+backup-path change invalidates certification before Docker restoration starts.
+
 The command derives a value-free target database and a sibling owner-only
 evidence directory from the backup manifest hash. It never derives names from
 the customer, site, operator, or source database. Revalidate the same receipt

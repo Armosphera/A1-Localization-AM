@@ -2,6 +2,9 @@ services:
   db:
     image: ${A1_TRANSLATION_POSTGRES_IMAGE:-postgres:16.14@sha256:17e67d7b9890c99b055ba1e0d5c5be4ec27c9d3a72bda32db24a5e5d8a85af0c}
 
+  odoo-seed-lockdown:
+    image: ${A1_TRANSLATION_ODOO_IMAGE:-odoo:19@sha256:f54272f31d5f77e4146b887efb3761c98480317daf687e4b4b5e76ed8bcc08c5}
+
   odoo-runtime-uat:
     image: a1-suite-translation-runtime:uat-local
     build:

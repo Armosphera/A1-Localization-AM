@@ -10,7 +10,15 @@ Conclusion: production backup is approved only after canonical verification and 
 - Secret-free deployed configuration snapshot.
 - MCP audit export and Legal RAG document/metadata export when enabled.
 
-`scripts/backup.sh` requires an explicit quiesce assertion and encrypted-at-rest storage assertion. `scripts/backup_restore.py` creates owner-only immutable evidence, rejects unsafe archive paths and undeclared payloads, and never overwrites a backup or restore target.
+`make a1-onprem-compose-backup` is the required acquisition path for the
+hardened named-volume Compose deployment. It verifies the exact Compose
+identity, quiesces and later restores Odoo, keeps PostgreSQL unexposed, and
+fails closed around partial database or filestore acquisition.
+`scripts/backup.sh` remains the lower-level path for deployments with a
+host-visible filestore and requires explicit quiesce and encrypted-at-rest
+storage assertions. `scripts/backup_restore.py` creates owner-only immutable
+evidence, rejects unsafe archive paths and undeclared payloads, and never
+overwrites a backup or restore target.
 
 ## Retention
 

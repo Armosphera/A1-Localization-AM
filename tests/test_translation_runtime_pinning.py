@@ -24,6 +24,7 @@ def test_translation_runtime_defaults_match_release_tuple_images() -> None:
     runtime = matrix["optional_docker_runtime"]
 
     assert _default_image(compose["services"]["db"]["image"]) == runtime["postgres_image"]
+    assert _default_image(compose["services"]["odoo-seed-lockdown"]["image"]) == runtime["odoo_image"]
     assert (
         _default_image(compose["services"]["odoo-runtime-uat"]["build"]["args"]["ODOO_BASE_IMAGE"])
         == runtime["odoo_image"]

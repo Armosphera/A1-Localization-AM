@@ -94,6 +94,7 @@ python3 -m py_compile \
   scripts/backup_restore.py \
   scripts/validate_armsoft_source_modes.py \
   scripts/validate_armsoft_mirror.py \
+  scripts/export_armsoft_canonical_journal.py \
   scripts/build_armsoft_trace_h2_packet.py \
   scripts/armsoft_gate_evidence.py \
   scripts/armsoft_release_tuple.py \
@@ -433,6 +434,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_armsoft_online_sync.py \
     tests/test_armsoft_online_scheduler.py \
     tests/test_armsoft_online_activation.py \
+    tests/test_armsoft_journal_export.py \
     tests/test_armsoft_mirror.py \
     tests/test_armsoft_activation.py \
     tests/test_armsoft_source.py \
@@ -477,6 +479,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_armsoft_hybrid_trace_publication.py \
     tests/test_assemble_default_addons.py \
     tests/test_backup_restore.py \
+    tests/test_onprem_compose_backup.py \
     tests/test_bank_linux_certification.py \
     tests/test_capture_legal_source_rights.py \
     tests/test_ci_test_list_complete.py \
@@ -571,6 +574,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_armsoft_online_sync.py \
     tests/test_armsoft_online_scheduler.py \
     tests/test_armsoft_online_activation.py \
+    tests/test_armsoft_journal_export.py \
     tests/test_armsoft_mirror.py \
     tests/test_armsoft_activation.py \
     tests/test_armsoft_source.py \
@@ -615,6 +619,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_armsoft_hybrid_trace_publication.py \
     tests/test_assemble_default_addons.py \
     tests/test_backup_restore.py \
+    tests/test_onprem_compose_backup.py \
     tests/test_bank_linux_certification.py \
     tests/test_capture_legal_source_rights.py \
     tests/test_ci_test_list_complete.py \
