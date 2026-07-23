@@ -36,7 +36,7 @@
     "linux/amd64": "x86_64",
     "linux/arm64": "aarch64"
   },
-  "manifest_sha256": "876874cf1b2831f01283c2cac619c1f7d12221c221e7d1930d4bbeaa83f2f510",
+  "manifest_sha256": "81b2361f25efb42166982d44799021a010a5f4b84304b1580fd916c6f98239dc",
   "model_sha256": "1c91fc33fecbbfc6b7921f9d11fd7487a859053a3a1987147f5c361155b89e7c",
   "production_enabled": false,
   "quality_certified": false,
@@ -51,9 +51,9 @@
     "run_as_uid": 65534,
     "voice_mount_read_only": true
   },
-  "runtime_tree_sha256": "5f8cbbe70818924961eadddc3206449169708871c19be7b1c0a80c371265f67c",
+  "runtime_tree_sha256": "4c2efe59da9bf2715c68f417b4a4f61179ff41fc418bb6c0d4bacc0445308fd0",
   "schema_version": 1,
-  "selection_sha256": "1a3db4f9ebb9856d6da7fff561eb5017f444c7769e776e3c4bd4fd00b30a8fc3",
+  "selection_sha256": "4c81dea868971eaefb2adda616e57fa259f3f3b7efd680c46fb366e6d5000c01",
   "service": "a1_voice_tts_linux",
   "status": "development_candidate_quality_hold"
 }

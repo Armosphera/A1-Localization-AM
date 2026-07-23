@@ -81,7 +81,10 @@ EXPECTED_CANDIDATES = {
         "status": "development_evaluation_only",
     },
     "a1voice-armenian-evaluation": {
-        "artifacts": None,
+        "artifacts": {
+            "voice_ref_path": "voices/samvel.wav",
+            "voice_ref_sha256": "2cb1e1d13990d0bddea7a5f9961315830399f6c34fd920965a447c9c192fb23f",
+        },
         "dataset_license": "not_documented_in_model_card",
         "languages": ["hy"],
         "license": "CC-BY-NC-4.0",

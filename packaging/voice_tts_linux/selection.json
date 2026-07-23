@@ -111,6 +111,10 @@
       "status": "development_evaluation_only"
     },
     {
+      "artifacts": {
+        "voice_ref_path": "voices/samvel.wav",
+        "voice_ref_sha256": "2cb1e1d13990d0bddea7a5f9961315830399f6c34fd920965a447c9c192fb23f"
+      },
       "candidate_id": "a1voice-armenian-evaluation",
       "dataset_license": "not_documented_in_model_card",
       "languages": [
@@ -119,10 +123,9 @@
       "license": "CC-BY-NC-4.0",
       "production_eligible": false,
       "promotion_blockers": [
-        "commercial_redistribution_or_provider_rights_evidence_missing",
         "native_eastern_armenian_blind_listening_test_missing",
         "finance_number_and_name_pronunciation_evidence_missing",
-        "exact_runtime_and_voice_reference_lock_missing",
+        "exact_runtime_lock_missing",
         "streaming_first_audio_and_linux_matrix_evidence_missing"
       ],
       "provider_kind": "a1voice_local",
