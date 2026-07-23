@@ -959,6 +959,7 @@ def load_state(root: Path) -> dict[str, Any]:
             "docker_secret_reader_group_required": True,
             "container_roots_read_only": True,
             "external_integrations_enabled": False,
+            "named_volume_backup_supported": True,
         },
         "hardened on-premise deployment profile is incomplete, stale, or over-claimed",
     )
