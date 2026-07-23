@@ -45,7 +45,9 @@ DEFAULT_CANDIDATE = "piper-gor-v3-evaluation"
 ROUTE_PROFILES: dict[str, dict[str, Any]] = {
     "piper-gor-v3-evaluation": {
         "provider": "piper_local",
+        "dockerfile": "services/a1_tts/Dockerfile",
         "requirements": "services/a1_tts/requirements.lock",
+        "manifest": "packaging/voice_tts_linux/voice-manifest.example.json",
         "dependency_licenses": DEPENDENCY_LICENSES,
         "artifacts": {
             "config_sha256": "955e32363a4636fa13ca6b0cf70d12ac2f2745470b026e0919cd33d5f82cb19c",
@@ -54,7 +56,9 @@ ROUTE_PROFILES: dict[str, dict[str, Any]] = {
     },
     "a1voice-armenian-evaluation": {
         "provider": "a1voice_local",
+        "dockerfile": "services/a1_tts/a1voice.Dockerfile",
         "requirements": "services/a1_tts/a1voice-requirements.in",
+        "manifest": "packaging/voice_tts_linux/voice-manifest.a1voice.example.json",
         "dependency_licenses": A1VOICE_DEPENDENCY_LICENSES,
         "artifacts": {
             "model_revision": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4",
@@ -95,6 +99,8 @@ def runtime_tree_manifest(root: Path) -> list[dict[str, Any]]:
         "packaging/voice_tts_linux/selection.sha256",
         "packaging/voice_tts_linux/voice-manifest.example.json",
         "packaging/voice_tts_linux/voice-manifest.example.sha256",
+        "packaging/voice_tts_linux/voice-manifest.a1voice.example.json",
+        "packaging/voice_tts_linux/voice-manifest.a1voice.example.sha256",
     ]
     package = sorted(
         path.relative_to(root).as_posix()
@@ -117,10 +123,7 @@ def expected_lock(root: Path, candidate_id: str = DEFAULT_CANDIDATE) -> dict[str
     if profile is None:
         raise VoiceTTSError("tts_linux_candidate_unknown")
     selection = _regular_bytes(root / "packaging/voice_tts_linux/selection.json", maximum_bytes=256 * 1024)
-    manifest = _regular_bytes(
-        root / "packaging/voice_tts_linux/voice-manifest.example.json",
-        maximum_bytes=256 * 1024,
-    )
+    manifest = _regular_bytes(root / profile["manifest"], maximum_bytes=256 * 1024)
     requirements = _regular_bytes(root / profile["requirements"], maximum_bytes=2 * 1024 * 1024)
     return {
         "base_image": BASE_IMAGE,

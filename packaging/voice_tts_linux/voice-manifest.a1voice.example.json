@@ -1,0 +1,19 @@
+{
+  "routes": [
+    {
+      "candidate_id": "a1voice-armenian-evaluation",
+      "language": "hy",
+      "model_id": "k2-fsa/OmniVoice",
+      "model_revision": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4",
+      "provider": "a1voice_local",
+      "ref_text": "Բարև ձեզ, ես Սամվելն եմ, ուրախ եմ փորձարկել մեր նոր ձայնային օգնականը, որը խոսում է իմ ձայնով, այսօր հիանալի օր է նոր գաղափարների համար, մեր թիմը աշխատում է հայերեն խոսող արհեստական բանականության վրա",
+      "voice_id": "samvel",
+      "voice_ref_path": "/voices/samvel.wav",
+      "voice_ref_sha256": "2cb1e1d13990d0bddea7a5f9961315830399f6c34fd920965a447c9c192fb23f"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "local_evaluation",
+  "selection_sha256": "4c81dea868971eaefb2adda616e57fa259f3f3b7efd680c46fb366e6d5000c01",
+  "service": "a1_voice_tts_runtime"
+}

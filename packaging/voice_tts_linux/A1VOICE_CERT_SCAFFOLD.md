@@ -6,22 +6,35 @@ certification (promotion gate 3). It fabricates **no** receipt: a real green
 receipt — plus the human listening packet — may move
 `production_eligible`/`customer_production_enabled` off `false`.
 
-## 1. Code that must be wired first (not a metadata edit)
+## 1. Governance + runner support (DONE — now route-profile aware)
 
-`services/a1_voice_tts/a1_voice_tts/linux_certification.py` is currently
-**hard-wired to the Piper route** — it pins `candidate_id: piper-gor-v3-evaluation`,
-`provider: piper_local`, and reads deps from `services/a1_tts/requirements.lock`
-(today just `piper-tts==1.5.0`). To certify A1Voice it must be extended to:
+`linux_certification.py` and the certification runner are no longer Piper-only:
 
-- select the `a1voice-armenian-evaluation` candidate and `a1voice_local` provider,
-- load the reference-voice artifact (digest already locked:
-  `voices/samvel.wav` → `2cb1e1d13990d0bddea7a5f9961315830399f6c34fd920965a447c9c192fb23f`),
-- build against the A1Voice requirements below and record their real licenses in
-  `runtime-lock.json`'s `dependency_licenses`.
+- `ROUTE_PROFILES` registers both `piper-gor-v3-evaluation` and
+  `a1voice-armenian-evaluation` (provider, dockerfile, requirements, manifest,
+  dependency licenses, artifact identity). `expected_lock(root, candidate_id)`,
+  `write_lock`, `load_lock`, and `validate_probe_receipt` are all profile-driven.
+- `packaging/voice_tts_linux/voice-manifest.a1voice.example.json` routes the
+  `a1voice_local` provider with the locked Samvel reference voice and validates
+  through the real runtime loader.
+- `services/a1_tts/a1voice.Dockerfile` builds the torch/omnivoice image and bakes
+  that manifest as the container's default.
+- `scripts/run_voice_tts_linux_certification.py certify` takes
+  `--candidate a1voice-armenian-evaluation` and `--weights-dir`, verifies the
+  Samvel voice digest, selects the A1Voice Dockerfile, and validates the receipt
+  against the computed a1voice lock. Docker-mocked runner tests cover this path.
 
-This is a deliberate engineering change with real blast radius (torch enlarges
-the closure and the arch matrix); do it as reviewed code, then regenerate the
-lock via `write_lock()`.
+Piper stays the **live** lock; the a1voice profile is never the live lock and
+certifies nothing until a real build produces a green receipt.
+
+### Still infra-only before a real run
+
+- Resolve `a1voice-requirements.in` → a hash-pinned `a1voice-requirements.lock`
+  on the target host (both arches); switch the Dockerfile `RUN` and the a1voice
+  profile `requirements` to it, and replace the profile `dependency_licenses`
+  with the resolved transitive closure. Then regenerate any computed lock.
+- Provision the OmniVoice weights (rev `c5fdb5cc`) into the `--weights-dir`
+  mount under the commercial grant (loaded offline; the run has no network).
 
 ## 2. A1Voice runtime requirements (delta from the Piper image)
 
@@ -38,16 +51,23 @@ The model weights (`k2-fsa/OmniVoice`, revision
 into the image/mount separately under the owner-attested commercial grant — not
 pulled at build time over the network (cert runs network-disabled).
 
-## 3. Command (once §1 is wired)
+## 3. Command
+
+The `make voice-tts-linux-certify` target certifies the live (Piper) route. For
+A1Voice, invoke the runner directly with the candidate + weights mount (after
+§ "Still infra-only" above is done on the build host):
 
 ```bash
-make voice-tts-linux-certify \
-  VOICE_TTS_MODEL_DIR=/secure/a1voice-omnivoice-c5fdb5cc \
-  VOICE_TTS_RUNTIME_RECEIPT=/secure/a1voice-linux-receipt.json
+PYTHONPATH=services/a1_voice_tts python3 scripts/run_voice_tts_linux_certification.py certify \
+  --candidate a1voice-armenian-evaluation \
+  --model-dir /secure/a1voice-voices \        # contains samvel.wav (locked digest)
+  --weights-dir /secure/omnivoice-c5fdb5cc \  # HF snapshot, loaded offline
+  --output /secure/a1voice-linux-receipt.json
 ```
 
 Runs with runtime networking disabled, read-only root, dropped capabilities,
-no-new-privileges, read-only voice mount, UID 65534, on both architectures.
+no-new-privileges, read-only voice + weights mounts, UID 65534, on both
+architectures.
 
 ## 4. Promotion still requires (after a real green receipt)
 

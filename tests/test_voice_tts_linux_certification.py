@@ -16,6 +16,7 @@ from a1_voice_tts.linux_certification import (
     write_lock,
 )
 
+import scripts.run_voice_tts_linux_certification as runner
 from scripts.run_voice_tts_linux_certification import main
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -125,6 +126,64 @@ def test_a1voice_profile_lock_and_receipt_validate(tmp_path):
 def test_expected_lock_rejects_unknown_candidate():
     with pytest.raises(VoiceTTSError, match="tts_linux_candidate_unknown"):
         expected_lock(ROOT, candidate_id="not-a-real-candidate")
+
+
+def test_runner_certifies_a1voice_with_docker_mocked(tmp_path, monkeypatch):
+    # Exercises the runner orchestration for the a1voice profile end-to-end with
+    # Docker + the voice digest mocked (no containers built here). Proves the
+    # candidate/profile/lock wiring produces a valid dual-arch matrix receipt.
+    candidate = "a1voice-armenian-evaluation"
+    lock = expected_lock(ROOT, candidate)
+    lock_sha256 = runner.hashlib.sha256(runner.canonical_json(lock)).hexdigest()
+
+    def fake_run(command, *, capture=False):
+        if command[:2] == ["docker", "image"]:
+            return "sha256:" + "b" * 64
+        if command[:2] == ["docker", "run"]:
+            platform_name = command[command.index("--platform") + 1]
+            probe = {
+                "architecture": lock["expected_architectures"][platform_name],
+                "audio_bytes": 2000,
+                "candidate_id": candidate,
+                "customer_data_used": False,
+                "gid": 65534,
+                "latency_ms": 400,
+                "lock_sha256": lock_sha256,
+                "manifest_sha256": lock["manifest_sha256"],
+                "network_operation_attempted": False,
+                "output_sha256": "c" * 64,
+                "platform": "linux",
+                "production_enabled": False,
+                "provider": "a1voice_local",
+                "quality_certified": False,
+                "schema_version": 1,
+                "selection_sha256": lock["selection_sha256"],
+                "status": "PASS_TTS_LINUX_RUNTIME_CANDIDATE",
+                "synthetic_input": True,
+                "uid": 65534,
+            }
+            return runner.json.dumps(probe)
+        return ""
+
+    monkeypatch.setattr(runner, "_run", fake_run)
+    monkeypatch.setattr(runner, "_file_sha256", lambda _p: lock["voice_ref_sha256"])
+    (tmp_path / "samvel.wav").write_bytes(b"RIFFsamvel-placeholder")
+    weights = tmp_path / "weights"
+    weights.mkdir()
+    output = tmp_path / "a1voice-receipt.json"
+
+    result = runner._certify(candidate, tmp_path, output, weights)
+    assert result["status"] == "PASS_TTS_DUAL_ARCH_LINUX_RUNTIME_CANDIDATE"
+    assert output.is_file()
+
+
+def test_runner_a1voice_requires_weights_dir(tmp_path, monkeypatch):
+    candidate = "a1voice-armenian-evaluation"
+    lock = expected_lock(ROOT, candidate)
+    monkeypatch.setattr(runner, "_file_sha256", lambda _p: lock["voice_ref_sha256"])
+    (tmp_path / "samvel.wav").write_bytes(b"RIFFsamvel-placeholder")
+    with pytest.raises(ValueError, match="weights-dir"):
+        runner._certify(candidate, tmp_path, tmp_path / "out.json", None)
 
 
 def test_lock_checksum_or_source_drift_is_rejected(tmp_path):
