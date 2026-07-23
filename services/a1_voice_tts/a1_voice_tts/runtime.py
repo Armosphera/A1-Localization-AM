@@ -14,14 +14,22 @@ from typing import Any, Protocol
 
 from .contract import VoiceTTSError, load_selection
 from .normalization import normalize_for_speech
-from .providers import MAX_AUDIO_BYTES, AzureSpeechProvider, ElevenLabsProvider, PiperProvider
+from .providers import (
+    MAX_AUDIO_BYTES,
+    A1VoiceProvider,
+    AzureSpeechProvider,
+    ElevenLabsProvider,
+    PiperProvider,
+)
 
 MANIFEST_SCHEMA_VERSION = 1
 MAX_MANIFEST_BYTES = 256 * 1024
 SHA256_RE = re.compile(r"[0-9a-f]{64}\Z")
 LANGUAGES = {"hy", "ru", "ar", "en"}
 SCOPES = {"local_evaluation", "synthetic_managed_evaluation", "production"}
-PROVIDERS = {"piper_local", "azure_speech", "elevenlabs"}
+LOCAL_PROVIDERS = {"piper_local", "a1voice_local"}
+MANAGED_PROVIDERS = {"azure_speech", "elevenlabs"}
+PROVIDERS = LOCAL_PROVIDERS | MANAGED_PROVIDERS
 
 
 class Provider(Protocol):
@@ -161,6 +169,7 @@ def _route_from_payload(
     common = {"candidate_id", "language", "provider", "voice_id"}
     provider_fields = {
         "piper_local": {"config_path", "config_sha256", "model_path", "model_sha256"},
+        "a1voice_local": {"model_id", "model_revision", "voice_ref_path", "voice_ref_sha256", "ref_text"},
         "azure_speech": {"endpoint", "key_file"},
         "elevenlabs": {"base_url", "key_file", "model_id"},
     }[provider]
@@ -173,10 +182,18 @@ def _route_from_payload(
             raise VoiceTTSError("runtime_route_fields_invalid")
         settings[field] = value
     if provider == "piper_local":
-        expected = candidate.get("artifacts", {})
+        expected = candidate.get("artifacts") or {}
         if (
             settings["model_sha256"] != expected.get("model_sha256")
             or settings["config_sha256"] != expected.get("config_sha256")
+        ):
+            raise VoiceTTSError("runtime_voice_artifact_not_approved")
+    if provider == "a1voice_local":
+        expected = candidate.get("artifacts") or {}
+        if (
+            settings["model_id"] != candidate.get("repository")
+            or settings["model_revision"] != candidate.get("snapshot_sha")
+            or settings["voice_ref_sha256"] != expected.get("voice_ref_sha256")
         ):
             raise VoiceTTSError("runtime_voice_artifact_not_approved")
     if provider == "azure_speech" and voice_id not in candidate.get("voice_ids", []):
@@ -216,9 +233,9 @@ def load_runtime_manifest(
         route = _route_from_payload(route_payload, candidates=candidates)
         if route.language in routes:
             raise VoiceTTSError("runtime_route_duplicate_language")
-        if scope == "local_evaluation" and route.provider != "piper_local":
+        if scope == "local_evaluation" and route.provider not in LOCAL_PROVIDERS:
             raise VoiceTTSError("managed_provider_scope_invalid")
-        if scope == "synthetic_managed_evaluation" and route.provider == "piper_local":
+        if scope == "synthetic_managed_evaluation" and route.provider in LOCAL_PROVIDERS:
             raise VoiceTTSError("local_provider_scope_invalid")
         routes[route.language] = route
     return RuntimeManifest(scope, selection_sha256, routes, manifest_sha256)
@@ -231,6 +248,15 @@ def _default_provider(route: VoiceRoute) -> Provider:
             config_path=Path(route.settings["config_path"]),
             model_sha256=route.settings["model_sha256"],
             config_sha256=route.settings["config_sha256"],
+            language=route.language,
+        )
+    if route.provider == "a1voice_local":
+        return A1VoiceProvider(
+            repository=route.settings["model_id"],
+            model_revision=route.settings["model_revision"],
+            voice_ref_path=Path(route.settings["voice_ref_path"]),
+            voice_ref_sha256=route.settings["voice_ref_sha256"],
+            ref_text=route.settings["ref_text"],
             language=route.language,
         )
     if route.provider == "azure_speech":

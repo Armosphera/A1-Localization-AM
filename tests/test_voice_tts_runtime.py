@@ -22,7 +22,13 @@ from a1_voice_tts import (
     load_selection,
     normalize_for_speech,
 )
-from a1_voice_tts.providers import AzureSpeechProvider, ElevenLabsProvider, HttpResponse, read_secret
+from a1_voice_tts.providers import (
+    A1VoiceProvider,
+    AzureSpeechProvider,
+    ElevenLabsProvider,
+    HttpResponse,
+    read_secret,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION_PATH = ROOT / "packaging/voice_tts_linux/selection.json"
@@ -336,3 +342,59 @@ def test_benchmark_refuses_overwrite(tmp_path):
     os.mkdir(output)
     with pytest.raises(VoiceTTSError, match="tts_packet_output_exists"):
         build_listening_packet(runtime=runtime, benchmark_path=BENCHMARK, output_dir=output)
+
+
+_A1VOICE_REPO = "k2-fsa/OmniVoice"
+_A1VOICE_REVISION = "c5fdb5ccb189668d56333f77ba2629f4cd7535f4"
+
+
+def _voice_ref(tmp_path: Path) -> tuple[Path, str]:
+    path = tmp_path / "reference.wav"
+    path.write_bytes(_wav())
+    return path, hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _a1voice(tmp_path: Path, **overrides) -> A1VoiceProvider:  # noqa: ANN003
+    ref_path, ref_sha = _voice_ref(tmp_path)
+    kwargs = {
+        "repository": _A1VOICE_REPO,
+        "model_revision": _A1VOICE_REVISION,
+        "voice_ref_path": ref_path,
+        "voice_ref_sha256": ref_sha,
+        "ref_text": "Բարև ձեզ",
+        "language": "hy",
+    }
+    kwargs.update(overrides)
+    return A1VoiceProvider(**kwargs)
+
+
+@pytest.mark.parametrize(
+    ("overrides", "code"),
+    [
+        ({"language": "ru"}, "a1voice_language_not_certified"),
+        ({"repository": "not-a-repo"}, "a1voice_repository_invalid"),
+        ({"model_revision": "not-hex"}, "a1voice_revision_invalid"),
+        ({"voice_ref_sha256": "z" * 64}, "voice_artifact_digest_invalid"),
+        ({"ref_text": "   "}, "a1voice_ref_text_invalid"),
+        ({"num_step": 0}, "a1voice_num_step_invalid"),
+    ],
+)
+def test_a1voice_provider_rejects_unapproved_construction(tmp_path, overrides, code):  # noqa: ANN001
+    with pytest.raises(VoiceTTSError, match=code):
+        _a1voice(tmp_path, **overrides)
+
+
+def test_a1voice_provider_verifies_reference_digest(tmp_path):
+    ref_path, _ = _voice_ref(tmp_path)
+    with pytest.raises(VoiceTTSError, match="voice_artifact_digest_mismatch"):
+        _a1voice(tmp_path, voice_ref_path=ref_path, voice_ref_sha256="0" * 64)
+
+
+def test_a1voice_provider_is_local_and_runtime_gated(tmp_path):
+    provider = _a1voice(tmp_path)
+    assert provider.provider_id == "a1voice_local"
+    # torch/omnivoice are intentionally not a hard dependency of the certified
+    # runtime yet, so synthesis fails closed with a normalized code until the
+    # engine is installed (part of the exact-runtime-lock promotion blocker).
+    with pytest.raises(VoiceTTSError, match="a1voice_runtime_unavailable"):
+        provider.synthesize("Վճարումը 192 000 դրամ է։")

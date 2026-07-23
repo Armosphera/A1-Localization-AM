@@ -111,7 +111,7 @@
       "status": "development_evaluation_only"
     },
     {
-      "candidate_id": "k2fsa-omnivoice-armenian-evaluation",
+      "candidate_id": "a1voice-armenian-evaluation",
       "dataset_license": "not_documented_in_model_card",
       "languages": [
         "hy"
@@ -125,7 +125,7 @@
         "exact_runtime_and_voice_reference_lock_missing",
         "streaming_first_audio_and_linux_matrix_evidence_missing"
       ],
-      "provider_kind": "local_model_pending",
+      "provider_kind": "a1voice_local",
       "repository": "k2-fsa/OmniVoice",
       "snapshot_sha": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4",
       "status": "development_evaluation_only"
@@ -156,7 +156,7 @@
       "eleven-v3-armenian-evaluation"
     ],
     "sovereign": [
-      "k2fsa-omnivoice-armenian-evaluation",
+      "a1voice-armenian-evaluation",
       "avoice-armenian-evaluation",
       "piper-gor-v3-evaluation",
       "edmon-tts-nb2-evaluation",

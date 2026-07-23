@@ -80,12 +80,12 @@ EXPECTED_CANDIDATES = {
         "snapshot_sha": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
         "status": "development_evaluation_only",
     },
-    "k2fsa-omnivoice-armenian-evaluation": {
+    "a1voice-armenian-evaluation": {
         "artifacts": None,
         "dataset_license": "not_documented_in_model_card",
         "languages": ["hy"],
         "license": "CC-BY-NC-4.0",
-        "provider_kind": "local_model_pending",
+        "provider_kind": "a1voice_local",
         "repository": "k2-fsa/OmniVoice",
         "runtime": None,
         "runtime_commit": None,
@@ -239,7 +239,7 @@ def validate_selection(selection: dict[str, Any]) -> None:
     if selection.get("evaluation_priority") != {
         "managed": ["azure-hy-am-neural-evaluation", "eleven-v3-armenian-evaluation"],
         "sovereign": [
-            "k2fsa-omnivoice-armenian-evaluation",
+            "a1voice-armenian-evaluation",
             "avoice-armenian-evaluation",
             "piper-gor-v3-evaluation",
             "edmon-tts-nb2-evaluation",

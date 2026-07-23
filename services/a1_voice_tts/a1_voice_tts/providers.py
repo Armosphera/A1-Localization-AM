@@ -25,6 +25,8 @@ MAX_SECRET_BYTES = 8 * 1024
 MAX_AUDIO_BYTES = 50 * 1024 * 1024
 VOICE_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}\Z")
 SHA256_RE = re.compile(r"[0-9a-f]{64}\Z")
+HEX40_RE = re.compile(r"[0-9a-f]{40}\Z")
+HF_REPO_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,95}/[A-Za-z0-9][A-Za-z0-9._-]{0,95}\Z")
 AZURE_VOICES = {
     "hy": {"hy-AM-AnahitNeural", "hy-AM-HaykNeural"},
 }
@@ -365,3 +367,91 @@ def _verified_regular_file(path: Path, expected_sha256: str, *, maximum_bytes: i
     if not os.path.samefile(path, path.resolve()) or digest.hexdigest() != expected_sha256:
         raise VoiceTTSError("voice_artifact_digest_mismatch")
     return path
+
+
+class A1VoiceProvider:
+    """In-process A1Voice zero-shot cloning TTS.
+
+    A1Voice is A1 Suite's own name for its neural voice engine. It is currently
+    backed by the k2-fsa/OmniVoice weights (CC-BY-NC-4.0 upstream — recorded on
+    the candidate's ``repository``/``license``/``snapshot_sha`` fields, which stay
+    factual so the licensing gate and the model loader keep pointing at the real
+    source; commercial redistribution needs a separate grant). The loader package
+    is Apache-2.0. The pinned model revision is loaded once and reused; the
+    reference-voice clip is verified by exact digest before any synthesis.
+    """
+
+    provider_id = "a1voice_local"
+
+    def __init__(
+        self,
+        *,
+        repository: str,
+        model_revision: str,
+        voice_ref_path: Path,
+        voice_ref_sha256: str,
+        ref_text: str,
+        language: str,
+        num_step: int = 16,
+    ) -> None:
+        if language != "hy":
+            raise VoiceTTSError("a1voice_language_not_certified")
+        if HF_REPO_RE.fullmatch(repository) is None:
+            raise VoiceTTSError("a1voice_repository_invalid")
+        if HEX40_RE.fullmatch(model_revision) is None:
+            raise VoiceTTSError("a1voice_revision_invalid")
+        if SHA256_RE.fullmatch(voice_ref_sha256) is None:
+            raise VoiceTTSError("voice_artifact_digest_invalid")
+        reference = ref_text.strip()
+        if not reference or len(reference) > 2048:
+            raise VoiceTTSError("a1voice_ref_text_invalid")
+        if not 1 <= num_step <= 128:
+            raise VoiceTTSError("a1voice_num_step_invalid")
+        self.voice_ref_path = _verified_regular_file(
+            voice_ref_path, voice_ref_sha256, maximum_bytes=64 * 1024 * 1024
+        )
+        self.repository = repository
+        self.model_revision = model_revision
+        self.ref_text = reference
+        self.language = language
+        self.num_step = num_step
+        self._model = None
+        self._lock = threading.Lock()
+
+    def synthesize(self, text: str) -> tuple[bytes, str]:
+        try:
+            import numpy as np
+            import torch  # noqa: F401
+            from omnivoice import OmniVoice
+        except ImportError as exc:
+            raise VoiceTTSError("a1voice_runtime_unavailable") from exc
+        with self._lock:
+            if self._model is None:
+                try:
+                    self._model = OmniVoice.from_pretrained(
+                        self.repository, revision=self.model_revision
+                    ).eval()
+                except Exception as exc:  # noqa: BLE001 - normalized provider failure
+                    raise VoiceTTSError("a1voice_model_load_failed") from exc
+            try:
+                audio = self._model.generate(
+                    text,
+                    language=self.language,
+                    ref_audio=str(self.voice_ref_path),
+                    ref_text=self.ref_text,
+                )[0]
+            except Exception as exc:  # noqa: BLE001 - normalized provider failure
+                raise VoiceTTSError("a1voice_synthesis_failed") from exc
+            sample_rate = int(getattr(self._model, "sample_rate", 0) or 24_000)
+        samples = np.clip(np.asarray(audio, dtype="float64"), -1.0, 1.0)
+        pcm = (samples * 32767.0).astype("int16").tobytes()
+        buffer = io.BytesIO()
+        with wave.open(buffer, "wb") as wav_file:
+            wav_file.setnchannels(1)
+            wav_file.setsampwidth(2)
+            wav_file.setframerate(sample_rate)
+            wav_file.writeframes(pcm)
+        data = buffer.getvalue()
+        if not data or len(data) > MAX_AUDIO_BYTES:
+            raise VoiceTTSError("provider_audio_size_invalid")
+        return data, "audio/wav"
