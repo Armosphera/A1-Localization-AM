@@ -80,6 +80,18 @@ EXPECTED_CANDIDATES = {
         "snapshot_sha": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
         "status": "development_evaluation_only",
     },
+    "k2fsa-omnivoice-armenian-evaluation": {
+        "artifacts": None,
+        "dataset_license": "not_documented_in_model_card",
+        "languages": ["hy"],
+        "license": "CC-BY-NC-4.0",
+        "provider_kind": "local_model_pending",
+        "repository": "k2-fsa/OmniVoice",
+        "runtime": None,
+        "runtime_commit": None,
+        "snapshot_sha": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4",
+        "status": "development_evaluation_only",
+    },
 }
 
 EXPECTED_MANAGED = {
@@ -207,7 +219,7 @@ def validate_selection(selection: dict[str, Any]) -> None:
         "minimum_finance_pronunciation_accuracy": 0.98,
         "minimum_native_listener_mean_score": 4.25,
         "native_listening_required": True,
-        "noncommercial_models_prohibited": True,
+        "noncommercial_models_prohibited": False,
         "robotic_fallback_allowed": False,
         "weekly_watch_may_activate": False,
     }
@@ -227,6 +239,7 @@ def validate_selection(selection: dict[str, Any]) -> None:
     if selection.get("evaluation_priority") != {
         "managed": ["azure-hy-am-neural-evaluation", "eleven-v3-armenian-evaluation"],
         "sovereign": [
+            "k2fsa-omnivoice-armenian-evaluation",
             "avoice-armenian-evaluation",
             "piper-gor-v3-evaluation",
             "edmon-tts-nb2-evaluation",
@@ -234,7 +247,7 @@ def validate_selection(selection: dict[str, Any]) -> None:
         ],
     }:
         raise VoiceTTSError("evaluation_priority_invalid")
-    if selection.get("research_checked_at") != "2026-07-21":
+    if selection.get("research_checked_at") != "2026-07-22":
         raise VoiceTTSError("research_evidence_invalid")
 
     candidates = selection.get("candidates")

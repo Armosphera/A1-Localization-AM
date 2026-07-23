@@ -3,11 +3,11 @@ service: a1_voice_tts
 status: pass_dual_arch_linux_runtime_candidate_quality_hold
 selection:
   path: packaging/voice_tts_linux/selection.json
-  sha256: 9c22b329ebb3d2b885dff2766d2d611f23cc6e86cdb09bfc53b38231bc1fe790
+  sha256: d48929a68abbded03ffb241a838c95d0aae8642ad3425a07890442e014c7cbdb
 runtime_lock:
   path: packaging/voice_tts_linux/runtime-lock.json
-  sha256: 285f91755d9945bd3b0c3d80bde0c7dea5a3ad7c35712b14013d9e3f3aa287d1
-  runtime_tree_sha256: 58b31f30fd910d034f7328f3880ec079744c89cbce216279f6b47c36f697753e
+  sha256: 0b0ddd9023b453bb634baebbf15e42267a10496449b4a143aaa0e98cf8314ad6
+  runtime_tree_sha256: cd88e97a138eda9d46b3565233020b015c47295a0b8d43694805ec2a4793736d
 linux_certification:
   status: pass_dual_arch_linux_runtime_candidate
   matrix_receipt_sha256: 67c484090ff001b221834cc892eb34cd5906faf560b9e75f0f33d002aed91dd4
