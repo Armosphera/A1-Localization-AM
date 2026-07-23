@@ -1,0 +1,74 @@
+# A1 supplemental catalog — base-module field labels whose occurrence
+# references were absent from the generated overlay's POT snapshot
+# (i18n/overlays/base/hy.po lists e.g. res_bank__city / res_company__city but
+# not res_partner__city / res_users__city, so the 2026-07-22 chrome import
+# left those fields in English).
+# Translations reuse the project corpus verbatim; "State" here is the
+# geographic sense on partner/user addresses, hence "Մարզ" (not the
+# status-sense "Կարգավիճակ" used elsewhere in the corpus).
+# A1 provenance: corpus-consistency-supplement:integrator-authored
+msgid ""
+msgstr ""
+"Project-Id-Version: A1 Suite base supplement\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hy\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: base
+#: model:ir.model.fields,field_description:base.field_res_partner__city
+#: model:ir.model.fields,field_description:base.field_res_users__city
+msgid "City"
+msgstr "Քաղաք"
+
+#. module: base
+#: model:ir.model.fields,field_description:base.field_res_partner__country_id
+#: model:ir.model.fields,field_description:base.field_res_users__country_id
+msgid "Country"
+msgstr "Երկիր"
+
+#. module: base
+#: model:ir.model.fields,field_description:base.field_res_partner__employee
+#: model:ir.model.fields,field_description:base.field_res_users__employee
+msgid "Employee"
+msgstr "Աշխատակից"
+
+#. module: base
+#: model:ir.model.fields,field_description:base.field_res_partner__state_id
+#: model:ir.model.fields,field_description:base.field_res_users__state_id
+msgid "State"
+msgstr "Մարզ"
+
+#. module: base
+#: model:ir.model.fields,field_description:base.field_res_partner__type
+#: model:ir.model.fields,field_description:base.field_res_users__type
+msgid "Address Type"
+msgstr "Հասցեի տեսակ"
+
+#. module: base
+#: model:ir.model.fields,field_description:base.field_res_partner__zip
+#: model:ir.model.fields,field_description:base.field_res_users__zip
+msgid "Zip"
+msgstr "Փոստային ինդեքս"
+
+#. module: base
+#: model:ir.model.fields,field_description:base.field_res_users__barcode
+msgid "Barcode"
+msgstr "Շտրիխկոդ"
+
+#. module: base
+#: model:ir.model.fields,field_description:base.field_ir_actions_report__report_type
+msgid "Report Type"
+msgstr "Հաշվետվության տեսակ"
+
+#. module: base
+#: model:ir.model.fields,field_description:base.field_ir_actions_act_window_view__view_mode
+#: model:ir.model.fields,field_description:base.field_ir_ui_view__type
+msgid "View Type"
+msgstr "Դիտման տեսակ"
+
+#. module: base
+#: model:ir.model.fields,field_description:base.field_ir_model_fields__ttype
+msgid "Field Type"
+msgstr "Դաշտի տեսակ"

@@ -1619,3 +1619,48 @@ msgstr "Сообщения на веб-сайте"
 #: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__website_message_ids
 msgid "Website communication history"
 msgstr "История общения на веб-сайте"
+
+#. module: a1_suite_documents_sign
+#: model:ir.module.module,shortdesc:base.module_a1_suite_documents_sign
+msgid "A1 Controlled Documents and Sign-Off"
+msgstr "A1 Контролируемые документы и внутреннее подтверждение"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__text/csv
+msgid "CSV text file"
+msgstr "Текстовый файл CSV"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__application/vnd_openxmlformats-officedocument_spreadsheetml_sheet
+msgid "Excel spreadsheet (XLSX)"
+msgstr "Таблица Excel (XLSX)"
+
+#. module: a1_suite_documents_sign
+#: model:ir.module.module,summary:base.module_a1_suite_documents_sign
+msgid "Immutable document versions and authenticated internal sign-off evidence."
+msgstr "Неизменяемые версии документов и свидетельства аутентифицированного внутреннего подтверждения."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__image/jpeg
+msgid "JPEG image"
+msgstr "Изображение JPEG"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__application/pdf
+msgid "PDF document"
+msgstr "Документ PDF"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__image/png
+msgid "PNG image"
+msgstr "Изображение PNG"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__text/plain
+msgid "Plain text file"
+msgstr "Текстовый файл"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__application/vnd_openxmlformats-officedocument_wordprocessingml_document
+msgid "Word document (DOCX)"
+msgstr "Документ Word (DOCX)"
